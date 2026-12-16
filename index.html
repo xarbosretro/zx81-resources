@@ -338,6 +338,19 @@
       color: #FFFFFF;
     }
 
+    /* ENLACE DESTACADO CON ESTRELLA */
+    .link-destacado {
+      background-color: #120606;
+      border-left: 2px solid #FFD700;
+      padding: 5px 6px;
+      margin-left: -6px;
+    }
+    .estrella-destacado {
+      color: #FFD700;
+      font-size: 12px;
+      text-shadow: 0 0 4px #FF8C00;
+    }
+
     code {
       background-color: #111111;
       color: #FF4444;
@@ -451,7 +464,10 @@
           <ul class="lista-links">
             <li><a href="https://sourceforge.net/projects/eightyone-sinclair-emulator/" target="_blank"><strong>EightyOne</strong></a><br>Emulador de referencia de Mike Wynne para Windows.</li>
             <li><a href="http://www.zx81stuff.org.uk/" target="_blank"><strong>ZX81Stuff (JtyOne)</strong></a><br>Juega online a más de 450 títulos en el navegador.</li>
-            <li><a href="https://www.zx-81.co.uk/" target="_blank"><strong>ZX-81.co.uk</strong></a><br>Proyectos y emulación (VB81 / XuR).</li>
+            <li class="link-destacado">
+              <span class="estrella-destacado" title="Enlace destacado">&#9733;</span> <a href="http://zx81.vb81.free.fr/" target="_blank"><strong>VB81 / XavSnap</strong></a> <span class="etiqueta-estado">TOP</span><br>
+              Emulador VB81 y gran archivo ZX81. Especial agradecimiento a <em>Xavier Martin / XavSnap</em> por su enorme labor de preservación.
+            </li>
           </ul>
           <div align="right"><a href="emuladores.html"><strong>Ir a sección Emuladores »</strong></a></div>
         </div>
