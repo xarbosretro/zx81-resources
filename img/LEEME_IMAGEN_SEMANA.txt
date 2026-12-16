@@ -1,0 +1,6 @@
+Guarda dentro de img/ las 3 fotos descargadas desde:
+https://www.alisoneldred.com/john-harris/fine-art-prints-1/science-fiction-4/2508-zx81-sinclair-manual-cover/
+
+1. zx81-cover-full.jpg
+2. zx81-manual.jpg
+3. zx81-detail.jpg

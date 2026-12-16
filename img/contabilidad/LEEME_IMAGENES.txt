@@ -1,0 +1,5 @@
+Coloca aqui las imagenes originales descargadas de tu carpeta 'Articulos __ ZX81_files':
+- image003.jpg (portada Contabilidad General Investronica)
+- pag01.jpg .. pag09.jpg (renombradas desde 'pag01 copiar.jpg' .. 'pag09 copiar.jpg')
+Y en la carpeta 'img/' coloca:
+- indescomp.jpg (caratula de El Dictador)
