@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Novedades - ZX81 Resources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <style type="text/css">
+    /* =====================================================================
+       ESTILO SINCLAIR ZX81 RESOURCE CENTRE (SIMPLIFICADO / FUENTE ZX81)
+       ===================================================================== */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #000000;
+      color: #E8E8E8;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      image-rendering: pixelated;
+    }
+
+    /* CONTENEDOR PRINCIPAL FIJO AL VIEWPORT PARA SCROLL INTERNO */
+    .marco-principal {
+      display: flex;
+      flex-direction: column;
+      width: 980px;
+      max-width: 100%;
+      height: 100vh;
+      margin: 0 auto;
+      padding: 12px 12px 0 12px;
+      box-sizing: border-box;
+      background-color: #000000;
+    }
+
+    .cabecera-zx81,
+    .barra-menu {
+      flex-shrink: 0;
+    }
+
+    .zona-contenido {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .col-izquierda {
+      width: 210px;
+      flex-shrink: 0;
+      padding: 10px;
+      border-right: 1px solid #2A2A2A;
+      background-color: #000000;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+    .col-izquierda.inicio {
+      width: 220px;
+    }
+
+    .col-derecha {
+      width: 230px;
+      flex-shrink: 0;
+      padding: 10px;
+      border-left: 1px solid #2A2A2A;
+      background-color: #000000;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .col-central {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      background-color: #000000;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+      scrollbar-width: auto;
+      scrollbar-color: #888888 #141414;
+    }
+    .col-central.inicio {
+      padding: 10px;
+    }
+
+    /* BARRA DE DESPLAZAMIENTO SIEMPRE VISIBLE Y ARRASTRABLE EN EL BORDE DERECHO DE LA COLUMNA CENTRAL */
+    .col-central::-webkit-scrollbar {
+      width: 12px;
+      display: block;
+    }
+    .col-central::-webkit-scrollbar-track {
+      background: #141414;
+      border-left: 1px solid #333333;
+      border-right: 1px solid #333333;
+    }
+    .col-central::-webkit-scrollbar-thumb {
+      background: #777777;
+      border: 2px solid #141414;
+      min-height: 40px;
+    }
+    .col-central::-webkit-scrollbar-thumb:hover {
+      background: #EE0000;
+    }
+    .col-central::-webkit-scrollbar-thumb:active {
+      background: #FF2222;
+    }
+    .col-central::-webkit-scrollbar-button {
+      display: block;
+      height: 12px;
+      background-color: #222222;
+      border: 1px solid #333333;
+    }
+
+    .col-izquierda::-webkit-scrollbar,
+    .col-derecha::-webkit-scrollbar {
+      width: 6px;
+    }
+    .col-izquierda::-webkit-scrollbar-track,
+    .col-derecha::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    .col-izquierda::-webkit-scrollbar-thumb,
+    .col-derecha::-webkit-scrollbar-thumb {
+      background: #333333;
+    }
+    .col-izquierda::-webkit-scrollbar-thumb:hover,
+    .col-derecha::-webkit-scrollbar-thumb:hover {
+      background: #EE0000;
+    }
+
+    a:link {
+      color: #4DA6FF;
+      text-decoration: underline;
+    }
+    a:visited {
+      color: #3385FF;
+      text-decoration: underline;
+    }
+    a:hover {
+      color: #FFFFFF;
+      background-color: #CC0000;
+      text-decoration: none;
+    }
+
+    /* CABECERA CON LOGOTIPO OFICIAL SINCLAIR ZX81 */
+    .cabecera-zx81 {
+      background-color: #000000;
+      color: #FFFFFF;
+      padding: 14px 12px 12px 12px;
+      border-bottom: 2px solid #EE0000;
+    }
+    .logo-img-cabecera {
+      display: block;
+      height: 64px;
+      width: auto;
+      image-rendering: pixelated;
+    }
+    .subtitulo-cabecera {
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 12px;
+      color: #1E78FF;
+      letter-spacing: 0.5px;
+      margin-top: 6px;
+    }
+    .franja-rainbow {
+      display: none;
+    }
+
+    /* MENÚ SUPERIOR LIMPIO */
+    .barra-menu {
+      background-color: #000000;
+      border-bottom: 1px solid #444444;
+      padding: 9px 6px;
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 11px;
+      text-align: center;
+      color: #444444;
+    }
+    .barra-menu a {
+      color: #E8E8E8;
+      text-decoration: none;
+      padding: 3px 6px;
+    }
+    .barra-menu a:hover {
+      background-color: transparent;
+      color: #1E78FF;
+    }
+    .barra-menu a.activo {
+      background-color: transparent;
+      color: #FF0000;
+      font-weight: bold;
+      border-bottom: 2px solid #EE0000;
+    }
+
+    /* SECCIONES SIMPLIFICADAS (SIN CAJAS NI MARCOS REDUNDANTES) */
+    .caja-seccion {
+      margin-bottom: 20px;
+      background-color: transparent;
+    }
+
+    /* TÍTULOS DE SECCIÓN CON TIPOGRAFÍA ESTILO ZX81 ORIGINAL (8x8 PIXELES) */
+    .titulo-seccion,
+    .titulo-seccion-rojo,
+    .ficha-programa h3 {
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      padding: 4px 0 5px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #EE0000;
+      margin: 0 0 8px 0;
+      background-color: transparent;
+    }
+    .titulo-seccion {
+      color: #1E78FF;
+    }
+    .titulo-seccion-rojo {
+      color: #FF0000;
+    }
+    .titulo-seccion a, .titulo-seccion-rojo a {
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      color: #CCCCCC !important;
+      float: right;
+      text-decoration: none;
+    }
+    .titulo-seccion a:hover, .titulo-seccion-rojo a:hover {
+      color: #FF0000 !important;
+      background-color: transparent !important;
+    }
+
+    .contenido-caja {
+      padding: 2px 0;
+      line-height: 1.55;
+      color: #E0E0E0;
+    }
+
+    /* FICHAS DE BLOQUES */
+    .ficha-programa {
+      background-color: transparent;
+      padding: 4px 0 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #2A2A2A;
+      color: #E0E0E0;
+    }
+    .ficha-programa h3 {
+      color: #FFFFFF;
+      border-bottom: 1px solid #EE0000;
+      margin: 0 0 10px 0;
+      font-size: 13px;
+    }
+
+    ul.lista-links {
+      margin: 4px 0 4px 16px;
+      padding: 0;
+    }
+    ul.lista-links li {
+      margin-bottom: 8px;
+      color: #CCCCCC;
+    }
+    ul.lista-links li strong {
+      color: #1E78FF;
+    }
+    ul.lista-links li a strong {
+      color: #4DA6FF;
+    }
+    ul.lista-links li a:hover strong {
+      color: #FFFFFF;
+    }
+
+    code {
+      background-color: #111111;
+      color: #FF4444;
+      padding: 1px 4px;
+    }
+
+    .etiqueta-estado {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      padding: 1px 5px;
+      background-color: #EE0000;
+      color: #FFFFFF;
+    }
+    .etiqueta-caido {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      padding: 1px 5px;
+      background-color: #1A1A1A;
+      color: #888888;
+    }
+
+    .pie-pagina {
+      margin-top: 24px;
+      background-color: #000000;
+      color: #AAAAAA;
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      text-align: center;
+      padding: 14px 10px;
+      border-top: 2px solid #EE0000;
+    }
+    .pie-pagina strong {
+      color: #FF0000;
+    }
+    .pie-pagina a {
+      color: #1E78FF;
+    }
+  </style>
+</head>
+<body>
+
+<div class="marco-principal">
+  <!-- CABECERA OFICIAL CON LOGO SINCLAIR ZX81 -->
+  <header class="cabecera-zx81">
+    <table width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td valign="middle">
+          <a href="index.html" style="text-decoration:none; background:transparent;">
+            <img src="img/logo-sinclair-zx81.png" alt="Sinclair ZX81" class="logo-img-cabecera">
+          </a>
+          <div class="subtitulo-cabecera">LA WEB DE LOS USUARIOS DEL ZX81 · ARQUEOLOGÍA INFORMÁTICA SINCLAIR</div>
+        </td>
+        <td align="right" valign="bottom" style="font-family:'Courier New', monospace; font-size:11px; color:#CCCCCC;">
+          © 1981 SINCLAIR RESEARCH LTD.<br>
+          WEBMASTER: XAVIER ARBÓS (DESDE 2005)
+        </td>
+      </tr>
+    </table>
+  </header>
+
+  <!-- BARRA DE MENU PRINCIPAL -->
+  <nav class="barra-menu">
+    <a href="index.html">Inicio</a> | <a href="novedades.html" class="activo">Novedades</a> | <a href="fotogaleria.html">Fotogalería</a> | <a href="magazines.html">Magazines / Revistas</a> | <a href="load.html">LOAD ""</a> | <a href="software.html">Software recuperado</a> | <a href="documentacion.html">Documentación</a> | <a href="tiendas.html">Tiendas</a> | <a href="libros.html">Libros</a> | <a href="articulos.html">Artículos</a> | <a href="forums.html">Forums</a> | <a href="emuladores.html">Emuladores</a> | <a href="contactar.html">Contactar</a>
+  </nav>
+
+  <!-- CONTENIDO DE LA PAGINA -->
+  <div class="zona-contenido">
+    <!-- COLUMNA IZQUIERDA -->
+    <aside class="col-izquierda">
+      <div class="caja-seccion" style="text-align:center;">
+        <div class="titulo-seccion">La Mascota ZX81</div>
+        <div class="contenido-caja">
+          <img src="img/genzx.gif" alt="Mascota Sinclair ZX81" width="150" style="border:1px solid #444444; background:#000000; padding:3px;"><br>
+          <span style="font-size:9px; color:#AAAAAA;">Sinclair ZX81 (1981) · 1K RAM</span>
+        </div>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion">Secciones de la Web</div>
+        <div class="contenido-caja" style="padding:6px 8px;">
+          <ul class="lista-links" style="margin-left:14px;">
+            <li><a href="index.html"><strong>Portada / Índice General</strong></a></li>
+            <li><a href="novedades.html">Novedades y Archivo</a></li>
+            <li><a href="fotogaleria.html">Fotogalería &amp; Prototipos</a></li>
+            <li><a href="magazines.html">Magazines / Revistas</a></li>
+            <li><a href="load.html">LOAD "" (Descargas)</a></li>
+            <li><a href="software.html">Software Recuperado (.P)</a></li>
+            <li><a href="documentacion.html">Documentación</a></li>
+            <li><a href="tiendas.html">Tiendas &amp; Hardware</a></li>
+            <li><a href="libros.html">Libros y Manuales</a></li>
+            <li><a href="manual-zx81.html"><strong>Manual ZX81 BASIC (Online)</strong></a></li>
+            <li><a href="articulos.html">Artículos Técnicos</a></li>
+            <li><a href="forums.html">Forums y Comunidad</a></li>
+            <li><a href="emuladores.html">Emuladores ZX81</a></li>
+            <li><a href="contactar.html">Contactar</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ZONA PRINCIPAL CON SCROLL -->
+    <main class="col-central">
+      <div style="margin-bottom:8px; font-size:10px; color:#AAAAAA;">
+        Estás en: <a href="index.html">Inicio</a> » <strong>Novedades</strong>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion-rojo">Novedades y Evolución de ZX81 Resources</div>
+        <div class="contenido-caja">
+          <div class="ficha-programa" id="novedades-2026">
+            <h3>NOVEDADES DESTACADAS · RECONSTRUCCIÓN 2026</h3>
+            <ul class="lista-links">
+              <li>
+                <span class="etiqueta-estado">2026</span> <strong>Renovación integral del portal para GitHub Pages:</strong><br>
+                Unificación de los contenidos históricos de <em>ZX81 Resources</em> (<code>microhobby.speccy.cz</code> y <code>zx81.webnode.es</code>) bajo una arquitectura limpia, rápida, sin publicidad y dividida en 13 secciones temáticas independientes.
+              </li>
+              <li>
+                <span class="etiqueta-estado">2026</span> <strong>Integración completa del Manual ZX81 BASIC Programming (Steven Vickers):</strong><br>
+                Incorporación íntegra de los 28 capítulos y apéndices ilustrados dentro de la propia web (<a href="manual-zx81.html">Manual ZX81 BASIC</a>), permitiendo su consulta directa sin depender de enlaces externos caídos.
+              </li>
+              <li>
+                <span class="etiqueta-estado">2026</span> <strong>Nueva Fotogalería Histórica con Visor Ampliado:</strong><br>
+                Mosaico interactivo en <a href="fotogaleria.html">Fotogalería</a> con catálogos originales de época de <em>Indescomp</em> (software, periféricos y libros) y viñetas humorísticas de prensa informática de los años 80.
+              </li>
+              <li>
+                <span class="etiqueta-estado">2026</span> <strong>Actualización de Software, Homebrew y Artículos Técnicos:</strong><br>
+                Incorporación de enlaces activos en <a href="software.html">Software</a> y <a href="articulos.html">Artículos</a> a desarrollos modernos para ZX81 (creadores en <em>itch.io</em>, <em>Minstrel Issue 3</em>, <em>Chroma 81</em>) y guías actuales de restauración de hardware, cambio de membranas y mods de vídeo compuesto.
+              </li>
+              <li>
+                <span class="etiqueta-estado">2026</span> <strong>Preservación de Documentación Clásica:</strong><br>
+                Recuperación y consulta online en <a href="documentacion.html">Documentación</a> del manual original escaneado de <em>Contabilidad General</em> (Investrónica S.A.) junto con los manuales de <em>El Dictador</em> y <em>Wa-Tor</em>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="ficha-programa" id="archivo-2005-2008">
+            <h3>ARCHIVO HISTÓRICO DE NOVEDADES (2005–2008)</h3>
+            <ul class="lista-links">
+              <li>
+                <span class="etiqueta-caido">2005</span> <strong>Etapa fundacional del proyecto:</strong><br>
+                Creación de <em>ZX81 Resources</em> por Xavier Arbós con el objetivo de rescatar, documentar y traducir al castellano programas y manuales del Sinclair ZX81.
+              </li>
+              <li>
+                <span class="etiqueta-caido">2006–2008</span> <strong>Hitos del archivo clásico:</strong><br>
+                Reseñas sobre las versiones de <em>EightyOne (V0.43)</em> de Mike Wynne, la base de datos de <em>ZX81Stuff</em> de Simon Holdsworth, los prototipos industriales de <em>Rick Dickinson</em>, el certamen <em>Graphic Compo 2007</em> y enlaces a páginas pioneras como <em>Xavsnap</em>, <em>Ted Foolery</em>, <em>Stafford White</em>, <em>André Baune</em> y <em>Steven McDonald</em>.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIE DE PAGINA -->
+      <footer class="pie-pagina">
+        <strong>ZX81 Resources</strong> | Desde 2005 · Restaurado en 2026 para GitHub Pages<br>
+        Webmaster: <strong>Xavier Arbós</strong> | Contacto: <a href="mailto:xarbosa@hotmail.com">xarbosa@hotmail.com</a><br>
+        <img src="img/sprite2.gif" alt="ZX81" width="16" height="16" style="vertical-align:middle;"> Arqueología Informática Sinclair · Sin publicidad ni rastreadores
+      </footer>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

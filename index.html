@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio - ZX81 Resources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <style type="text/css">
+    /* =====================================================================
+       ESTILO SINCLAIR ZX81 RESOURCE CENTRE (SIMPLIFICADO / FUENTE ZX81)
+       ===================================================================== */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #000000;
+      color: #E8E8E8;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      image-rendering: pixelated;
+    }
+
+    /* CONTENEDOR PRINCIPAL FIJO AL VIEWPORT PARA SCROLL INTERNO */
+    .marco-principal {
+      display: flex;
+      flex-direction: column;
+      width: 980px;
+      max-width: 100%;
+      height: 100vh;
+      margin: 0 auto;
+      padding: 12px 12px 0 12px;
+      box-sizing: border-box;
+      background-color: #000000;
+    }
+
+    .cabecera-zx81,
+    .barra-menu {
+      flex-shrink: 0;
+    }
+
+    .zona-contenido {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .col-izquierda {
+      width: 210px;
+      flex-shrink: 0;
+      padding: 10px;
+      border-right: 1px solid #2A2A2A;
+      background-color: #000000;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+    .col-izquierda.inicio {
+      width: 220px;
+    }
+
+    .col-derecha {
+      width: 230px;
+      flex-shrink: 0;
+      padding: 10px;
+      border-left: 1px solid #2A2A2A;
+      background-color: #000000;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .col-central {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      background-color: #000000;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+      scrollbar-width: auto;
+      scrollbar-color: #888888 #141414;
+    }
+    .col-central.inicio {
+      padding: 10px;
+    }
+
+    /* BARRA DE DESPLAZAMIENTO SIEMPRE VISIBLE Y ARRASTRABLE EN EL BORDE DERECHO DE LA COLUMNA CENTRAL */
+    .col-central::-webkit-scrollbar {
+      width: 12px;
+      display: block;
+    }
+    .col-central::-webkit-scrollbar-track {
+      background: #141414;
+      border-left: 1px solid #333333;
+      border-right: 1px solid #333333;
+    }
+    .col-central::-webkit-scrollbar-thumb {
+      background: #777777;
+      border: 2px solid #141414;
+      min-height: 40px;
+    }
+    .col-central::-webkit-scrollbar-thumb:hover {
+      background: #EE0000;
+    }
+    .col-central::-webkit-scrollbar-thumb:active {
+      background: #FF2222;
+    }
+    .col-central::-webkit-scrollbar-button {
+      display: block;
+      height: 12px;
+      background-color: #222222;
+      border: 1px solid #333333;
+    }
+
+    .col-izquierda::-webkit-scrollbar,
+    .col-derecha::-webkit-scrollbar {
+      width: 6px;
+    }
+    .col-izquierda::-webkit-scrollbar-track,
+    .col-derecha::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    .col-izquierda::-webkit-scrollbar-thumb,
+    .col-derecha::-webkit-scrollbar-thumb {
+      background: #333333;
+    }
+    .col-izquierda::-webkit-scrollbar-thumb:hover,
+    .col-derecha::-webkit-scrollbar-thumb:hover {
+      background: #EE0000;
+    }
+
+    a:link {
+      color: #4DA6FF;
+      text-decoration: underline;
+    }
+    a:visited {
+      color: #3385FF;
+      text-decoration: underline;
+    }
+    a:hover {
+      color: #FFFFFF;
+      background-color: #CC0000;
+      text-decoration: none;
+    }
+
+    /* CABECERA CON LOGOTIPO OFICIAL SINCLAIR ZX81 */
+    .cabecera-zx81 {
+      background-color: #000000;
+      color: #FFFFFF;
+      padding: 14px 12px 12px 12px;
+      border-bottom: 2px solid #EE0000;
+    }
+    .logo-img-cabecera {
+      display: block;
+      height: 64px;
+      width: auto;
+      image-rendering: pixelated;
+    }
+    .subtitulo-cabecera {
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 12px;
+      color: #1E78FF;
+      letter-spacing: 0.5px;
+      margin-top: 6px;
+    }
+    .franja-rainbow {
+      display: none;
+    }
+
+    /* MENÚ SUPERIOR LIMPIO */
+    .barra-menu {
+      background-color: #000000;
+      border-bottom: 1px solid #444444;
+      padding: 9px 6px;
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 11px;
+      text-align: center;
+      color: #444444;
+    }
+    .barra-menu a {
+      color: #E8E8E8;
+      text-decoration: none;
+      padding: 3px 6px;
+    }
+    .barra-menu a:hover {
+      background-color: transparent;
+      color: #1E78FF;
+    }
+    .barra-menu a.activo {
+      background-color: transparent;
+      color: #FF0000;
+      font-weight: bold;
+      border-bottom: 2px solid #EE0000;
+    }
+
+    /* SECCIONES SIMPLIFICADAS (SIN CAJAS NI MARCOS REDUNDANTES) */
+    .caja-seccion {
+      margin-bottom: 20px;
+      background-color: transparent;
+    }
+
+    /* TÍTULOS DE SECCIÓN CON TIPOGRAFÍA ESTILO ZX81 ORIGINAL (8x8 PIXELES) */
+    .titulo-seccion,
+    .titulo-seccion-rojo,
+    .ficha-programa h3 {
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      padding: 4px 0 5px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #EE0000;
+      margin: 0 0 8px 0;
+      background-color: transparent;
+    }
+    .titulo-seccion {
+      color: #1E78FF;
+    }
+    .titulo-seccion-rojo {
+      color: #FF0000;
+    }
+    .titulo-seccion a, .titulo-seccion-rojo a {
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      color: #CCCCCC !important;
+      float: right;
+      text-decoration: none;
+    }
+    .titulo-seccion a:hover, .titulo-seccion-rojo a:hover {
+      color: #FF0000 !important;
+      background-color: transparent !important;
+    }
+
+    .contenido-caja {
+      padding: 2px 0;
+      line-height: 1.55;
+      color: #E0E0E0;
+    }
+
+    /* BLOQUES DE CÓDIGO Y PROMPT DEL ZX81 */
+    .prompt-zx81 {
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      background-color: #080808;
+      color: #FFFFFF;
+      border-left: 3px solid #EE0000;
+      padding: 8px 12px;
+      margin-bottom: 18px;
+    }
+    .cursor-inverso {
+      background-color: #FF0000;
+      color: #FFFFFF;
+      padding: 0 4px;
+    }
+
+    /* FICHAS DE SOFTWARE / MANUALES SIMPLIFICADAS */
+    .ficha-programa {
+      background-color: transparent;
+      padding: 4px 0 12px 0;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #2A2A2A;
+      color: #E0E0E0;
+    }
+    .ficha-programa h3 {
+      color: #FFFFFF;
+      border-bottom: 1px solid #EE0000;
+      margin: 0 0 10px 0;
+      font-size: 13px;
+    }
+
+    /* PORTADAS Y MINIATURAS SIN DOBLE BORDE */
+    .portada-programa {
+      background-color: transparent;
+      color: #FF0000;
+      padding: 2px;
+      text-align: center;
+      font-family: 'VT323', monospace;
+    }
+    .portada-programa img {
+      border: 1px solid #666666;
+      display: block;
+      margin: 0 auto 4px auto;
+      background-color: #000000;
+    }
+
+    /* GALERÍA DE PÁGINAS ESCANEADAS DEL MANUAL */
+    .galeria-paginas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+      padding: 6px 0;
+      background-color: transparent;
+    }
+    .galeria-paginas a {
+      display: inline-block;
+      border: 1px solid #444444;
+      background-color: #000000;
+      padding: 3px;
+      text-align: center;
+      text-decoration: none;
+      font-family: 'VT323', monospace;
+      font-size: 14px;
+      color: #FF0000;
+    }
+    .galeria-paginas a:hover {
+      background-color: #1A0000;
+      color: #FFFFFF;
+      border-color: #EE0000;
+    }
+    .galeria-paginas img {
+      display: block;
+      width: 96px;
+      height: 80px;
+      object-fit: cover;
+      margin-bottom: 2px;
+    }
+
+    ul.lista-links {
+      margin: 4px 0 4px 16px;
+      padding: 0;
+    }
+    ul.lista-links li {
+      margin-bottom: 7px;
+      color: #CCCCCC;
+    }
+    ul.lista-links li strong {
+      color: #1E78FF;
+    }
+    ul.lista-links li a strong {
+      color: #4DA6FF;
+    }
+    ul.lista-links li a:hover strong {
+      color: #FFFFFF;
+    }
+
+    code {
+      background-color: #111111;
+      color: #FF4444;
+      padding: 1px 4px;
+    }
+
+    .etiqueta-estado {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      padding: 1px 5px;
+      background-color: #EE0000;
+      color: #FFFFFF;
+    }
+    .etiqueta-caido {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      padding: 1px 5px;
+      background-color: #1A1A1A;
+      color: #888888;
+    }
+
+    .pie-pagina {
+      margin-top: 24px;
+      background-color: #000000;
+      color: #AAAAAA;
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      text-align: center;
+      padding: 14px 10px;
+      border-top: 2px solid #EE0000;
+    }
+    .pie-pagina strong {
+      color: #FF0000;
+    }
+    .pie-pagina a {
+      color: #1E78FF;
+    }
+
+    /* VISOR LIGHTBOX PARA AMPLIAR IMÁGENES */
+    .img-zoomable {
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .img-zoomable:hover {
+      border-color: #1E78FF !important;
+    }
+    .lightbox-zx81 {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox-zx81.activo {
+      display: flex;
+    }
+    .lightbox-zx81 img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border: 2px solid #EE0000;
+      background: #000000;
+    }
+  </style>
+</head>
+<body>
+
+<div class="marco-principal">
+  <!-- CABECERA OFICIAL CON LOGO SINCLAIR ZX81 -->
+  <header class="cabecera-zx81">
+      <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+          <td valign="middle">
+            <a href="index.html" style="text-decoration:none; background:transparent;">
+              <img src="img/logo-sinclair-zx81.png" alt="Sinclair ZX81" class="logo-img-cabecera">
+            </a>
+            <div class="subtitulo-cabecera">LA WEB DE LOS USUARIOS DEL ZX81 · ARQUEOLOGÍA INFORMÁTICA SINCLAIR</div>
+          </td>
+          <td align="right" valign="bottom" style="font-family:'Courier New', monospace; font-size:11px; color:#CCCCCC;">
+            © 1981 SINCLAIR RESEARCH LTD.<br>
+            WEBMASTER: XAVIER ARBÓS (DESDE 2005)
+          </td>
+        </tr>
+      </table>
+    </header>
+
+  <!-- BARRA DE MENU PRINCIPAL -->
+  <nav class="barra-menu">
+      <a href="index.html" class="activo">Inicio</a> | <a href="novedades.html">Novedades</a> | <a href="fotogaleria.html">Fotogalería</a> | <a href="magazines.html">Magazines / Revistas</a> | <a href="load.html">LOAD ""</a> | <a href="software.html">Software recuperado</a> | <a href="documentacion.html">Documentación</a> | <a href="tiendas.html">Tiendas</a> | <a href="libros.html">Libros</a> | <a href="articulos.html">Artículos</a> | <a href="forums.html">Forums</a> | <a href="emuladores.html">Emuladores</a> | <a href="contactar.html">Contactar</a>
+    </nav>
+
+  <!-- CONTENIDO DE LA PAGINA -->
+  <div class="zona-contenido">
+    <!-- COLUMNA IZQUIERDA -->
+    <aside class="col-izquierda inicio">
+
+      <div class="caja-seccion" style="text-align:center;">
+        <div class="titulo-seccion">ZX81 Resources</div>
+        <div class="contenido-caja">
+          <img src="img/genzx.gif" alt="Mascota ZX81" width="160" style="background:#000000; border:1px solid #444444; padding:3px;"><br>
+          <span style="font-size:9px; color:#AAAAAA;">El ordenador personal de 1K</span>
+        </div>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion">Emuladores <a href="emuladores.html">[Ver más »]</a></div>
+        <div class="contenido-caja">
+          <ul class="lista-links">
+            <li><a href="https://sourceforge.net/projects/eightyone-sinclair-emulator/" target="_blank"><strong>EightyOne</strong></a><br>Emulador de referencia de Mike Wynne para Windows.</li>
+            <li><a href="http://www.zx81stuff.org.uk/" target="_blank"><strong>ZX81Stuff (JtyOne)</strong></a><br>Juega online a más de 450 títulos en el navegador.</li>
+            <li><a href="https://www.zx-81.co.uk/" target="_blank"><strong>ZX-81.co.uk</strong></a><br>Proyectos y emulación (VB81 / XuR).</li>
+          </ul>
+          <div align="right"><a href="emuladores.html"><strong>Ir a sección Emuladores »</strong></a></div>
+        </div>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion">Fotogalería <a href="fotogaleria.html">[Abrir »]</a></div>
+        <div class="contenido-caja" style="text-align:center;">
+          <a href="fotogaleria.html"><strong>Entrar a Fotogalería »</strong></a>
+        </div>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion">Tiendas &amp; Forums <a href="tiendas.html">[Ver »]</a></div>
+        <div class="contenido-caja">
+          <ul class="lista-links">
+            <li><a href="tiendas.html"><strong>Tiendas y Repuestos:</strong></a> SellMyRetro, RWAP Services, membranas y ampliaciones.</li>
+            <li><a href="forums.html"><strong>Forums Activos:</strong></a> Sinclair ZX World, Foro Speccy.org y ZX81.org.uk.</li>
+          </ul>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- COLUMNA CENTRAL CON SCROLL -->
+    <main class="col-central inicio">
+      <div class="caja-seccion">
+        <div class="titulo-seccion-rojo">Bienvenidos a la Web de la Arqueología Sinclair</div>
+        <div class="contenido-caja" style="display:flex; gap:14px; align-items:flex-start;">
+          <div style="flex:1;">
+            <p style="margin-top:0;"><strong>¡Saludos desde mi cursor inverso <span class="cursor-inverso">K</span> listo para recibir órdenes!</strong> Nací en Cambridge en 1981 con una carcasa negra moldeada por Rick Dickinson, un teclado de membrana plano, un procesador Z80A a 3,25 MHz y apenas <strong>1 KB de memoria RAM</strong>. Muchos me subestimaron por mi tamaño y por mi pantalla en blanco y negro sin sonido, pero fui la puerta de entrada de toda una generación a la informática doméstica y sigo guardando secretos sin explorar.</p>
+            <p style="margin-bottom:0;">En este archivo de <em>arqueología informática Sinclair</em>, mantenido desde 2005, conservo mi historia viva: manuales originales, esquemas técnicos, revistas de época y programas rescatados para que puedas volver a teclear <code>LOAD ""</code> y ejecutar mi legado hoy mismo, ya sea en mi hardware original o mediante emuladores.</p>
+          </div>
+          <div style="flex-shrink:0; text-align:center; width:165px;">
+            <img src="img/fig08_1.jpg" alt="Pantalla ZX81 con cursor K" style="width:165px; height:auto; border:1px solid #444444; background:#FFFFFF; padding:2px; display:block; margin:0 auto 4px auto;">
+            <span style="font-size:9px; color:#AAAAAA;">Cursor [K] en pantalla</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion">Guía y Resumen de Secciones del Portal</div>
+        <div class="contenido-caja">
+          <p style="margin-top:0;">A continuación encontrarás un recorrido completo por todas las secciones que componen este archivo sobre el Sinclair ZX81:</p>
+          <ul class="lista-links">
+            <li>
+              <a href="novedades.html"><strong>Novedades</strong></a> — Registro cronológico de actualizaciones del portal: la reconstrucción modular de 2026 y el archivo histórico (2005–2008) con reseñas sobre <em>EightyOne V0.43</em>, <em>ZX81Stuff</em>, los prototipos de <em>Rick Dickinson</em>, <em>Graphic Compo 2007</em> y autores destacados de la escena.
+            </li>
+            <li>
+              <a href="fotogaleria.html"><strong>Fotogalería</strong></a> — Galería visual dedicada a la ilustración original al óleo pintada por <em>John Harris</em> en 1981 para la cubierta del manual oficial, junto a enlaces a colecciones fotográficas de ediciones europeas (como la caja alemana) y pioneros de los clones compatibles.
+            </li>
+            <li>
+              <a href="magazines.html"><strong>Magazines / Revistas</strong></a> — Hemeroteca y enlaces a publicaciones históricas y fanzines especializados en ZX81 y Timex TS1000, incluyendo revistas internacionales (<em>Sync Magazine</em>, <em>SyncWare News</em>, <em>Sinclair Programs</em>, <em>Ordi-5</em>, <em>Programación Popular</em>) y españolas (<em>El Ordenador Personal</em>, <em>Input Sinclair</em>, <em>Boletín Ventamatic</em> y <em>Revista ZX</em>).
+            </li>
+            <li>
+              <a href="load.html"><strong>LOAD ""</strong></a> — Directorio internacional verificado de portales, preservaciones TOSEC en Internet Archive y repositorios donde descargar cintas, ROMs y programas en formatos <code>.P</code>, <code>.O</code>, <code>.TZX</code> y <code>.WAV</code>, tanto clásicos como desarrollos <em>homebrew</em> modernos.
+            </li>
+            <li>
+              <strong>Software Recuperado</strong> — Catálogo propio de programas convertidos a formato <code>.P</code>, revisados y traducidos al castellano para ejecutar en emuladores o en un ZX81 real, destacando títulos de 16K como <em>El Dictador</em> (Indescomp), <em>Wa-Tor</em>, <em>Contabilidad General</em> (Investrónica) y otras utilidades históricas. <strong>Esta sección estará disponible próximamente y constituirá una parte importante en la actualización de este portal.</strong>
+            </li>
+            <li>
+              <a href="documentacion.html"><strong>Documentación</strong></a> — Esta página es una biblioteca centralizada de preservación histórica para que cualquier aficionado, coleccionista o investigador pueda comprender, reparar y hacer funcionar un ordenador Sinclair ZX81 y sus variantes internacionales. Su propósito se articula en tres ejes principales:
+              <ul style="margin: 4px 0 6px 16px; padding: 0;">
+                <li style="margin-bottom: 4px;"><strong>Rescatar el conocimiento original de época:</strong> Evitar que se pierdan los manuales de usuario y guías de funcionamiento que acompañaban tanto al ordenador como a sus accesorios y programas comerciales de los años ochenta.</li>
+                <li style="margin-bottom: 4px;"><strong>Facilitar el mantenimiento y la reparación:</strong> Reunir esquemas y documentación técnica que permitan restaurar equipos físicos reales o entender cómo operaban sus periféricos y ampliaciones.</li>
+                <li style="margin-bottom: 4px;"><strong>Abarcar todo el ecosistema global:</strong> No limitarse al modelo británico original, sino integrar la historia documental de sus versiones y clones fabricados en otros países (como Estados Unidos, Francia o Brasil), ofreciendo además las bases internas del sistema para su estudio o emulación.</li>
+              </ul>
+              En esencia, funciona como un archivo de consulta de referencia que conecta el hardware y el software clásico con la documentación necesaria para que no caigan en el olvido.
+            </li>
+            <li>
+              <a href="tiendas.html"><strong>Tiendas y Hardware</strong></a> — Recursos activos para conservar, reparar o ampliar un ZX81 físico: réplicas y clones modernos (<em>Wilco81</em>), interfaces de carga por tarjeta SD (<em>SD81Booster</em>), salidas de vídeo RGB/SCART con color y sonido AY (<em>Chroma 81</em>), membranas de teclado, ampliaciones de RAM y reproducciones de cajas.
+            </li>
+            <li>
+              <a href="libros.html"><strong>Libros y Manuales</strong></a> — Bibliografía fundamental sobre programación en BASIC y código máquina Z80, con acceso directo a la edición HTML íntegra del manual oficial de <em>Steven Vickers</em> y colecciones digitalizadas por países (España, Reino Unido, Estados Unidos y Brasil para los clones TK82/TK85/CP-200).
+            </li>
+            <li>
+              <a href="manual-zx81.html"><strong>Manual ZX81 BASIC (Online)</strong></a> — Edición web completa e integrada del manual original <em>Sinclair ZX81 BASIC Programming</em> (Steven Vickers, 1981), navegable por índice lateral a través de sus 28 capítulos, 3 apéndices (A, B y C) y diagramas originales.
+            </li>
+            <li>
+              <a href="articulos.html"><strong>Artículos Técnicos</strong></a> — Estudios sobre la arquitectura interna del Z80A en el ZX81 (modos <code>SLOW</code> y <code>FAST</code>), optimización de código en 1024 bytes (1K RAM), artículos de época escaneados sobre gestión comercial e interfaces universales, y guías de modificación de vídeo compuesto y ensamblador Z80.
+            </li>
+            <li>
+              <a href="forums.html"><strong>Forums y Comunidad</strong></a> — Punto de encuentro con los foros internacionales e hispanohablantes más activos (<em>Sinclair ZX World</em>, <em>tlienhard.com</em>, <em>Speccy.org</em> y archivos TS1000) para resolver dudas de reparación, hardware y desarrollos Z80.
+            </li>
+            <li>
+              <a href="emuladores.html"><strong>Emuladores ZX81</strong></a> — Recopilación de emuladores para Windows (<em>EightyOne</em>, <em>VB81 XuR</em>), navegador web (<em>JtyOne</em>, <em>JSZeddy</em>), sistemas multi-emulador (<em>RetroBat</em>) y dispositivos Android (<em>Zed Ex</em>), acompañados de utilidades de conversión de cintas y ficheros <code>.P</code>.
+            </li>
+            <li>
+              <a href="contactar.html"><strong>Contactar</strong></a> — Canal directo de comunicación con el webmaster <em>Xavier Arbós</em> para aportar cintas originales, manuales, listados inéditos o colaborar en la preservación y traducción de software del Sinclair ZX81.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PIE DE PAGINA -->
+      <footer class="pie-pagina">
+      <strong>ZX81 Resources</strong> | Desde 2005 · Restaurado en 2026 para GitHub Pages<br>
+      Webmaster: <strong>Xavier Arbós</strong> | Contacto: <a href="mailto:xarbosa@hotmail.com">xarbosa@hotmail.com</a><br>
+      <img src="img/sprite2.gif" alt="ZX81" width="16" height="16" style="vertical-align:middle;"> Arqueología Informática Sinclair · Sin publicidad ni rastreadores
+    </footer>
+    </main>
+
+    <!-- COLUMNA DERECHA -->
+    <aside class="col-derecha">
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion-rojo">LOAD "" <a href="load.html">[Todos los links »]</a></div>
+        <div class="contenido-caja">
+          <div style="text-align:center; margin-bottom:8px;">
+            <a href="load.html" style="background:transparent;">
+              <img src="img/load.gif" alt="Barras de carga ZX81" style="width:100%; max-width:205px; height:auto; border:1px solid #444444; display:block; margin:0 auto;">
+            </a>
+          </div>
+          <ul class="lista-links">
+            <li><a href="http://www.zx81stuff.org.uk/" target="_blank"><strong>ZX81Stuff.org.uk</strong></a><br>Más de 450 programas en formato <code>.P</code> listos para cargar o jugar en la web.</li>
+            <li><a href="https://worldofspectrum.org/" target="_blank"><strong>World of Spectrum</strong></a><br>Archivo de preservación Sinclair.</li>
+          </ul>
+          <div align="right"><a href="load.html"><strong>Más páginas LOAD "" »</strong></a></div>
+        </div>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion">Magazines / Revistas <a href="magazines.html">[Ver todas »]</a></div>
+        <div class="contenido-caja">
+          <ul class="lista-links">
+            <li><a href="magazines.html"><strong>Publicaciones clásicas:</strong></a> <em>Sinclair User</em>, <em>Sinclair Programs</em>, <em>ZX-TEAM Magazine</em>, <em>Interface</em>, <em>Input</em> y <em>Microhobby del Brasil</em>.</li>
+          </ul>
+          <div align="right"><a href="magazines.html"><strong>Ir a Magazines / Revistas »</strong></a></div>
+        </div>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion">Libros (Links) <a href="libros.html">[Biblioteca »]</a></div>
+        <div class="contenido-caja">
+          <ul class="lista-links">
+            <li><a href="manual-zx81.html"><strong>Manual ZX81 BASIC Programming (Steven Vickers):</strong></a> Edición HTML completa integrada con índice de capítulos.</li>
+            <li><a href="libros.html"><strong>Manuales y desensamblados:</strong></a> <em>Complete ZX81 ROM Disassembly</em>, <em>Mastering Machine Code</em> y colección brasileña <em>TK82 / CP2000</em>.</li>
+          </ul>
+          <div align="right"><a href="libros.html"><strong>Ir a sección Libros »</strong></a></div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+</body>
+</html>
