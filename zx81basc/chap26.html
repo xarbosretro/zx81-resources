@@ -1,0 +1,102 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 26: Uso de código máquina</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+26 - Uso de código máquina</font></font></b>
+<p><font face="Arial,Helvetica">Este capítulo está escrito para quienes comprenden el
+código máquina del Z80, el conjunto de instrucciones que utiliza el chip procesador Z80.
+Si no lo conoce pero le gustaría aprenderlo, existen libros sobre el tema; dos obras
+introductorias son «Programming the Z80» de Rodnay Zaks, publicado por Sybex a unas
+&pound;10, y «Z80 and 8080 Assembly language programming» de Kathe Spracklen, publicado
+por Hayden a unas &pound;5,25.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La referencia definitiva es el
+«Z80 Assembly Language Programming Manual» junto con el «Z80-CPU, Z80A-CPU Technical
+Manual», publicados por Zilog a unas &pound;6 la pareja, aunque difícilmente podrían
+recomendarse para principiantes.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las rutinas en código máquina pueden
+ejecutarse desde dentro de un programa BASIC mediante la función <b>USR</b>. El argumento
+de <b>USR</b> es la dirección inicial de la rutina, y su resultado es un entero sin signo
+de dos bytes: el contenido del par de registros BC al regresar. La dirección de retorno a
+BASIC se apila de la forma habitual, por lo que el regreso se realiza mediante una
+instrucción Z80 <code>RET</code>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Existen ciertas restricciones para las
+rutinas <b>USR</b>:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) Al regresar, los registros IY e I
+deben tener los valores 4000h y 1Eh.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) La rutina de visualización utiliza
+los registros A', F', IX, IY y R, por lo que una rutina <b>USR</b> no debe usarlos si
+está activo el modo de cálculo y visualización (SLOW). (Ni siquiera es seguro leer el par
+AF').</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Los buses de control, datos y
+direcciones están todos expuestos en la parte trasera del ZX81, por lo que puede hacer
+casi cualquier cosa con un ZX81 que pueda hacer con un Z80. Sin embargo, el hardware del
+ZX81 puede estorbar en ocasiones, especialmente en modo de cálculo y visualización. Aquí
+tiene un diagrama de las conexiones expuestas en la parte trasera.</font>
+<center>
+<p><img SRC="fig26_1.jpg" height=158 width=546></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un fragmento de código máquina en
+mitad de la memoria corre el riesgo de ser sobrescrito por el sistema BASIC. Algunos
+lugares más seguros son:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) En una sentencia <b>REM</b>:
+escriba una sentencia <b>REM</b> con suficientes caracteres para albergar su código
+máquina, que luego introducirá con POKE. Póngala como la primera línea del programa, o
+podría desplazarse. Evite las instrucciones <code>HALT</code>, ya que se reconocerán
+como el final de la sentencia <b>REM</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) En una cadena: cree una cadena
+lo bastante larga y asigne después un byte de código máquina a cada carácter. Las
+cadenas siempre son susceptibles de moverse por la memoria.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En el apéndice A, el juego de
+caracteres, encontrará los caracteres y las instrucciones Z80 escritos unos junto a
+otros en orden, lo que le resultará muy útil al introducir código.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) En la parte superior de la
+memoria. Cuando se enciende el ZX81, comprueba cuánta memoria hay y sitúa la pila de la
+máquina justo arriba del todo, de modo que no queda espacio allí para rutinas <b>USR</b>.
+Almacena la dirección del primer byte inexistente (por ejemplo, 17K, o 17408, si tiene 1K
+de memoria) en una variable del sistema conocida como RAMTOP, en los dos bytes con
+direcciones 16388 y 16389. <b>NEW</b>, por su parte, no realiza una comprobación completa
+de memoria, sino que solo comprueba hasta justo antes de la dirección guardada en RAMTOP.
+Así, si introduce con POKE la dirección de un byte existente en RAMTOP, para <b>NEW</b>
+toda la memoria a partir de ese byte queda fuera del sistema BASIC y no se toca. Por
+ejemplo, suponga que tiene 1K de memoria y acaba de encender el ordenador.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT
+PEEK</b> 16388+256*<b>PEEK</b> 16389</font>
+<p><font face="Arial,Helvetica">le indica la dirección (17408) del primer byte inexistente.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Suponga ahora que tiene una rutina
+<b>USR</b> de 20 bytes de longitud. Quiere cambiar RAMTOP a 17388 = 236 + 256*67 (¿cómo
+calcularía esto en el ordenador?), así que escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>POKE</b>
+16388,236</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>POKE</b>
+16389,67</font>
+<p><font face="Arial,Helvetica">y después <b>NEW</b>. Los veinte bytes de memoria desde
+la dirección 17388 hasta la 17407 son ahora suyos para hacer con ellos lo que quiera. Si
+vuelve a escribir <b>NEW</b>, no afectará a estos veinte bytes.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La parte superior de la memoria es un
+buen lugar para las rutinas <b>USR</b>: es seguro (incluso frente a <b>NEW</b>) e inmóvil.
+Su principal inconveniente es que no se guarda con <b>SAVE</b>.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Funciones: <b>USR</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>NEW</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Haga que RAMTOP sea igual a 16700 y ejecute después
+<b>NEW</b>. Se hará una idea de lo que ocurre cuando la memoria se llena.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap25.html">Anterior: Capítulo 25</a>&nbsp;&nbsp;&nbsp;
+<a href="chap27.html">Siguiente: Capítulo 27</a></font>
+</body>
+</html>

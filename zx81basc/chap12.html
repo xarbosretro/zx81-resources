@@ -1,0 +1,250 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 12: Bucles</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+12 - Bucles</font></font></b>
+<p><font face="Arial,Helvetica">Suponga que quiere introducir cinco números y sumarlos.
+Una forma (no escriba esto a menos que se sienta muy obediente) es escribir</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> TOTAL=0</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>LET</b> TOTAL=TOTAL+A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>LET</b> TOTAL=TOTAL+A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>LET</b> TOTAL=TOTAL+A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+80 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+90 <b>LET</b> TOTAL=TOTAL+A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+100 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+110 <b>LET</b> TOTAL=TOTAL+A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+120 <b>PRINT</b> TOTAL</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este método no es una buena práctica
+de programación. Puede resultar más o menos manejable para cinco números, pero puede
+imaginar lo tedioso que sería un programa así para sumar diez números, y para cien sería
+sencillamente imposible.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Mucho mejor es establecer una variable
+que cuente hasta cinco y luego detenga el programa, así (este sí debería escribirlo):</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> TOTAL=0</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>LET</b> COUNT=1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>REM</b> COUNT = NUMBER OF TIMES THAT A HAS BEEN INPUT SO FAR</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>LET</b> TOTAL=TOTAL+A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>LET</b> COUNT=COUNT+1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>IF</b> COUNT&lt;=5 <b>THEN GOTO</b> 30</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+80 <b>PRINT</b> TOTAL</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe lo fácil que sería cambiar la
+línea 70 para que este programa sume diez números, o incluso cien.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este tipo de conteo es tan útil que
+existen dos sentencias especiales para facilitarlo: la sentencia <b>FOR</b> y la sentencia
+<b>NEXT</b>. Siempre se utilizan juntas. Con ellas, el programa que acaba de escribir hace
+exactamente lo mismo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> TOTAL=0</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> C=1 <b>TO</b> 5</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>REM</b> C = NUMBER OF TIMES THAT A HAS BEEN INPUT SO FAR</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>LET</b> TOTAL=TOTAL+A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>NEXT</b> C</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+80 <b>PRINT</b> TOTAL</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (Para obtener este programa a partir
+del anterior solo tiene que editar las líneas 20, 40, 60 y 70. <b>TO</b> es SHIFT 4).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe que hemos cambiado COUNT por C.
+La variable contadora —o <u>variable de control</u>— de un bucle <b>FOR</b>-<b>NEXT</b>
+debe tener una sola letra como nombre.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El efecto de este programa es que C
+recorre los valores 1 (el <u>valor inicial</u>), 2, 3, 4 y 5 (el <u>límite</u>), y para
+cada uno se ejecutan las líneas 30, 40 y 50. Luego, cuando C ha completado sus cinco
+valores, se ejecuta la línea 80.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Una sutileza adicional es que la
+variable de control no tiene por qué aumentar de 1 en 1 cada vez: puede cambiar ese 1
+por cualquier otro valor usando una cláusula <b>STEP</b> en la sentencia <b>FOR</b>.
+La forma más general de una sentencia <b>FOR</b> es</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>FOR</b>
+variable de control = valor inicial <b>TO</b> límite <b>STEP</b> incremento</font>
+<p><font face="Arial,Helvetica">donde la variable de control es una sola letra, y el valor
+inicial, el límite y el incremento (paso) son todos expresiones numéricas. Así, si
+sustituye la línea 20 del programa por</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> C=1 <b>TO</b> 5 <b>STEP</b> 3/2</font>
+<p><font face="Arial,Helvetica">entonces C recorrerá los valores 1, 2.5 y 4. Observe que
+no tiene por qué limitarse a números enteros, y también que el valor de control no tiene
+que alcanzar el límite exactamente: sigue repitiendo el bucle mientras sea menor o igual
+que el límite (pero véase el ejercicio 4).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Debe tener cuidado si ejecuta dos
+bucles <b>FOR</b>-<b>NEXT</b> a la vez, uno dentro del otro. Pruebe este programa, que
+imprime un juego completo de fichas de dominó del doble seis:</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="403" >
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> M=0 <b>TO</b> 6</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> N=0 <b>TO</b> M</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> M;":";N;" ";</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>PRINT</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>NEXT</b> M</font></td>
+
+<td><font face="Arial,Helvetica">bucle N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">bucle N</font></td>
+
+<td><font face="Arial,Helvetica">bucle M</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">bucle M</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Puede ver que el bucle N está
+completamente dentro del bucle M: están correctamente anidados. Lo que debe evitarse es
+que dos bucles <b>FOR-NEXT</b> se solapen sin que uno esté completamente dentro del otro,
+así:</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="430" >
+<tr VALIGN=CENTER>
+<td><u><font face="Arial,Helvetica">INCORRECTO</font></u></td>
+
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> M=0 <b>TO</b> 6</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> N=0 <b>TO</b> M</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> M;":";N;" ";</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>NEXT</b> M</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>PRINT</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>NEXT</b> N</font></td>
+
+<td><font face="Arial,Helvetica">bucle M</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">bucle M</font>
+<p>&nbsp;</td>
+
+<td><font face="Arial,Helvetica">bucle N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; |</font>
+<p><font face="Arial,Helvetica">bucle N</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Los bucles <b>FOR-NEXT</b> deben estar
+o bien uno dentro del otro, o bien completamente separados.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Otra cosa que debe evitar es saltar al
+interior de un bucle <b>FOR-NEXT</b> desde fuera. La variable de control solo se prepara
+adecuadamente cuando se ejecuta su sentencia <b>FOR</b>, y si se salta esta, la sentencia
+<b>NEXT</b> confundirá al ordenador. Si tiene suerte, obtendrá el informe de error 1 o 2
+(que significa que una sentencia <b>NEXT</b> no contiene una variable de control reconocida).</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>FOR</b>,
+<b>NEXT</b>,
+<b>TO</b>,
+<b>STEP</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Reescriba el programa del capítulo 11 que imprime el
+juego de caracteres utilizando un bucle <b>FOR-NEXT</b>. (La respuesta está en el capítulo 13).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Una variable de control no tiene solo un nombre y un
+valor, como una variable ordinaria, sino también un límite, un incremento (paso) y un
+número de línea al que volver en cada vuelta (la línea siguiente a la sentencia <b>FOR</b>
+donde se creó). Convénzase, primero, de que cuando se ejecuta la sentencia <b>FOR</b> toda
+esta información está disponible (usando el valor inicial como primer valor que toma) y,
+segundo, de que (tomando como ejemplo nuestros programas segundo y tercero) esta
+información basta para convertir la única línea</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>NEXT</b>
+C</font>
+<p><font face="Arial,Helvetica">en las dos líneas</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+C=C+1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>IF</b>
+C&lt;=5 <b>THEN GOTO</b> 30</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (En realidad aquí hemos hecho un poco
+de trampa: debería ser <b>GOTO</b> 21 en lugar de <b>GOTO</b> 30, lo cual tendrá el mismo
+efecto en nuestro programa).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Ejecute el programa y luego escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT</b>
+C</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¿Por qué la respuesta es 6 y no 5?</font>
+<p><font face="Arial,Helvetica">[Respuesta: la sentencia <b>NEXT</b> de la línea 60 se
+ejecuta 5 veces y cada vez se suma 1 a C]. ¿Qué ocurre si pone <b>STEP</b> 2 en la línea 20?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Modifique el tercer programa para que, en lugar de
+sumar automáticamente cinco números, le pida que introduzca cuántos números desea sumar.
+Cuando ejecute este programa, ¿qué ocurre si introduce 0, indicando que no desea sumar
+ningún número? ¿Por qué cabría esperar que esto causara problemas al ordenador, aunque esté
+claro lo que usted quiere decir? (El ordenador tiene que buscar la sentencia <b>NEXT</b> C,
+lo cual no suele ser necesario). De hecho, todo esto ya está previsto.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. Pruebe este programa, para imprimir los números del 1
+al 10 en orden inverso:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=10 <b>TO</b> 1 <b>STEP</b> -1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Conviértalo en un programa que no use
+bucles <b>FOR-NEXT</b> del mismo modo que convertiría el programa 3 en el programa 2
+(véase el ejercicio 2). ¿Por qué el paso negativo lo hace ligeramente distinto?</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap11.html">Anterior: Capítulo 11</a>&nbsp;&nbsp;&nbsp;
+<a href="chap13.html">Siguiente: Capítulo 13</a></font>
+</body>
+</html>

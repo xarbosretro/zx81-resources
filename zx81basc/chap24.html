@@ -1,0 +1,541 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 24: Contar con los dedos</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+24 - Contar con los dedos</font></font></b>
+<p><font face="Arial,Helvetica">El próximo capítulo escarba un poco en las entrañas del
+ordenador, pero antes de verlo conviene describir cómo cuentan los ordenadores: lo hacen
+mediante el sistema <u>binario</u>, lo que significa que no tienen dedos índice, corazón,
+anular ni meñique —son todo pulgares.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La mayoría de las lenguas europeas
+cuentan siguiendo un patrón más o menos regular de decenas; en inglés o español, por
+ejemplo, aunque empieza de forma algo irregular, pronto se estabiliza en grupos regulares:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; veinte, veintiuno, veintidós,..., veintinueve</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; treinta, treinta y uno, treinta y dos,..., treinta y nueve</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; cuarenta, cuarenta y uno, cuarenta y dos,..., cuarenta y nueve</font>
+<p><font face="Arial,Helvetica">y así sucesivamente, y esto se vuelve aún más
+sistemático con los números arábigos que empleamos. Sin embargo, la única razón para
+usar diez es que da la casualidad de que tenemos diez dedos en las manos.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Supongamos ahora que los marcianos
+tienen tres dedos más en cada mano (en la medida en que puedan llamarse dedos): así que,
+en lugar de usar nuestro sistema decimal, de base diez, utilizan un sistema
+<u>hexadecimal</u> (o <u>hex</u>, para abreviar), basado en dieciséis. Necesitan seis
+dígitos hexadecimales adicionales además de los diez que usamos nosotros, y da la
+casualidad de que los escriben como A, B, C, D, E y F. ¿Y qué viene después de la F?
+Igual que nosotros, con diez dedos, escribimos 10 para el diez, ellos, con dieciséis,
+escriben 10 para el dieciséis. Su sistema numérico empieza así:</font>
+<br>&nbsp;
+<table WIDTH="231" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<i>Hex</i></font></td>
+
+<td><i><font face="Arial,Helvetica">Español</font></i></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+0</font></td>
+
+<td><font face="Arial,Helvetica">cero</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1</font></td>
+
+<td><font face="Arial,Helvetica">uno</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+2</font></td>
+
+<td><font face="Arial,Helvetica">dos</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+9</font></td>
+
+<td><font face="Arial,Helvetica">nueve</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">igual que el nuestro, pero luego continúa:</font>
+<br>&nbsp;
+<table WIDTH="417" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A</font></td>
+
+<td><font face="Arial,Helvetica">diez</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+B</font></td>
+
+<td><font face="Arial,Helvetica">once</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+C</font></td>
+
+<td><font face="Arial,Helvetica">doce</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+D</font></td>
+
+<td><font face="Arial,Helvetica">trece</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+E</font></td>
+
+<td><font face="Arial,Helvetica">catorce</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+F</font></td>
+
+<td><font face="Arial,Helvetica">quince</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10</font></td>
+
+<td><font face="Arial,Helvetica">dieciséis</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+11</font></td>
+
+<td><font face="Arial,Helvetica">diecisiete</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+19</font></td>
+
+<td><font face="Arial,Helvetica">veinticinco</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1A</font></td>
+
+<td><font face="Arial,Helvetica">veintiséis</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1B</font></td>
+
+<td><font face="Arial,Helvetica">veintisiete</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1F</font></td>
+
+<td><font face="Arial,Helvetica">treinta y uno</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20</font></td>
+
+<td><font face="Arial,Helvetica">treinta y dos</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+21</font></td>
+
+<td><font face="Arial,Helvetica">treinta y tres</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+9E</font></td>
+
+<td><font face="Arial,Helvetica">ciento cincuenta y ocho</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+9F</font></td>
+
+<td><font face="Arial,Helvetica">ciento cincuenta y nueve</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A0</font></td>
+
+<td><font face="Arial,Helvetica">ciento sesenta</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A1</font></td>
+
+<td><font face="Arial,Helvetica">ciento sesenta y uno</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font></td>
+
+<td><font face="Arial,Helvetica">:</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+FE</font></td>
+
+<td><font face="Arial,Helvetica">doscientos cincuenta y cuatro</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+FF</font></td>
+
+<td><font face="Arial,Helvetica">doscientos cincuenta y cinco</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+100</font></td>
+
+<td><font face="Arial,Helvetica">doscientos cincuenta y seis</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si está utilizando notación
+hexadecimal y desea dejarlo bien claro, escriba una «h» al final del número y diga
+«hexadecimal» (o «hex»). Por ejemplo, para ciento cincuenta y ocho, escriba «9Eh» y diga
+«nueve E hexadecimal».</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Se preguntará qué tiene que ver todo
+esto con los ordenadores. En realidad, los ordenadores se comportan como si tuvieran solo
+dos dígitos, representados por una tensión baja o apagado (0), y una tensión alta o
+encendido (1). Esto se llama sistema binario, y los dos dígitos binarios se denominan
+<u>bits</u>: así, un bit es 0 o 1.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En los distintos sistemas, la cuenta
+empieza así:</font>
+<br>&nbsp;
+<br>&nbsp;
+<table COLS=4 WIDTH="100%" >
+<tr>
+<td><i><font face="Arial,Helvetica">Español</font></i></td>
+
+<td><i><font face="Arial,Helvetica">Decimal</font></i></td>
+
+<td><i><font face="Arial,Helvetica">Hexadecimal</font></i></td>
+
+<td><i><font face="Arial,Helvetica">Binario</font></i></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">cero</font></td>
+
+<td><font face="Arial,Helvetica">0</font></td>
+
+<td><font face="Arial,Helvetica">0</font></td>
+
+<td><font face="Arial,Helvetica">0 o 0000</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">uno</font></td>
+
+<td><font face="Arial,Helvetica">1</font></td>
+
+<td><font face="Arial,Helvetica">1</font></td>
+
+<td><font face="Arial,Helvetica">1 o 0001</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">dos</font></td>
+
+<td><font face="Arial,Helvetica">2</font></td>
+
+<td><font face="Arial,Helvetica">2</font></td>
+
+<td><font face="Arial,Helvetica">10 o 0010</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">tres</font></td>
+
+<td><font face="Arial,Helvetica">3</font></td>
+
+<td><font face="Arial,Helvetica">3</font></td>
+
+<td><font face="Arial,Helvetica">11 o 0011</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">cuatro</font></td>
+
+<td><font face="Arial,Helvetica">4</font></td>
+
+<td><font face="Arial,Helvetica">4</font></td>
+
+<td><font face="Arial,Helvetica">100 o 0100</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">cinco</font></td>
+
+<td><font face="Arial,Helvetica">5</font></td>
+
+<td><font face="Arial,Helvetica">5</font></td>
+
+<td><font face="Arial,Helvetica">101 o 0101</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">seis</font></td>
+
+<td><font face="Arial,Helvetica">6</font></td>
+
+<td><font face="Arial,Helvetica">6</font></td>
+
+<td><font face="Arial,Helvetica">110 o 0110</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">siete</font></td>
+
+<td><font face="Arial,Helvetica">7</font></td>
+
+<td><font face="Arial,Helvetica">7</font></td>
+
+<td><font face="Arial,Helvetica">111 o 0111</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">ocho</font></td>
+
+<td><font face="Arial,Helvetica">8</font></td>
+
+<td><font face="Arial,Helvetica">8</font></td>
+
+<td><font face="Arial,Helvetica">1000</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">nueve</font></td>
+
+<td><font face="Arial,Helvetica">9</font></td>
+
+<td><font face="Arial,Helvetica">9</font></td>
+
+<td><font face="Arial,Helvetica">1001</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">diez</font></td>
+
+<td><font face="Arial,Helvetica">10</font></td>
+
+<td><font face="Arial,Helvetica">A</font></td>
+
+<td><font face="Arial,Helvetica">1010</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">once</font></td>
+
+<td><font face="Arial,Helvetica">11</font></td>
+
+<td><font face="Arial,Helvetica">B</font></td>
+
+<td><font face="Arial,Helvetica">1011</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">doce</font></td>
+
+<td><font face="Arial,Helvetica">12</font></td>
+
+<td><font face="Arial,Helvetica">C</font></td>
+
+<td><font face="Arial,Helvetica">1100</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">trece</font></td>
+
+<td><font face="Arial,Helvetica">13</font></td>
+
+<td><font face="Arial,Helvetica">D</font></td>
+
+<td><font face="Arial,Helvetica">1101</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">catorce</font></td>
+
+<td><font face="Arial,Helvetica">14</font></td>
+
+<td><font face="Arial,Helvetica">E</font></td>
+
+<td><font face="Arial,Helvetica">1110</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">quince</font></td>
+
+<td><font face="Arial,Helvetica">15</font></td>
+
+<td><font face="Arial,Helvetica">F</font></td>
+
+<td><font face="Arial,Helvetica">1111</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">dieciséis</font></td>
+
+<td><font face="Arial,Helvetica">16</font></td>
+
+<td><font face="Arial,Helvetica">10</font></td>
+
+<td><font face="Arial,Helvetica">10000</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Lo importante es que dieciséis es
+igual a dos elevado a la cuarta potencia, y esto hace que convertir entre hexadecimal y
+binario sea muy fácil.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para convertir de hexadecimal a
+binario, cambie cada dígito hexadecimal por cuatro bits usando la tabla anterior.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para convertir de binario a
+hexadecimal, divida el número binario en grupos de cuatro bits empezando por la derecha,
+y luego cambie cada grupo por el dígito hexadecimal correspondiente.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por esta razón, aunque estrictamente
+hablando los ordenadores utilizan un sistema binario puro, los humanos suelen escribir
+los números almacenados en un ordenador utilizando notación hexadecimal.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Los bits dentro del ordenador se
+agrupan en su mayoría en conjuntos de ocho, o <u>bytes</u>. Un único byte puede
+representar cualquier número desde cero hasta doscientos cincuenta y cinco (11111111 en
+binario o FF en hexadecimal), o alternativamente cualquier carácter del juego de
+caracteres del ZX81. Su valor puede escribirse con dos dígitos hexadecimales.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Se pueden agrupar dos bytes para formar
+lo que técnicamente se denomina una <u>palabra</u> (word). Una palabra puede escribirse
+mediante dieciséis bits o cuatro dígitos hexadecimales, y representa un número de 0 a
+(en decimal) 2<sup>16</sup>-1 = 65535.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un byte tiene siempre ocho bits, pero
+las palabras varían de un ordenador a otro.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sistemas decimal, hexadecimal y binario.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Bits y bytes (no los confunda) y palabras.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. La unidad monetaria marciana es la <u>libra</u>, y se
+divide en dieciséis <u>onzas</u>. ¿Cómo convertiría de libras y onzas a onzas y viceversa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) cuando todos los números están
+escritos en decimal?</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) cuando todos los números están
+escritos en hexadecimal?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. ¿Cómo convertiría entre decimal y hexadecimal?
+(Pista: ejercicio 1).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Escriba programas en el ZX81 para
+convertir valores numéricos en las cadenas que dan su representación hexadecimal, y
+viceversa. (Esto es lo que hacen <b>STR$</b> y <b>VAL</b> con las representaciones
+decimales).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Suponga que los habitantes de Venus tienen un total
+de ocho dedos, sin pulgares; ¿cómo sería útil su sistema de numeración <u>octal</u>
+(base ocho) con los ordenadores?</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap23.html">Anterior: Capítulo 23</a>&nbsp;&nbsp;&nbsp;
+<a href="chap25.html">Siguiente: Capítulo 25</a></font>
+</body>
+</html>

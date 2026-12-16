@@ -1,0 +1,160 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 8: Programación de ordenadores</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+8 - Programación de ordenadores</font></font></b>
+<p><font face="Arial,Helvetica">Y ahora, por fin, va a escribir un programa informático.
+Apague y encienda el ordenador, solo para asegurarse de que está limpio. Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> BUTTER=75&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (y <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">y la pantalla tendrá este aspecto:</font>
+<center>
+<p><img SRC="fig08_1.jpg" height=276 width=350></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto es diferente de lo que ocurrió
+con EGGS en el capítulo 6; si escribe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+BUTTER</font>
+<p><font face="Arial,Helvetica">verá (por el informe 2) que la variable BUTTER no ha
+sido creada. (Pulse <b>NEWLINE</b> de nuevo y la pantalla debería volver a verse como
+en la imagen).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Como la sentencia <b>LET</b> llevaba
+un número, 10, delante, el ordenador no la ejecutó de inmediato, sino que la guardó
+para más tarde. 10 es su <u>número de línea</u> y se utiliza para referirse a ella de
+forma similar a como se usan los nombres para referirse a las variables. Un conjunto
+de estas sentencias almacenadas se denomina <u>programa</u>. Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> BUTTER</font>
+<p><font face="Arial,Helvetica">y la pantalla debería tener este aspecto:</font>
+<center>
+<p><img SRC="fig08_2.jpg" height=252 width=332></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto es un <u>listado</u> de su
+programa. Para hacer que el programa se lleve a cabo (o se <u>ejecute</u> o
+<u>corra</u>), escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>RUN</b>&nbsp;&nbsp;&nbsp;&nbsp;
+(no olvide pulsar <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">y la respuesta 75 aparecerá en la esquina superior
+izquierda de la pantalla. En la esquina inferior izquierda verá el informe 0/20.
+0, como ya sabe, significa «bien, sin problemas», y 20 es el número de la línea donde
+terminó. Pulse <b>NEWLINE</b> y volverá el listado.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe que las sentencias se
+ejecutaron en el orden de sus números de línea.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora suponga que recuerda de repente
+que también necesita registrar el precio de la levadura. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+15 <b>LET</b> YEAST=40</font>
+<p><font face="Arial,Helvetica">y quedará insertada. Esto habría sido mucho más difícil
+si las dos primeras líneas se hubieran numerado como 1 y 2 en lugar de 10 y 20 (los
+números de línea deben ser enteros entre 1 y 9999); por eso, al escribir un programa
+por primera vez, es buena práctica dejar huecos entre los números de línea.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora necesita cambiar la línea 20 a</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> BUTTER, YEAST</font>
+<p><font face="Arial,Helvetica">Podría escribir la sustitución completa, pero hay una
+forma de aprovechar lo que ya está escrito. ¿Ve ese pequeño&nbsp;<img SRC="invgt.gif" height=14 width=13 align=ABSCENTER>
+junto a la línea 15? Es el <u>cursor de programa</u>, y la línea a la que señala es la
+línea <u>actual</u>. Pulse la tecla&nbsp;<img SRC="down.gif" height=13 width=13 align=ABSCENTER>
+(SHIFT 6) y bajará a la línea 20. (<img SRC="up.gif" height=13 width=13 align=ABSCENTER>
+lo vuelve a subir). Ahora pulse la tecla <b>EDIT</b> (SHIFT 1) y aparecerá una copia
+de la línea 20 en la parte inferior de la pantalla. Pulse la tecla&nbsp;<img SRC="right.gif" height=13 width=13 align=ABSCENTER>
+7 veces para que el cursor&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>
+se mueva hasta el final de la línea, y luego escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+,YEAST&nbsp; (sin <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">La línea inferior debería decir ahora</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 PRINT BUTTER, YEAST</font><img SRC="invl.gif" height=14 width=14 align=ABSCENTER>
+<p><font face="Arial,Helvetica">Pulse <b>NEWLINE</b> y reemplazará a la antigua línea 20.
+La pantalla tendrá ahora este aspecto:</font>
+<center>
+<p><img SRC="fig08_3.jpg" height=256 width=338></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ejecute (<b>RUN</b>) este programa
+y se mostrarán ambos precios.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (Aquí tiene un truco útil con
+<b>EDIT</b> para cuando quiera borrar por completo la parte inferior de la pantalla.
+Pulse <b>EDIT</b> y la línea actual bajará desde el programa, sustituyendo lo que quería
+borrar. Si pulsa ahora <b>NEWLINE</b>, la línea volverá a su sitio en el programa sin
+alterarlo, y la parte inferior de la pantalla quedará limpia, dejando solo el cursor).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora escriba —en un momento de distracción—</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+12 <b>LET</b> YEAST=40</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto subirá al programa y se dará
+cuenta de su error. Para borrar esta línea innecesaria, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (con <b>NEWLINE</b>, por supuesto)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observará con sorpresa que el cursor
+de programa ha desaparecido. Debe imaginarlo oculto entre las líneas 10 y 15, de modo que
+si pulsa&nbsp;<img SRC="up.gif" height=13 width=13 align=ABSCENTER>
+subirá a la línea 10, mientras que si pulsa&nbsp;<img SRC="down.gif" height=13 width=13 align=ABSCENTER>
+bajará a la línea 15.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por último, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LIST</b>
+15</font>
+<p><font face="Arial,Helvetica">Ahora verá en la pantalla</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+15<img SRC="invgt.gif" height=14 width=13 align=ABSCENTER>LET YEAST=40</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20&nbsp;&nbsp; PRINT BUTTER, YEAST</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La línea 10 ha desaparecido de la
+pantalla, pero sigue en su programa —lo que puede comprobar pulsando <b>NEWLINE</b> de
+nuevo. Los únicos efectos de <b>LIST</b> 15 son producir un listado que empieza en la
+línea 15 y situar el cursor de programa en la línea 15.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LIST</b></font>
+<p><font face="Arial,Helvetica">por sí solo hace que el listado comience al principio
+del programa.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Programas</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Edición de programas usando&nbsp;<img SRC="up.gif" height=13 width=13 align=ABSCENTER>,&nbsp;<img SRC="down.gif" height=13 width=13 align=ABSCENTER>
+y <b>EDIT</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>RUN</b>,
+<b>LIST</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Modifique el programa para que muestre no solo los
+dos precios, sino también mensajes que indiquen cuál es cuál.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Utilice la tecla <b>EDIT</b> para cambiar el precio
+de la mantequilla.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Ejecute el programa y luego escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+BUTTER, YEAST</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las variables siguen ahí, aunque el
+programa haya terminado.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (y <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">De nuevo, el cursor de programa quedará oculto entre
+las líneas 10 y 15. Ahora pulse <b>EDIT</b> y bajará la línea 15: cuando el cursor de
+programa está oculto entre dos líneas, <b>EDIT</b> baja la segunda de ellas. Pulse
+<b>NEWLINE</b> para limpiar la parte inferior de la pantalla.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esta vez, el cursor de programa queda
+oculto después del final del programa; si pulsa <b>EDIT</b>, bajará la línea 20.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. Ponga una sentencia <b>LIST</b> dentro del programa
+para que, al ejecutarlo, se liste a sí mismo.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap07.html">Anterior: Capítulo 7</a>&nbsp;&nbsp;&nbsp;
+<a href="chap09.html">Siguiente: Capítulo 9</a></font>
+</body>
+</html>

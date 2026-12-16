@@ -1,0 +1,214 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 19: Tiempo y movimiento</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+19 - Tiempo y movimiento</font></font></b>
+<p><font face="Arial,Helvetica">Muy a menudo querrá hacer que el programa tarde un
+tiempo determinado, y para ello le resultará útil la sentencia <b>PAUSE</b>
+(especialmente en modo rápido):</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PAUSE</b>
+n</font>
+<p><font face="Arial,Helvetica">detiene el cálculo y muestra la imagen durante n cuadros
+de televisión (a 50 cuadros por segundo, o 60 en América). n puede llegar hasta 32767,
+lo que da algo menos de 11 minutos; si n es mayor, significa «<b>PAUSE</b> para siempre».</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Una pausa siempre puede interrumpirse
+pulsando una tecla (observe que un espacio, o &pound;, provocará además una interrupción
+BREAK). Debe pulsar la tecla después de que haya comenzado la pausa.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Al final de la pausa, la pantalla
+parpadeará.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si se utiliza una sentencia
+<b>PAUSE</b> en un programa que vaya a ejecutarse en modo FAST o en el antiguo ZX80 con
+la nueva ROM de 8K, la sentencia <b>PAUSE</b> debe ir seguida de <b>POKE</b> 16437,255.
+Sin hacer esto parecerá que <b>PAUSE</b> funciona, pero probablemente acabará borrando
+su programa.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este programa mueve el segundero (aquí
+un simple punto en el borde) de un reloj.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+5 <b>REM</b> FIRST WE DRAW THE CLOCK FACE</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=1 <b>TO</b> 12</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT AT</b> 10-10*<b>COS</b> (N/6*<b>PI</b>),10+10*<b>SIN</b> (N/6*<b>PI</b>);N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+35 <b>REM</b> NOW WE START THE CLOCK</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>FOR</b> T=0 <b>TO</b> 10000</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+45 <b>REM</b> T IS THE TIME IN SECONDS</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>LET</b> A=T/30*<b>PI</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>LET</b> SX=21+18*<b>SIN</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>LET</b> SY=22+18*<b>COS</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+200 <b>PLOT</b> SX,SY</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+300 <b>PAUSE</b> 42</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+310 <b>POKE</b> 16437,255</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+320 <b>UNPLOT</b> SX,SY</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+400 <b>NEXT</b> T</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (Omita las sentencias <b>REM</b> a
+menos que disponga de una ampliación de memoria).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este reloj se parará al cabo de unas
+2 horas y tres cuartos debido a la línea 40, pero puede hacer fácilmente que funcione
+durante más tiempo. Observe cómo se controla la temporización mediante la línea 300.
+Cabría esperar que <b>PAUSE</b> 50 hiciera avanzar el segundero una vez por segundo,
+pero los cálculos también llevan un poco de tiempo y hay que tenerlo en cuenta. La mejor
+forma de hacerlo es por ensayo y error, cronometrando el reloj del ordenador frente a uno
+real y ajustando la línea 300 hasta que coincidan. (No se puede hacer con mucha
+precisión: un ajuste de un cuadro en un segundo supone un 2 %, es decir, media hora al día).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La función <b>INKEY$</b> (que no
+lleva argumento) lee el teclado. Si está pulsando exactamente una tecla (o la tecla SHIFT
+y otra tecla), el resultado es el carácter que da esa tecla en modo&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>;
+de lo contrario, el resultado es la cadena vacía. Los caracteres de control no tienen su
+efecto habitual, sino que devuelven resultados como <b>CHR$</b> 118 para NEWLINE —se
+imprimen como "?".</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe este programa, que funciona
+como una máquina de escribir:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>IF INKEY$&lt;></b>"" <b>THEN GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>IF INKEY$</b>="" <b>THEN GOTO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT INKEY$</b>;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí la línea 10 espera a que levante
+el dedo del teclado y la línea 20 espera a que pulse una tecla nueva.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Recuerde que, a diferencia de
+<b>INPUT</b>, <b>INKEY$</b> no espera por usted. Así pues, no tiene que pulsar NEWLINE,
+pero por otro lado, si no pulsa nada en ese instante, habrá perdido su oportunidad.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. ¿Qué ocurre si omite la línea 10 en el programa de la
+máquina de escribir?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. ¿Por qué no puede escribir un espacio o &pound; en
+el programa de la máquina de escribir?</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí tiene un programa modificado que
+produce un espacio si pulsa cursor derecha (SHIFT 8):</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>IF INKEY$&lt;></b>"" <b>THEN GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>IF INKEY$</b>="" <b>THEN GOTO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>LET</b> A$=<b>INKEY$</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>IF</b> A$=<b>CHR$</b> 115 <b>THEN GOTO</b> 110</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+90 <b>PRINT</b> A$;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+100 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+110 <b>PRINT</b> " ";</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+120 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe cómo leemos <b>INKEY$</b> en
+A$ en la línea 30. Sería posible omitir esto y sustituir A$ por <b>INKEY$</b> en las
+líneas 40 y 90, pero siempre existiría el riesgo de que <b>INKEY$</b> cambiara entre una
+línea y otra.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Añada unas líneas más para que, si
+pulsa <b>NEWLINE</b> (<b>CHR$</b> 118), pase a una línea nueva.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Otra forma de usar <b>INKEY$</b> es junto con
+<b>PAUSE</b>, como en este programa alternativo de máquina de escribir:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>PAUSE</b> 40000</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>POKE</b> 16437,255</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT INKEY$</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para que esto funcione, ¿por qué es
+esencial que una pausa no termine si detecta que ya está pulsando una tecla cuando empieza?</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este método tiene la desventaja de
+que la pantalla parpadea, pero en modo rápido es la única manera de hacerlo. Ejecute el
+programa en modo rápido y observe que el ordenador aprovecha la pausa para mostrar la
+imagen del televisor.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Este juego le volverá loco. El ordenador muestra un
+número que usted (o una víctima inocente) debe teclear de vuelta. Al principio dispone de
+un segundo para hacerlo, pero si se equivoca le da más tiempo para el siguiente número,
+mientras que si acierta le da menos tiempo para el próximo. La idea es lograr que vaya lo
+más rápido posible y luego pulsar Q para ver su puntuación: cuanto más alta, mejor.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> T=50</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+15 <b>REM</b> T=NUMBER OF FRAMES PER GO-INITIALLY 50 FOR 1 SECOND</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>SCROLL</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>LET</b> A$=<b>CHR$ INT</b> (<b>RND</b>*10+<b>CODE</b> "0")</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+35 <b>REM</b> A$ IS A RANDOM DIGIT</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>PRINT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+45 <b>PAUSE</b> T</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>POKE</b> 16437,255</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>LET</b> B$=<b>INKEY$</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>IF</b> B$="Q" <b>THEN GOTO</b> 200</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+80 <b>IF</b> A$=B$ <b>THEN GOTO</b> 150</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+90 <b>PRINT</b> "NO GOOD"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+100 <b>LET</b> T=T*1.1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+110 <b>GOTO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+150 <b>PRINT</b> "OK"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+160 <b>LET</b> T=T*0.9</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+170 <b>GOTO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+200 <b>SCROLL</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+210 <b>PRINT</b> "YOUR SCORE IS "; <b>INT</b> (500/T)</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. (Solo para quienes tengan RAM adicional). Utilizando
+la rutina de línea recta del capítulo 18, modifique el programa del segundero para que
+también muestre las agujas de los minutos y las horas, dibujándolas cada minuto. (Haga la
+aguja de las horas más corta). Si se siente ambicioso, dispóngalo de modo que cada cuarto
+de hora ofrezca algún tipo de espectáculo.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">6. (Para divertirse). Pruebe esto:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>IF INKEY$</b> = "" <b>THEN GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT AT</b> 11,14; "OUCH"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>IF INKEY$&lt;></b>"" <b>THEN GOTO</b> 30</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>PRINT AT</b> 11,14; "&nbsp;&nbsp;&nbsp;&nbsp;"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>GOTO</b> 10</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap18.html">Anterior: Capítulo 18</a>&nbsp;&nbsp;&nbsp;
+<a href="chap20.html">Siguiente: Capítulo 20</a></font>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 13: Lento y rápido (Slow y Fast)</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+13 - Lento y rápido (Slow y Fast)</font></font></b>
+<p><font face="Arial,Helvetica">El ZX81 puede funcionar a dos velocidades: SLOW (lento) y
+FAST (rápido). Cuando se enciende por primera vez, el ordenador funciona en modo SLOW y
+puede calcular y mostrar información en pantalla simultáneamente. Este modo es ideal para
+animaciones.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sin embargo, puede ir unas cuatro veces
+más rápido, y lo logra olvidándose de la imagen excepto cuando no tiene otra cosa que
+hacer. Para verlo funcionar, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>FAST</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora, cada vez que pulse una tecla,
+la pantalla parpadeará; esto se debe a que el ordenador deja de mostrar la imagen mientras
+averigua qué tecla ha pulsado.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Escriba un programa, por ejemplo</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=0 <b>TO</b> 255</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> <b>CHR$</b> N;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cuando lo ejecute, toda la pantalla se
+volverá de un gris indefinido hasta el final del programa, momento en que aparecerá en
+pantalla el resultado de la sentencia <b>PRINT</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La imagen también se muestra en una
+sentencia <b>INPUT</b>, mientras el ordenador espera a que usted escriba los datos de
+entrada. Pruebe este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para volver al modo normal (<u>cálculo
+y visualización</u>), escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>SLOW</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; A menudo será simplemente cuestión de
+gustos preferir el modo de cálculo y visualización por limpieza o el modo rápido por
+velocidad, pero en general utilizará el modo rápido cuando</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) su programa contenga mucho cálculo
+numérico, especialmente si no imprime mucho (en modo de cálculo y visualización el tiempo no
+parece hacerse tan largo si ve aparecer resultados en pantalla con cierta frecuencia), o</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) esté escribiendo un programa largo.
+Ya habrá notado cómo se vuelve a generar el listado cada vez que introduce una nueva línea
+de programa, y esto puede resultar molesto.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Puede utilizar las sentencias <b>SLOW</b>
+y <b>FAST</b> dentro de los programas sin ningún problema.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>SLOW</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> N=1 <b>TO</b> 64</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> "A";</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>IF</b> N=32 <b>THEN FAST</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>GOTO</b> 10</font>
+<br>&nbsp;
+<br>&nbsp;
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>FAST</b>,
+<b>SLOW</b></font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap12.html">Anterior: Capítulo 12</a>&nbsp;&nbsp;&nbsp;
+<a href="chap14.html">Siguiente: Capítulo 14</a></font>
+</body>
+</html>

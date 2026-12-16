@@ -1,0 +1,180 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 11: El juego de caracteres</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+11 - El juego de caracteres</font></font></b>
+<p><font face="Arial,Helvetica">Las letras, dígitos, signos de puntuación y demás que
+pueden aparecer en las cadenas se llaman <u>caracteres</u>, y constituyen el alfabeto,
+o <u>juego de caracteres</u>, que utiliza el ZX81. La mayoría de estos caracteres son
+<u>símbolos</u> individuales, pero hay algunos más, llamados <u>tokens</u>, que
+representan palabras enteras, como <b>PRINT</b>, <b>STOP</b>,
+<b><font size=+1>**</font></b>, etc.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Hay 256 caracteres en total, y cada
+uno tiene un código entre 0 y 255. Hay una lista completa de ellos en el apéndice A.
+Para convertir entre códigos y caracteres existen dos funciones: <b>CODE</b> y <b>CHR$</b>.</font>
+<p><font face="Arial,Helvetica"><b>CODE</b> se aplica a una cadena y devuelve el código
+del primer carácter de la cadena (o 0 si la cadena está vacía).</font>
+<p><font face="Arial,Helvetica"><b>CHR$</b> se aplica a un número y devuelve la cadena
+de un solo carácter cuyo código es ese número.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este programa imprime todo el juego
+de caracteres:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> A=0</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> <b>CHR$</b> A;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>LET</b> A=A+1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>IF</b> A&lt;256 <b>THEN GOTO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En la parte superior puede ver los
+símbolos ", &pound;, $ y así sucesivamente hasta la Z, todos los cuales aparecen en el
+teclado y pueden escribirse cuando tiene el cursor&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>.
+Más adelante puede ver los mismos caracteres, pero en blanco sobre negro (vídeo inverso);
+estos también se pueden obtener desde el teclado. Si pulsa <b>GRAPHICS</b> (SHIFT 9),
+el cursor aparecerá como&nbsp;<img SRC="invg.gif" height=14 width=14 align=ABSCENTER>:
+esto significa <u>modo gráfico</u>. Si escribe un símbolo, aparecerá en su forma de
+vídeo inverso, y esto continuará hasta que vuelva a pulsar <b>GRAPHICS</b> o
+<b>NEWLINE</b>. <b>RUBOUT</b> tendrá su significado habitual. Tenga cuidado de no
+perder de vista el cursor&nbsp;<img SRC="invg.gif" height=14 width=14 align=ABSCENTER>
+entre todos los caracteres en vídeo inverso que acaba de escribir.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cuando haya experimentado un poco,
+debería seguir teniendo el juego de caracteres arriba; si no es así, vuelva a ejecutar el
+programa. Justo al principio están el espacio y diez patrones de bloques negros, blancos
+y grises; más adelante hay otros once. Se denominan <u>símbolos gráficos</u> y se
+utilizan para hacer dibujos. Puede introducirlos desde el teclado usando el modo gráfico
+(excepto el espacio, que es un símbolo ordinario con el cursor&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>;
+el cuadrado negro es el espacio inverso). Para ello se utilizan las 20 teclas que tienen
+símbolos gráficos dibujados en ellas. Por ejemplo, suponga que quiere el símbolo&nbsp;<img SRC="symt.gif" height=14 width=14 align=ABSCENTER>,
+que está en la tecla T. Pulse <b>GRAPHICS</b> para obtener el cursor&nbsp;<img SRC="invg.gif" height=14 width=14 align=ABSCENTER>
+y luego pulse SHIFT T. Según la descripción anterior del modo gráfico, esperaría obtener
+un símbolo en vídeo inverso; pero SHIFT T es normalmente <b>&lt;></b>, un token, y los
+tokens no tienen inversos: así que en su lugar obtiene el símbolo gráfico&nbsp;<img SRC="symt.gif" height=14 width=14 align=ABSCENTER>.</font>
+<p><font face="Arial,Helvetica">Aquí están los 22 símbolos gráficos.</font>
+<center>
+<p><img SRC="fig11_1.jpg" height=636 width=514></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora mire de nuevo el juego de
+caracteres. Los tokens destacan con bastante claridad en dos bloques: un pequeño grupo
+de tres (<b>RND</b>, <b>INKEY$</b> y <b>PI</b>) después de la Z, y un grupo mayor
+(que empieza con la imagen de comillas después de&nbsp;<img SRC="invz.gif" height=14 width=14 align=ABSCENTER>,
+y continúa desde <b>AT</b> hasta <b>COPY</b>).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El resto de los caracteres parecen ser
+todos ?. En realidad es solo la forma en que se imprimen —el verdadero signo de
+interrogación está entre : y (. De los falsos, algunos corresponden a caracteres de
+control como&nbsp;<img SRC="left.gif" height=13 width=13 align=ABSCENTER>,
+<b>EDIT</b> y <b>NEWLINE</b>, y el resto a caracteres que no tienen ningún significado
+especial para el ZX81.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Funciones: <b>CODE</b>,
+<b>CHR$</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Imagine el espacio de un símbolo de tecla dividido en
+cuatro cuartos:&nbsp;<img SRC="sym4q.gif" height=14 width=14 align=ABSCENTER>.
+Entonces, si cada cuarto puede ser negro o blanco, hay 2*2*2*2 = 16 posibilidades.
+Encuéntrelas todas en el juego de caracteres.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Imagine el espacio de un símbolo dividido en dos
+horizontalmente:&nbsp;<img SRC="sym2h.gif" height=14 width=14 align=ABSCENTER>.
+Entonces, si cada mitad puede ser negra, blanca o gris, hay 3*3 = 9 posibilidades.
+Encuéntrelas todas.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Los caracteres del ejercicio 2 están diseñados para
+utilizarse en gráficos de barras horizontales usando dos colores, gris y negro. Escriba
+un programa que pida dos números A y B (ambos entre 0 y 32) y dibuje un gráfico de
+barras para ellos:</font>
+<center>
+<p><img SRC="fig11_2.jpg" height=88 width=508 align=ABSCENTER></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Tendrá que empezar imprimiendo
+"<img SRC="symf.gif" height=14 width=14 align=ABSCENTER>", y cambiar a
+"<img SRC="syms.gif" height=14 width=14 align=ABSCENTER>" o a
+"<img SRC="sym6.gif" height=14 width=14 align=ABSCENTER>", según A sea mayor o menor que B.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¿Qué hace su programa si A y B no son
+números enteros? ¿O si no están en el intervalo de 0 a 32? Un buen programa —«fácil de
+usar» es la expresión de moda— hará algo sensato y útil.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Hay dos caracteres completamente grises distintos en
+el teclado, en A y en H. Si los mira muy de cerca, verá que el de la H es como un tablero
+de ajedrez en miniatura, mientras que el de la A es como un tablero de ajedrez inclinado.
+Imprímalos uno al lado del otro y verá que no encajan bien. El de la A se usa para
+encajar limpiamente con&nbsp;<img SRC="syms.gif" height=14 width=14 align=ABSCENTER>
+y&nbsp;<img SRC="symd.gif" height=14 width=14 align=ABSCENTER> (en S y D), mientras que
+el de la H encaja limpiamente con&nbsp;<img SRC="symf.gif" height=14 width=14 align=ABSCENTER>
+y&nbsp;<img SRC="symg.gif" height=14 width=14 align=ABSCENTER> (en F y G).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. Ejecute este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT CHR$</b>A;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si experimenta con él, descubrirá que
+para <b>CHR$</b>, A se <u>redondea</u> al entero más próximo; y si A no está en el
+intervalo de 0 a 255, el programa se detiene con el informe B.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">6. Utilizando los códigos de los caracteres, podemos
+ampliar el concepto de «orden alfabético» para abarcar cadenas que contengan cualquier
+carácter, no solo letras. Si en lugar de pensar en el alfabeto habitual de 26 letras
+utilizamos el alfabeto extendido de 256 caracteres, en el mismo orden que sus códigos,
+el principio es exactamente el mismo. Por ejemplo, estas cadenas están en orden
+alfabético del ZX81:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"&nbsp;&nbsp; ZACHARY"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"<img SRC="sym1.gif" height=14 width=14 align=ABSCENTER>"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"(ASIDE)"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"123 TAXI SERVICE"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"AASVOGEL"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"AA<img SRC="rdvark.gif" height=14 width=94 align=ABSCENTER>"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ZACHARY"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"<img SRC="aa.gif" height=14 width=30 align=ABSCENTER>RDVARK"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esta es la regla: primero se comparan
+los primeros caracteres de las dos cadenas. Si son diferentes, uno de ellos tiene un
+código menor que el otro, y la cadena de la que es primer carácter es la anterior (menor)
+de las dos. Si son iguales, se pasa a comparar los siguientes caracteres. Si en este
+proceso una de las cadenas se acaba antes que la otra, esa cadena es la anterior; de lo
+contrario, deben ser iguales.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Vuelva a escribir el programa del
+ejercicio 5 del capítulo 10 (el que pide dos cadenas y las imprime en orden) y utilícelo
+para experimentar.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">7. Este programa imprime una pantalla llena de caracteres
+gráficos aleatorios en blanco y negro:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> A=<b>INT</b> (16*<b>RND</b>)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>IF</b> A>=8 <b>THEN</b> <b>LET</b> A=A+120</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> <b>CHR$</b> A;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">(¿Cómo funciona?).</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap10.html">Anterior: Capítulo 10</a>&nbsp;&nbsp;&nbsp;
+<a href="chap12.html">Siguiente: Capítulo 12</a></font>
+</body>
+</html>

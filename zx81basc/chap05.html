@@ -1,0 +1,307 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 5: Funciones</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+5 - Funciones</font></font></b>
+<p><font face="Arial,Helvetica">Matemáticamente, una función es una regla para
+dar un número (el resultado) a cambio de otro (el argumento u operando), por lo que
+en realidad es una operación unaria. El ZX81 lleva incorporadas varias de ellas y sus
+nombres son las palabras escritas debajo de las teclas. <b>SQR</b>, por ejemplo, es
+la conocida función raíz cuadrada, y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+SQR</b> 9</font>
+<p><font face="Arial,Helvetica">da 3, la raíz cuadrada de 9. (Para obtener
+<b>SQR</b>, pulse primero la tecla <b>FUNCTION</b> —SHIFT <b>NEWLINE</b>. Esto
+cambia el cursor a&nbsp;<img SRC="invf.gif" height=14 width=14 align=ABSCENTER>.
+Pulse ahora la tecla <b>SQR</b> (H): aparecerá <b>SQR</b> en la pantalla y el cursor
+volverá a cambiar a&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>.
+El mismo método sirve para todas las palabras escritas debajo de las teclas, casi
+todas las cuales son nombres de funciones).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+SQR</b> 2</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Puede comprobar la precisión del
+resultado con</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+SQR</b> 2*<b>SQR</b> 2</font>
+<p><font face="Arial,Helvetica">que debería dar 2. Observe que ambos <b>SQR</b> se
+calculan antes que el *, y de hecho todas las funciones (excepto una: <b>NOT</b>) se
+calculan antes que las cinco operaciones +, -, *, / y **. De nuevo, puede alterar
+esta regla usando paréntesis:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+SQR</b> (2*2)</font>
+<p><font face="Arial,Helvetica">da 2.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí tiene algunas funciones (en el
+apéndice C hay una lista completa). Si sus conocimientos de matemáticas no alcanzan
+para entender algunas de ellas, no importa: podrá utilizar el ordenador igualmente.</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="100%" >
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">SGN</font></b></td>
+
+<td><font face="Arial,Helvetica">La función signo (a veces llamada <u>signum</u>
+para evitar confusiones con <b>SIN</b>). El resultado es -1, 0 o +1 según el argumento
+sea negativo, cero o positivo.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">ABS</font></b></td>
+
+<td><font face="Arial,Helvetica">El valor absoluto o módulo. El resultado es el
+argumento convertido en positivo, de modo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ABS</b>
+-3.2 = <b>ABS</b> 3.2 = 3.2</font>&nbsp;</td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">SIN</font></b></td>
+
+<td><font face="Arial,Helvetica">seno *</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">COS</font></b></td>
+
+<td><font face="Arial,Helvetica">coseno *</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">TAN</font></b></td>
+
+<td><font face="Arial,Helvetica">tangente *</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">ASN</font></b></td>
+
+<td><font face="Arial,Helvetica">arcoseno *</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">ACS</font></b></td>
+
+<td><font face="Arial,Helvetica">arcocoseno *</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">ATN</font></b></td>
+
+<td><font face="Arial,Helvetica">arcotangente *</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">LN</font></b></td>
+
+<td><font face="Arial,Helvetica">logaritmo neperiano o natural (en base 2,718281828459045...,
+alias e)</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">EXP</font></b></td>
+
+<td><font face="Arial,Helvetica">función exponencial</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">SQR</font></b></td>
+
+<td><font face="Arial,Helvetica">raíz cuadrada</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">INT</font></b></td>
+
+<td><font face="Arial,Helvetica">parte entera. Siempre redondea hacia abajo, así que
+<b>INT</b> 3.9 = 3 y <b>INT</b> -3.9 = -4. (Un <u>entero</u> es un número sin
+decimales, posiblemente negativo).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">PI</font></b></td>
+
+<td><img SRC="pi.gif" height=11 width=13><font face="Arial,Helvetica">
+= 3.14159265358979..., la longitud en codos de una circunferencia de un codo de diámetro.
+<b>PI</b> no lleva argumento. (En realidad solo se almacenan diez dígitos en el
+ordenador, y solo se muestran ocho).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">RND</font></b></td>
+
+<td><font face="Arial,Helvetica">Tampoco <b>RND</b> lleva argumento. Devuelve un número
+aleatorio entre 0 (valor que puede tomar) y 1 (valor que no puede alcanzar).</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">* Las funciones trigonométricas. Trabajan en radianes,
+no en grados.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Usando la terminología del capítulo
+anterior, todas estas funciones excepto <b>PI</b> y <b>RND</b> son operaciones unarias
+con prioridad 11. (<b>PI</b> y <b>RND</b> son operaciones <u>nularias</u>, porque no
+tienen operandos).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las funciones trigonométricas, así
+como <b>EXP</b>, <b>LN</b> y <b>SQR</b>, se calculan generalmente con una precisión
+de 8 dígitos.</font>
+<p><font face="Arial,Helvetica"><b>RND</b> y <b>RAND</b>: Ambas están en la misma tecla,
+pero mientras que <b>RND</b> es una función, <b>RAND</b> es una palabra clave, como
+<b>PRINT</b>. <b>RAND</b> se utiliza para controlar la aleatoriedad de <b>RND</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>RND</b> no es verdaderamente
+aleatorio, sino que sigue una secuencia fija de 65536 números que están tan mezclados
+que parecen aleatorios (<b>RND</b> es <u>pseudoaleatorio</u>). Puede usar <b>RAND</b>
+para iniciar <b>RND</b> en un punto concreto de esta secuencia escribiendo <b>RAND</b>,
+luego un número entre 1 y 65535, y después <b>NEWLINE</b>. No importa tanto saber en
+qué punto inicia un número dado a <b>RND</b>, como el hecho de que el mismo número tras
+<b>RAND</b> siempre iniciará <b>RND</b> en el mismo sitio. Por ejemplo, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>RAND</b>
+1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (y <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">y después</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+RND</b></font>
+<p><font face="Arial,Helvetica">y escriba ambos por turno varias veces. (Recuerde usar
+<b>FUNCTION</b> para obtener <b>RND</b>). El resultado de <b>RND</b> será siempre
+0.0022735596, una secuencia muy poco aleatoria.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>RAND</b>
+0</font>
+<p><font face="Arial,Helvetica">(o puede omitir el 0) actúa de forma ligeramente
+distinta: decide dónde iniciar <b>RND</b> según el tiempo que lleva encendido el
+televisor, y esto debería ser genuinamente aleatorio.</font>
+<p><font face="Arial,Helvetica"><b>Nota</b>: En algunos dialectos de BASIC siempre hay
+que encerrar los argumentos de una función entre paréntesis. No es el caso en el BASIC
+de 8K del ZX81.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencia: <b>RAND</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Funciones: <b>SGN</b>,
+<b>ABS</b>,
+<b>SIN</b>,
+<b>COS</b>,
+<b>TAN</b>,
+<b>ASN</b>,
+<b>ACS</b>,
+<b>ATN</b>,
+<b>LN</b>,
+<b>EXP</b>,
+<b>SQR</b>,
+<b>INT</b>,
+<b>PI</b>,
+<b>RND</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>FUNCTION</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Para obtener logaritmos decimales (en base 10), que
+son los que buscaría en las tablas de logaritmos, divida el logaritmo neperiano por
+<b>LN</b> 10. Por ejemplo, para hallar log 2,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+LN</b> 2/<b>LN</b> 10</font>
+<p><font face="Arial,Helvetica">que da el resultado 0.30103.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe a multiplicar y dividir
+usando logaritmos, utilizando el ZX81 como unas tablas de logaritmos de este modo
+(para antilogaritmos, véase el capítulo 4, ejercicio 4). Compruebe el resultado usando
+* y /, que son más fáciles, rápidos, precisos y mucho más recomendables.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. <b>EXP</b> y <b>LN</b> son funciones mutuamente
+<u>inversas</u> en el sentido de que si aplica una y luego la otra, vuelve al número
+original. Por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LN
+EXP</b> 2 = <b>EXP LN</b> 2 = 2</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Lo mismo ocurre con <b>SIN</b> y
+<b>ASN</b>, con <b>COS</b> y <b>ACS</b>, y con <b>TAN</b> y <b>ATN</b>. Puede usar
+esto para comprobar con qué precisión calcula el ordenador estas funciones.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3.&nbsp;<img SRC="pi.gif" height=11 width=13>
+radianes son 180&deg;, así que para convertir de grados a radianes se divide por 180 y
+se multiplica por&nbsp;<img SRC="pi.gif" height=11 width=13>: así</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+TAN</b> (45/180*<b>PI</b>)</font>
+<p><font face="Arial,Helvetica">da tan 45&deg; (1).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para pasar de radianes a grados, se
+divide por&nbsp;<img SRC="pi.gif" height=11 width=13> y se multiplica por 180.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+RND</b></font>
+<p><font face="Arial,Helvetica">unas cuantas veces para ver cómo varía el resultado.
+¿Detecta algún patrón? (Improbable).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¿Cómo usaría <b>RND</b> y
+<b>INT</b> para obtener un número entero aleatorio entre 1 y 6 que represente el
+lanzamiento de un dado? (Respuesta: <b>INT</b> (<b>RND</b> *6) +1).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. Compruebe esta regla:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Suponga que elige un número entre
+1 y 872 y escribe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>RAND</b>
+y luego su número (y <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Entonces el siguiente valor de
+<b>RND</b> será</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(75 * (su número + 1) - 1)/65536</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">6. (Solo para matemáticos).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sea p un primo [grande], y sea a
+una raíz primitiva módulo p.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Entonces, si b<sub>i</sub> es el
+resto de a<sup>i</sup> módulo p (1&nbsp;<img SRC="le.gif" height=12 width=9>&nbsp;
+b<sub>i</sub> &lt; p-1), la secuencia</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(b<sub>i</sub>-1) / (p - 1)</font>
+<p><font face="Arial,Helvetica">es una secuencia cíclica de p-1 números distintos en
+el intervalo de 0 a 1 (excluido el 1). Eligiendo a adecuadamente, se puede hacer que
+parezcan bastante aleatorios.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; 65537 es un primo de Fermat,
+2<sup>16</sup>+1. Utilice esto y la ley de reciprocidad cuadrática de Gauss para
+demostrar que 75 es una raíz primitiva módulo 65537.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El ZX81 utiliza p=65537 y a=75, y
+almacena cierto b<sub>i</sub>-1 en memoria. La función RND consiste en reemplazar
+b<sub>i</sub>-1 en memoria por b<sub>i+1</sub>-1 y devolver el resultado
+(b<sub>i+1</sub>-1)/(p-1). RAND n (con 1&nbsp;<img SRC="le.gif" height=12 width=9>
+n&nbsp;<img SRC="le.gif" height=12 width=9> 65535) hace que b<sub>i</sub> sea igual a n+1.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">7. <b>INT</b> siempre redondea hacia abajo. Para
+redondear al entero más próximo, sume 0.5 primero. Por ejemplo,</font>
+<br>&nbsp;
+<table WIDTH="339" >
+<tr>
+<td>&nbsp;&nbsp;&nbsp; <font face="Arial,Helvetica">INT (2.9+0.5) = 3</font></td>
+
+<td><font face="Arial,Helvetica">INT (2.4+0.5) = 2</font></td>
+</tr>
+
+<tr>
+<td>&nbsp;&nbsp;&nbsp; <font face="Arial,Helvetica">INT (-2.9+0.5) = -3</font></td>
+
+<td><font face="Arial,Helvetica">INT (-2.4+0.5) = -2</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Compare estos valores con los
+resultados que obtiene cuando no suma 0.5.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">8. Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+PI</b>, <b>PI</b> -3, <b>PI</b> -3.1, <b>PI</b> -3.14, <b>PI</b> -3.141</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto muestra con qué precisión
+almacena el ordenador el número&nbsp;<img SRC="pi.gif" height=11 width=13>.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap04.html">Anterior: Capítulo 4</a>&nbsp;&nbsp;&nbsp;
+<a href="chap06.html">Siguiente: Capítulo 6</a></font>
+</body>
+</html>

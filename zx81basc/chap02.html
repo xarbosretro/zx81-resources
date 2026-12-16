@@ -1,0 +1,161 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 2: Cómo decirle al ordenador lo que debe hacer</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+2 - Cómo decirle al ordenador lo que debe hacer</font></font></b>
+<p><font face="Arial,Helvetica">Encienda el ordenador (enchufándolo) y obtenga
+la pantalla en blanco con la K en blanco sobre negro, como en la imagen del
+capítulo 1. Para hacer que haga algo, debe escribir un mensaje que entienda;
+por ejemplo, el mensaje</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+2+2</font>
+<p><font face="Arial,Helvetica">le indica que calcule la suma 2+2 y muestre
+el resultado en la pantalla del televisor.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un mensaje como este, que
+indica al ordenador que haga algo de inmediato, es un <u>comando</u>; este en
+concreto es un comando <b>PRINT</b>, pero también es una sentencia <b>PRINT</b>.
+Llamarlo sentencia <b>PRINT</b> simplemente especifica su forma sin referirse a
+cómo va a utilizarlo el ordenador. Así, todo comando adopta la forma de una
+sentencia, pero también lo hacen otras cosas —las líneas de programa lo hacen,
+como veremos en el capítulo 8.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para escribir este comando:</font>
+<p><font face="Arial,Helvetica">1. Primero escriba <b>PRINT</b>. <u>Pero</u>,
+aunque como puede ver el teclado tiene una tecla para cada letra, no debe deletrear
+la palabra P, R, I, N, T. En cuanto pulse P aparecerá la palabra completa en la
+pantalla, junto con un espacio para que quede bien presentado, y la pantalla tendrá
+este aspecto:</font>
+<center>
+<p><img SRC="fig02_1.jpg" height=268 width=354></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La razón de esto es que al
+principio de cada comando el ordenador espera una <u>palabra clave</u> (keyword),
+una palabra que especifica qué tipo de comando es. Las palabras clave están escritas
+encima de las teclas, y verá que «<b>PRINT</b>» aparece sobre la tecla P, de modo
+que para obtener «<b>PRINT</b>» tiene que pulsar P.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El ordenador le hace saber
+que espera una palabra clave mediante la&nbsp;<img SRC="invk.gif" height=14 width=14 align=ABSCENTER>
+con la que empezó. Casi siempre hay alguna letra en blanco sobre negro
+(<u>vídeo inverso</u>), ya sea&nbsp;<img SRC="invk.gif" height=14 width=14 align=ABSCENTER>
+o&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER> (o, como veremos más
+adelante,&nbsp;<img SRC="invf.gif" height=14 width=14 align=ABSCENTER>
+o&nbsp;<img SRC="invg.gif" height=14 width=14 align=ABSCENTER>), llamada el <u>cursor</u>.
+La&nbsp;<img SRC="invk.gif" height=14 width=14 align=ABSCENTER>
+significa «cualquier tecla que pulse la interpretaré como una palabra clave». Como
+ha visto, después de pulsar P para <b>PRINT</b>, la&nbsp;<img SRC="invk.gif" height=14 width=14 align=ABSCENTER>
+cambió a una&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este sistema de pulsar una sola
+tecla para obtener más de un símbolo se utiliza mucho en el ZX81. En el resto de
+este manual, las palabras que tienen su propia tecla se imprimen en <b>NEGRITA</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Debe recordar que es inútil
+intentar deletrear estas palabras letra por letra, porque el ordenador simplemente
+no lo entenderá.</font>
+<p><font face="Arial,Helvetica">2. Ahora escriba 2. Esto no debería causar ningún
+problema. De nuevo, verá aparecer un 2 en la pantalla y la L se desplazará un lugar.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe también cuánto espacio
+se inserta automáticamente entre <b>PRINT</b> y 2 para que quede ordenado. Esto se
+hace siempre que es posible, de modo que casi nunca tendrá que escribir un espacio.
+Si escribe un espacio, aparecerá en la pantalla, pero no afectará en absoluto al
+significado del mensaje.</font>
+<p><font face="Arial,Helvetica">3. Ahora escriba +. Este es un carácter
+<u>desplazado</u> (shifted) —están marcados en rojo, el color de la propia tecla
+<b>SHIFT</b>, en la esquina superior derecha de cada tecla—, y para obtener «+» debe
+mantener pulsada la tecla&nbsp;<img SRC="shift.gif" height=16 width=41 align=ABSCENTER>
+y, mientras sigue haciéndolo, pulsar la tecla&nbsp;<img SRC="keyk.gif" height=30 width=21 align=ABSCENTER>.</font>
+<p><font face="Arial,Helvetica">4. Ahora escriba 2 de nuevo. La pantalla tendrá este aspecto:</font>
+<center>
+<p><img SRC="fig02_2.jpg" height=250 width=326></center>
+
+<p><font face="Arial,Helvetica">5. Ahora —y debe recordar esto siempre— pulse
+<b>NEWLINE</b>, la tecla&nbsp;<img SRC="funcnl.gif" height=29 width=47 align=ABSCENTER>.
+Esto significa «mensaje completado» o «muy bien, ordenador, veamos algo de acción».
+El ordenador leerá ahora el mensaje, calculará lo que hay que hacer y lo ejecutará.
+En este caso, la pantalla cambiará a</font>
+<center>
+<p><img SRC="fig02_3.jpg" height=254 width=328></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; 4 es la respuesta —aunque, por
+supuesto, no necesita comprarse un ordenador para calcular eso.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; 0/0 (observe cómo el cero se
+escribe con una barra inclinada para distinguirlo de la O mayúscula; esto es bastante
+habitual en informática) es el <u>informe</u> en el que el ordenador le indica cómo
+ha ido todo. El primer 0 significa «bien, sin problemas». (En el apéndice B hay una
+lista de los demás códigos de informe que pueden aparecer, por ejemplo si algo sale
+mal). El segundo 0 significa «lo último que hice fue la línea 0». Verá más adelante
+—cuando llegue a escribir programas— que a una sentencia se le puede dar un número y
+guardarla para ejecutarla después: es entonces una <u>línea de programa</u>. Los
+comandos en realidad no tienen números, pero a efectos de los informes el ordenador
+finge que son la línea 0.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Debe imaginar un informe como si
+ocultara un cursor&nbsp;<img SRC="invk.gif" height=14 width=14 align=ABSCENTER>:
+si pulsa P para <b>PRINT</b> ahora, el informe desaparecerá y la pantalla cambiará a</font>
+<center>
+<p><img SRC="fig02_4.jpg" height=254 width=330></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El cursor también puede utilizarse
+para corregir errores: escriba ++2, para obtener</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>
+PRINT</b> ++2</font><img SRC="invl.gif" height=14 width=14 align=ABSCENTER>
+<p><font face="Arial,Helvetica">en la línea inferior, algo bastante incomprensible, y
+al pulsar <b>NEWLINE</b> obtendrá</font>
+<center>
+<p><img SRC="fig02_5.jpg" height=250 width=332></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La&nbsp;<img SRC="invs.gif" height=14 width=14 align=ABSCENTER>
+es el marcador de error de sintaxis (la sintaxis es la gramática del mensaje, que
+indica qué está permitido y qué no), y muestra que el ordenador llegó hasta «<b>PRINT</b>»,
+pero después decidió que no era un mensaje válido.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Lo que quiere hacer, por supuesto,
+es borrar el primer + y sustituirlo por —digamos— 3. Primero debe mover el cursor para
+que quede justo a la derecha del primer +; hay dos teclas,&nbsp;<img SRC="left.gif" height=13 width=13 align=ABSCENTER>
+y&nbsp;<img SRC="right.gif" height=13 width=13 align=ABSCENTER> (SHIFT 5 y SHIFT 8),
+que mueven el cursor a izquierda y derecha. Manteniendo pulsado <b>SHIFT</b>, pulse la
+tecla&nbsp;<img SRC="left.gif" height=13 width=13 align=ABSCENTER>
+dos veces. Esto mueve el cursor dos posiciones a la izquierda para darle</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
++<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>+2</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora pulse la tecla <b>RUBOUT</b>
+(SHIFT 0) y obtendrá</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT<img SRC="invl.gif" height=14 width=14 align=ABSCENTER></b>+2</font>
+<p><font face="Arial,Helvetica"><b>RUBOUT</b> borra el carácter (o palabra clave)
+situado inmediatamente a la izquierda del cursor.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si ahora pulsa 3, se insertará un
+«3», de nuevo inmediatamente a la izquierda del cursor, dando</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+3<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>+2</font>
+<p><font face="Arial,Helvetica">y al pulsar <b>NEWLINE</b> obtendrá la respuesta (5).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La tecla&nbsp;<img SRC="right.gif" height=13 width=13 align=ABSCENTER>
+(SHIFT 8) funciona exactamente igual que la tecla&nbsp;<img SRC="left.gif" height=13 width=13 align=ABSCENTER>,
+salvo que mueve el cursor hacia la derecha en lugar de hacia la izquierda.</font>
+<br>&nbsp;
+<br>&nbsp;
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este capítulo ha tratado cómo
+introducir mensajes en el ZX81, explicando el sistema de pulsación única para palabras,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; los cursores&nbsp;<img SRC="invk.gif" height=14 width=14 align=ABSCENTER>
+y&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; los informes,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; el marcador de error de sintaxis,&nbsp;</font><img SRC="invs.gif" height=14 width=14 align=ABSCENTER>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; y cómo corregir errores mediante&nbsp;<img SRC="left.gif" height=13 width=13 align=ABSCENTER>,&nbsp;<img SRC="right.gif" height=13 width=13 align=ABSCENTER>
+y <b>RUBOUT</b>.</font>
+<br>&nbsp;
+<br>&nbsp;
+<p><b><font face="Arial,Helvetica">El teclado</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí tiene una imagen del teclado.</font>
+<center>
+<p><img SRC="fig02_6.jpg" height=238 width=514></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Recuerde que para usar
+<b>SHIFT</b> debe mantenerlo pulsado al mismo tiempo que pulsa otra tecla. No
+confunda el dígito 0 con la letra O.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap01.html">Anterior: Capítulo 1</a>&nbsp;&nbsp;&nbsp;
+<a href="chap03.html">Siguiente: Capítulo 3</a></font>
+</body>
+</html>

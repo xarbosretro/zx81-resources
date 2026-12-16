@@ -1,0 +1,204 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 21: Subcadenas</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+21 - Subcadenas</font></font></b>
+<p><font face="Arial,Helvetica">Dada una cadena, una subcadena de ella consta de algunos
+caracteres consecutivos de la misma, tomados en secuencia. Así, "STRING" es una subcadena
+de "BIGGER STRING", pero "B STRING" y "BIG REG" no lo son.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Existe una notación llamada
+<u>rebanado</u> (slicing) para describir subcadenas, y puede aplicarse a expresiones de
+cadena arbitrarias. La forma general es</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+expresión de cadena (inicio <b>TO</b> fin)</font>
+<p><font face="Arial,Helvetica">de modo que, por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABCDEF" (2 <b>TO</b> 5) = "BCDE"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si omite el inicio, se asume 1; si
+omite el fin, se asume la longitud de la cadena. Así,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABCDEF" ( <b>TO</b> 5) = "ABCDEF" (1 <b>TO</b> 5) = "ABCDE"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABCDEF" (2 <b>TO</b> ) = "ABCDEF" (2 <b>TO</b> 6) = "BCDEF"</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABCDEF" ( <b>TO</b> ) = "ABCDEF" (1 <b>TO</b> 6) = "ABCDEF"</font>
+<p><font face="Arial,Helvetica">(también puede escribir esta última como "ABCDEF" (), por
+si le sirve de algo).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Una forma ligeramente distinta omite el
+<b>TO</b> y solo lleva un número:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABCDEF" (3) = "ABCDEF" (3 <b>TO</b> 3) = "C"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aunque normalmente tanto el inicio
+como el fin deben referirse a partes existentes de la cadena, esta regla queda anulada
+por otra: si el inicio es mayor que el fin, el resultado es la cadena vacía. Así,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABCDEF" (5 <b>TO</b> 7)</font>
+<p><font face="Arial,Helvetica">da el error 3 (error de subíndice) porque la cadena solo
+contiene 6 caracteres y 7 es demasiado grande, pero</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABCDEF" (8 <b>TO</b> 7) = ""</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABCDEF" (1 <b>TO</b> 0) = ""</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El inicio y el fin no deben ser
+negativos, o obtendrá el error B.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este siguiente programa hace que B$
+sea igual a A$, pero omitiendo cualquier espacio final.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>INPUT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> N=<b>LEN</b> A$ <b>TO</b> 1 <b>STEP</b> -1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>IF</b> A$(N)&lt;>" " <b>THEN GOTO</b> 50</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>LET</b> B$=A$( <b>TO</b> N)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>PRINT</b> "<b>""</b>";A$;"<b>""</b>","<b>""</b>";B$;"<b>""</b>"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe cómo, si A$ está compuesta
+enteramente de espacios, en la línea 50 tenemos N = 0 y A$( <b>TO</b> N) = A$(1 <b>TO</b> 0) = "".</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Con las variables de cadena no solo
+podemos extraer subcadenas, sino también asignarles valores. Por ejemplo, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$="LOR LOVE A DUCK"</font>
+<p><font face="Arial,Helvetica">y después</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$(5 <b>TO</b> 8)="******"</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT</b>
+A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Fíjese en que, como la subcadena
+A$(5 <b>TO</b> 8) tiene solo 4 caracteres de longitud, únicamente se han utilizado los
+cuatro primeros asteriscos. Esta es una característica de la asignación a subcadenas: la
+subcadena debe tener exactamente la misma longitud después que antes. Para garantizar
+que así sea, la cadena que se le asigna se recorta por la derecha si es demasiado larga o
+se rellena con espacios si es demasiado corta; esto se denomina asignación
+<u>procrusteana</u> en honor al posadero Procusto, que se aseguraba de que sus huéspedes
+encajaran en la cama estirándolos en un potro o cortándoles los pies.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si ahora prueba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$()="COR BLIMEY"</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT</b>
+A$;"."</font>
+<p><font face="Arial,Helvetica">verá que ha vuelto a ocurrir lo mismo (esta vez con
+espacios añadidos) porque A$() cuenta como una subcadena.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$="COR BLIMEY"</font>
+<p><font face="Arial,Helvetica">lo hará correctamente.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Puede considerarse que el rebanado
+tiene prioridad 12, de modo que, por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LEN</b>
+"ABCDEF"(2 <b>TO</b> 5) = <b>LEN</b>("ABCDEF"(2 <b>TO</b> 5)) = 4</font>
+<p><font face="Arial,Helvetica">Las expresiones de cadena complicadas necesitarán
+paréntesis alrededor antes de poder ser rebanadas. Por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"ABC"+"DEF"(1 <b>TO</b> 2) = "ABCDE"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+("ABC"+"DEF")(1 <b>TO</b> 2) = "AB"</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Rebanado (slicing), usando <b>TO</b>.
+Observe que esta notación no es estándar.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Algunos dialectos de BASIC (<u>no</u> el del ZX81)
+tienen funciones llamadas LEFT$, RIGHT$, MID$ y TL$.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; LEFT$(A$,N) da la subcadena de A$
+formada por los primeros N caracteres.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; RIGHT$(A$,N) da la subcadena de A$
+formada por los caracteres desde el N-ésimo en adelante.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; MID$(A$,N1,N2) da la subcadena de A$
+formada por N2 caracteres empezando en el N1-ésimo.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; TL$(A$) da la subcadena de A$ formada
+por todos sus caracteres excepto el primero.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¿Cómo escribiría estas funciones en
+el BASIC del ZX81? ¿Funcionarían sus respuestas con cadenas de longitud 0 o 1?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Pruebe esta secuencia de comandos:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$="X*+*Y"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$(2)=<b>CHR$</b> 11&nbsp; [el carácter de comillas de cadena]</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$(4)=<b>CHR$</b> 11</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT</b>
+A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¡Ahora A$ es una cadena con comillas
+de cadena en su interior! Así que nada le impide hacer esto si tiene la suficiente
+perseverancia, pero es evidente que si hubiera escrito originalmente</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$="X"+"Y"</font>
+<p><font face="Arial,Helvetica">la parte a la derecha del signo igual se habría tratado
+como una expresión, dando a A$ el valor "XY".</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+B$="X""+""Y"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Descubrirá que, aunque A$ y B$ tienen
+el mismo aspecto al imprimirse, no son iguales —pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT</b>
+A$=B$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Mientras que B$ contiene meros
+caracteres de imagen de comillas (con código 192), A$ contiene auténticos caracteres de
+comillas de cadena (con código 11).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Ejecute este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> A$="<b>LEN</b> <b>""</b>ABDC<b>""</b>"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+100 <b>PRINT</b> A$;" = ";<b>VAL</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto fallará porque <b>VAL</b> no
+trata la imagen de comillas <b>""</b> como comillas de cadena.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Inserte algunas líneas adicionales
+entre la 10 y la 100 para reemplazar las imágenes de comillas en A$ por comillas de
+cadena (a las que debe llamar mediante <b>CHR$</b> 11) y vuelva a intentarlo.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Haga las mismas modificaciones en el
+programa del capítulo 9, ejercicio 3, y experimente con él.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Esta subrutina borra cada aparición de la cadena
+"CARTHAGO" de A$.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1000 <b>FOR</b> N=1 <b>TO LEN</b> A$-7</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1020 <b>IF</b> A$(N <b>TO</b> N+7)="CARTHAGO" <b>THEN LET</b> A$(N <b>TO</b> N+7)="********"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1030 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1040 <b>RETURN</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Escriba un programa que dé a A$
+diversos valores (por ejemplo, "DELENDA EST CARTHAGO.") y aplique la subrutina.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap20.html">Anterior: Capítulo 20</a>&nbsp;&nbsp;&nbsp;
+<a href="chap22.html">Siguiente: Capítulo 22</a></font>
+</body>
+</html>

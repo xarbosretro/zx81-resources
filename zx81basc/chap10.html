@@ -1,0 +1,418 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 10: Si... (If...)</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+10 - Si... (If...)</font></font></b>
+<p><font face="Arial,Helvetica">Todos los programas que hemos visto hasta ahora han sido
+bastante predecibles: avanzaban en línea recta ejecutando todas las instrucciones y luego
+quizá volvían otra vez al principio. Esto no es demasiado útil. En la práctica se espera
+que el ordenador tome decisiones y actúe en consecuencia; lo hace mediante la sentencia
+<b>IF</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Borre la memoria del ordenador (usando
+<b>NEW</b>), escriba y ejecute este divertidísimo programita:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>PRINT</b> "SHALL I TELL YOU A JOKE?"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>IF</b> A$="GET LOST" <b>THEN GOTO</b> 200</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>PRINT</b> "HOW MANY LEGS HAS A HORSE GOT?"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>INPUT</b> LEGS</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>IF</b> LEGS=6 <b>THEN GOTO</b> 100</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>PRINT</b> "NO, 6, FORE LEGS IN FRONT","AND TWO BEHIND."</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+80 <b>STOP</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+100 <b>PRINT</b> "YES",,"SHALL I TELL YOU IT AGAIN?"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+110 <b>GOTO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+200 <b>PRINT</b> "ALL RIGHT, THEN, I WONT."</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Antes de analizar la sentencia
+<b>IF</b>, fíjese primero en la sentencia <b>STOP</b> de la línea 80: una sentencia
+<b>STOP</b> detiene la ejecución del programa y devuelve el informe 9.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Como puede ver, una sentencia
+<b>IF</b> adopta la forma</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>IF</b>
+condición <b>THEN</b> sentencia</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí las sentencias son sentencias
+<b>GOTO</b>, pero podrían ser cualquier cosa, incluso más sentencias <b>IF</b>. La
+condición es algo que se evaluará como verdadero o falso; si resulta verdadera, se
+ejecuta la sentencia que sigue a <b>THEN</b>, pero en caso contrario se pasa por alto.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las condiciones más útiles comparan
+dos números o dos cadenas: pueden comprobar si dos números son iguales o si uno es mayor
+que otro; y pueden comprobar si dos cadenas son iguales o si una va antes que otra en
+orden alfabético. Utilizan las relaciones =, &lt;, >, <b>&lt;=</b>, <b>>=</b> y <b>&lt;></b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; =, que hemos usado dos veces en el
+programa (una para números y otra para cadenas), significa «es igual a». No es lo mismo
+que el signo = de una sentencia <b>LET</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; &lt; significa «es menor que», de modo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1&lt;2</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+-2&lt;-1</font>
+<p><font face="Arial,Helvetica">y&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -3&lt;1</font>
+<p><font face="Arial,Helvetica">son todas <u>verdaderas</u>, pero</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1&lt;0</font>
+<p><font face="Arial,Helvetica">y&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0&lt;-2</font>
+<p><font face="Arial,Helvetica">son <u>falsas</u>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para ver cómo funciona esto,
+escribamos un programa que pida números y muestre el mayor introducido hasta el momento.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>PRINT</b> "NUMBER","BIGGEST SO FAR"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>LET</b> BIGGEST=A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>PRINT</b> A,BIGGEST</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>IF</b> BIGGEST&lt;A <b>THEN LET</b> BIGGEST=A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>GOTO</b> 40</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La parte crucial es la línea 60, que
+actualiza BIGGEST si su valor anterior era menor que el nuevo número introducido A.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; > (SHIFT M) significa «es mayor que»
+y es igual que &lt; pero al revés. Puede recordar cuál es cuál porque el extremo
+estrecho apunta al número que se supone que es menor.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>&lt;=</b> (SHIFT R —no lo escriba
+como &lt; seguido de =) significa «es menor o igual que», de modo que es como &lt; salvo
+que se cumple incluso si los dos números son iguales: así, 2&lt;=2 se cumple, pero 2&lt;2 no.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>>=</b> (SHIFT Y) significa «es
+mayor o igual que» y es análogo a >.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>&lt;></b> (SHIFT T) significa «no
+es igual a» (distinto de), el significado opuesto a =.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Estas seis operaciones relacionales
+tienen prioridad 5.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Los matemáticos suelen escribir &lt;=,
+>= y &lt;> como&nbsp;<img SRC="le.gif" height=12 width=9>,&nbsp;<img SRC="ge.gif" height=12 width=9>
+y&nbsp;<img SRC="ne.gif" height=14 width=11 align=ABSCENTER>. También escriben expresiones
+como «2&lt;3&lt;4» para indicar «2&lt;3 y 3&lt;4», pero esto no es posible en BASIC.</font>
+<p><font face="Arial,Helvetica">&nbsp; Estas relaciones pueden combinarse mediante las
+<u>operaciones lógicas</u> <b>AND</b>, <b>OR</b> y <b>NOT</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+una relación <b>AND</b> otra relación</font>
+<p><font face="Arial,Helvetica">es verdadera siempre que ambas relaciones sean verdaderas.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+una relación <b>OR</b> otra</font>
+<p><font face="Arial,Helvetica">es verdadera siempre que una de las dos relaciones sea
+verdadera (o ambas lo sean).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>NOT</b>
+relación</font>
+<p><font face="Arial,Helvetica">es verdadera siempre que la relación sea falsa, y es
+falsa siempre que la relación sea verdadera.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Se pueden formar expresiones lógicas
+con relaciones y <b>AND</b>, <b>OR</b> y <b>NOT</b> igual que se forman expresiones
+numéricas con números y +, -, etc.; incluso se pueden poner paréntesis si es necesario.
+<b>NOT</b> tiene prioridad 4, <b>AND</b> 3 y <b>OR</b> 2.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Como (a diferencia de otras funciones)
+<b>NOT</b> tiene una prioridad bastante baja, su argumento no necesita paréntesis a
+menos que contenga <b>AND</b> u <b>OR</b>; así, <b>NOT</b> A = B significa
+<b>NOT</b> (A = B) (que equivale a A &lt;> B).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para ilustrar esto, borre el
+ordenador y pruebe este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>INPUT</b> F$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> AGE</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>IF</b> F$="X" <b>AND</b> AGE&lt;18 <b>OR</b> F$="AA" <b>AND</b> AGE&lt;14
+<b>THEN
+PRINT</b> "DONT";</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>PRINT</b> "LET IN."</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí se supone que F$ es la
+clasificación de una película —X para 18 años o más, AA para 14 o más, y A o U para
+todos los públicos— y el programa determina si se debe permitir ver la película a una
+persona de una edad dada.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por último, podemos comparar no solo
+números, sino también cadenas. Hemos visto «=» usado en «F$="X"», e incluso puede usar
+los otros cinco operadores, &lt;, etc.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Entonces, ¿qué significa «menor que»
+para las cadenas? Lo que seguro que no significa es «más corta que», así que no cometa
+ese error. Definimos que una cadena es menor que otra si aparece antes en orden
+alfabético; así,</font>
+<br>&nbsp;
+<table WIDTH="464" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"SMITH"</font></td>
+
+<td><font face="Arial,Helvetica">&lt; "SMYTHE"</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"SMYTHE"</font></td>
+
+<td><font face="Arial,Helvetica">> "SMITH"</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"BLOGGS"</font></td>
+
+<td><font face="Arial,Helvetica">&lt; "BLOGGS-BLACKBERRY"</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"BILLION"</font></td>
+
+<td><font face="Arial,Helvetica">&lt; "MILLION"</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"TCHAIKOVSKY"</font></td>
+
+<td><font face="Arial,Helvetica">&lt; "WAGNER"</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+"DOLLAR"</font></td>
+
+<td><font face="Arial,Helvetica">&lt; "POUND"</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">se cumplen todas. <b>&lt;=</b> significa «es menor o
+igual que», etc., igual que para los números.</font>
+<p><font face="Arial,Helvetica"><b>Nota</b>: En algunas versiones de BASIC —pero no en
+el ZX81—, la sentencia <b>IF</b> puede tener la forma</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>IF</b>
+condición <b>THEN</b> número de línea</font>
+<p><font face="Arial,Helvetica">Esto significa lo mismo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>IF</b>
+condición <b>THEN GOTO</b> número de línea</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>IF</b>,
+<b>STOP</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Operaciones: =, &lt;,
+>, <b>&lt;=</b>, <b>>=</b>, <b>&lt;></b>, <b>AND</b>, <b>OR</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Función: <b>NOT</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. <b>&lt;></b> y = son <u>opuestos</u> en el sentido de
+que <b>NOT</b> A=B es lo mismo que A<b>&lt;></b>B</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>NOT</b>
+A<b>&lt;></b>B es lo mismo que A=B</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Convénzase de que <b>>=</b> es opuesto
+a &lt;, y <b>&lt;=</b> es opuesto a >, de modo que siempre puede eliminar <b>NOT</b> de
+delante de una relación cambiando la relación por su opuesta.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Además,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>NOT</b>
+(una primera expresión lógica <b>AND</b> una segunda)</font>
+<p><font face="Arial,Helvetica">es lo mismo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>NOT</b>
+(la primera) <b>OR NOT</b> (la segunda),</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>NOT</b>
+(una primera expresión lógica <b>OR</b> una segunda)</font>
+<p><font face="Arial,Helvetica">es lo mismo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>NOT</b>
+(la primera) <b>AND NOT</b> (la segunda).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Usando esto puede introducir los
+<b>NOT</b> dentro de los paréntesis hasta que finalmente todos se apliquen a relaciones,
+y entonces podrá eliminarlos. Así pues, lógicamente hablando, <b>NOT</b> es innecesario.
+Aun así, puede que usarla haga que un programa resulte más claro.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. BASIC puede funcionar a veces de forma distinta al
+lenguaje natural. Considere, por ejemplo, la frase «si A no es igual a B ni a C».
+¿Cómo escribiría esto en BASIC? [La respuesta <u>no</u> es</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+«<b>IF</b> A<b>&lt;></b>B <b>OR</b> C» ni «<b>IF</b> A&lt;>B <b>OR</b>
+A&lt;>C»]</font>
+<p><font face="Arial,Helvetica">No se preocupe si no entiende los ejercicios 3, 4 y 5;
+los aspectos que tratan son bastante sutiles.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. (Para expertos).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+1=2,1&lt;>2</font>
+<p><font face="Arial,Helvetica">que cabría esperar que diera un error de sintaxis. De
+hecho, en lo que respecta al ordenador, no existe tal cosa como un valor lógico.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) =, &lt;, >, <b>&lt;=</b>,
+<b>>=</b>, y <b>&lt;></b> son todas operaciones binarias con valor numérico y prioridad
+5. El resultado es 1 (para verdadero) si la relación se cumple, y 0 (para falso) si no
+se cumple.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) En</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>IF</b>
+condición <b>THEN</b> sentencia</font>
+<p><font face="Arial,Helvetica">la condición puede ser en realidad cualquier expresión
+numérica. Si su valor es 0, cuenta como falsa, y cualquier otro valor cuenta como
+verdadera. Así, la sentencia <b>IF</b> significa exactamente lo mismo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>IF</b>
+condición <b>&lt;></b>0 <b>THEN</b> sentencia</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) <b>AND</b>, <b>OR</b> y
+<b>NOT</b> también son operaciones con valor numérico.</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="62%" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;</font>&nbsp;&nbsp;&nbsp; <font face="Arial,Helvetica">X
+<b>AND</b>
+Y tiene el valor</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;</td>
+
+<td><font face="Arial,Helvetica">{ X si Y es distinto de cero (cuenta como verdadero)</font>
+<br><font face="Arial,Helvetica">{ 0 si Y es cero (cuenta como falso)</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;</td>
+</tr>
+
+<tr>
+<td>&nbsp;&nbsp;&nbsp; <font face="Arial,Helvetica">X <b>OR</b> Y tiene el valor</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;</td>
+
+<td><font face="Arial,Helvetica">{ 1 si Y es distinto de cero</font>
+<br><font face="Arial,Helvetica">{ X si Y es cero</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;</td>
+</tr>
+
+<tr>
+<td>&nbsp;&nbsp;&nbsp; <font face="Arial,Helvetica"><b>NOT</b> X tiene el valor</font></td>
+
+<td><font face="Arial,Helvetica">{ 0 si X es distinto de cero</font>
+<br><font face="Arial,Helvetica">{ 1 si X es cero</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Vuelva a leer el capítulo a la luz
+de esta revelación, asegurándose de que todo encaja.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En las expresiones X <b>AND</b> Y,
+X <b>OR</b> Y y <b>NOT</b> X, X e Y tomarán normalmente el valor 0 o 1, para falso o
+verdadero. Calcule las diez combinaciones distintas y compruebe que hacen lo que espera
+que hagan <b>AND</b>, <b>OR</b> y <b>NOT</b>.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Pruebe este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> B</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> (A <b>AND</b> A<b>>=</b>B)+(B <b>AND</b> A&lt;B)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cada vez imprime el mayor de los dos
+números A y B; ¿por qué?</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Convénzase de que puede interpretar</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; X <b>AND</b> Y</font>
+<p><font face="Arial,Helvetica">como si significara</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; «X si Y (en caso contrario el resultado es 0)»</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; X <b>OR</b> Y</font>
+<p><font face="Arial,Helvetica">como si significara</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; «X a menos que Y (en cuyo caso el resultado es 1)»</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Una expresión que utiliza <b>AND</b>
+y <b>OR</b> de esta manera se denomina expresión <u>condicional</u>. Un ejemplo con
+<b>OR</b> podría ser</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+RETAIL PRICE=PRICE LESS VAT*(1.15 <b>OR</b> V$="ZERO RATED")</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe cómo <b>AND</b> tiende a ir
+con la suma (porque su valor por defecto es 0) y <b>OR</b> tiende a ir con la
+multiplicación (porque su valor por defecto es 1).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. También puede crear expresiones condicionales con
+valor de cadena, pero solo usando <b>AND</b>.</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="62%" >
+<tr>
+<td>&nbsp;&nbsp;&nbsp; <font face="Arial,Helvetica">X$ <b>AND</b> Y tiene el valor</font></td>
+
+<td><font face="Arial,Helvetica">{ X$ si Y es distinto de cero</font>
+<br><font face="Arial,Helvetica">{ "" si Y es cero</font></td>
+</tr>
+</table>
+<font face="Arial,Helvetica"></font><font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">por lo que significa «X$ si Y (en caso contrario, la
+cadena vacía)».</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe este programa, que pide dos
+cadenas y las pone en orden alfabético:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>INPUT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> B$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>IF</b> A$&lt;=B$ <b>THEN GOTO</b> 70</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>LET</b> C$=A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>LET</b> A$=B$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>LET</b> B$=C$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>PRINT</b> A$;" ";("&lt;" <b>AND</b> A$&lt;B$)+("=" <b>AND</b> A$=B$);"
+";B$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+80 <b>GOTO</b> 10</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">6. Pruebe este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>PRINT</b> "X"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>STOP</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> "Y"</font>
+<p><font face="Arial,Helvetica">&nbsp; Cuando lo ejecute, mostrará "X" y se detendrá
+con el informe 9/20. Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>CONT</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cabría esperar que esto se comportara
+como «<b>GOTO</b> 20», de modo que el ordenador volvería a detenerse sin mostrar "Y";
+pero esto no sería muy útil, así que las cosas están dispuestas de manera que para los
+informes con código 9 (sentencia <b>STOP</b> ejecutada), el número de línea se incrementa
+en 1 para una sentencia <b>CONT</b>. Así, en nuestro ejemplo, «<b>CONT</b>» se comporta
+como «<b>GOTO</b> 21» (que, al no haber líneas entre la 20 y la 30, equivale a
+«<b>GOTO</b> 30»).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">7. Muchas versiones de BASIC (pero no el BASIC del ZX81)
+tienen una sentencia ON, que adopta la forma</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ON expresión numérica GOTO número de
+línea, número de línea,...,número de línea. En ella se evalúa la expresión numérica;
+supongamos que su valor es n, entonces el efecto es el de</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+GOTO el n-ésimo número de línea</font>
+<p><font face="Arial,Helvetica">Por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ON A GOTO 100, 200, 300, 400, 500</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí, si A tiene el valor 2, se
+ejecuta «GOTO 200». En el BASIC del ZX81 esto puede sustituirse por</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>GOTO</b>
+100*A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En caso de que los números de línea
+no aumenten ordenadamente de cien en cien como aquí, averigüe cómo podría utilizar en su
+lugar</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>GOTO</b>
+una expresión condicional</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap09.html">Anterior: Capítulo 9</a>&nbsp;&nbsp;&nbsp;
+<a href="chap11.html">Siguiente: Capítulo 11</a></font>
+</body>
+</html>

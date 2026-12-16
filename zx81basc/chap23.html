@@ -1,0 +1,150 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 23: Cuando el ordenador se llena</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+23 - Cuando el ordenador se llena</font></font></b>
+<p><font face="Arial,Helvetica">El ZX81 dispone de una cantidad limitada de memoria
+interna y no es difícil llenarla. El mejor indicio de que esto ocurre suele ser el
+informe de error 4, pero pueden pasar otras cosas y algunas de ellas son bastante
+extrañas. El comportamiento exacto depende de si tiene conectada una placa de ampliación
+de memoria, así que supongamos primero que no la tiene. Si la tiene, retírela (tras
+apagar primero el ordenador).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El <u>archivo de pantalla</u>
+(display file), es decir, la zona dentro del ordenador donde almacena la imagen de
+televisión, está ingeniosamente diseñado para que solo ocupe espacio por lo que se haya
+impreso hasta ese momento: una línea en pantalla consta de hasta 32 caracteres y luego un
+carácter <b>NEWLINE</b>. Esto significa que puede quedarse sin memoria al imprimir algo,
+y el caso más evidente es al generar un listado. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>NEW</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>DIM</b>
+A(150)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=1 <b>TO</b> 15</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí llega la primera sorpresa: la
+línea 10 desaparece del listado. El listado tiene que incluir obligatoriamente la línea
+actual, la 20, y no hay sitio para ambas líneas. Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">De nuevo, solo queda sitio para la línea 30 en el
+listado. Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>REM</b> X&nbsp; (sin <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">y verá desaparecer la línea 30 y saltar la línea 40 a la
+parte superior de la pantalla. Todavía no se ha introducido en el programa —aún tiene el
+cursor&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>
+y puede moverlo. Lo único que ha visto es un oscuro mecanismo que otorga a la mitad
+inferior de la pantalla 24 líneas para darle prioridad sobre la mitad superior. Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+XXXXXX&nbsp; (todavía sin <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">y el cursor desaparecerá: ya no queda espacio para
+mostrarlo. Escriba otra X, sin <b>NEWLINE</b>, y desaparecerá una de las X. Ahora pulse
+<b>NEWLINE</b>. Todo desaparecerá, pero el programa sigue en el ordenador, como puede
+demostrar borrando la línea 10 y usando&nbsp;<img SRC="down.gif" height=13 width=13 align=ABSCENTER>
+y&nbsp;<img SRC="up.gif" height=13 width=13 align=ABSCENTER>. Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=1 <b>TO</b> 15</font>
+<p><font face="Arial,Helvetica">de nuevo: subirá a la parte superior de la pantalla como
+hizo la línea 40. Pero al pulsar <b>NEWLINE</b>, no entrará en el programa, aunque no
+haya ningún mensaje de error ni marcador&nbsp;<img SRC="invs.gif" height=14 width=14 align=ABSCENTER>
+que indique que algo va mal. Esto es consecuencia de que no hay espacio para comprobar
+la sintaxis de una línea, y suele ocurrir únicamente con líneas que contienen números
+(aparte del número de línea del principio).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El único remedio es hacer algo de
+espacio de algún modo, pero primero borre la línea 10 que no quiere entrar. Pulse
+<b>EDIT</b>: la pantalla se quedará en blanco, porque no hay espacio para bajar la línea.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cuando <b>EDIT</b> no funciona, a
+veces es posible hacer espacio escribiendo varios espacios hasta que el cursor suba por
+la pantalla.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pulse <b>NEWLINE</b> y recuperará
+parte del listado. Ahora borre la línea 40 (que de todos modos no quería) escribiendo</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40&nbsp;&nbsp; (y <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Intente ahora introducir de nuevo la
+línea 10: sigue sin entrar. Vuelva a borrarla. Todavía tiene que encontrar algún espacio
+extra en algún sitio. Tenga en cuenta que la razón por la que se rechazó la línea 10 fue
+probablemente que no había espacio para comprobar la sintaxis de los dos números, 1 y 15;
+de modo que si borra la línea 20 del programa, quizá tenga espacio para introducir la
+línea 10 y aún le quede sitio para volver a introducir la línea 20 (que no contiene ningún
+número) después. Pruébelo. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=1 <b>TO</b> 15</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> N</font>
+<p><font face="Arial,Helvetica">y el programa quedará introducido correctamente.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>GOTO</b>
+10</font>
+<p><font face="Arial,Helvetica">y de nuevo verá que esta línea es rechazada porque no se
+puede comprobar su sintaxis; sin embargo, si la borra y escribe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>RUN</b></font>
+<p><font face="Arial,Helvetica">funcionará. (<b>RUN</b> borra la matriz, liberando
+muchísimo espacio).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora escriba lo mismo que antes
+desde <b>NEW</b> hasta la línea 30, y luego</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>REM</b> XXXXXXXXXXXX</font>
+<p><font face="Arial,Helvetica">(12 X), que acabará viéndose como 40 RE. Cuando pulse
+<b>NEWLINE</b>, el listado constará únicamente de la línea 30, y de hecho la línea 40 se
+habrá perdido por completo. Esto se debe a que era sencillamente demasiado larga para
+caber en el programa. El efecto es un poco peor cuando la línea es una versión alargada
+de una línea que ya estaba en el programa, pues perderá tanto la línea antigua del
+programa como la nueva que iba a sustituirla.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La solución definitiva para esto es
+comprar un módulo de RAM (RAM pack), que se conecta en la parte trasera del ordenador. El
+módulo RAM de 16K de Sinclair proporciona al ordenador dieciséis veces más memoria de la
+que tiene en su forma sin ampliar.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si tiene un antiguo módulo RAM de 3K
+del ZX80, no funcionará en el ZX81.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El comportamiento con el módulo RAM es
+bastante diferente, porque el archivo de pantalla se rellena con espacios para que cada
+línea tenga 32 caracteres de longitud (observe que <b>SCROLL</b> altera esto —véase el
+capítulo 27). Ahora imprimir y listar no hará que el ordenador se quede sin memoria, y
+no verá todos estos listados acortados ni saltos en pantalla; pero sí verá que las líneas
+se atascan o se pierden, y de nuevo el único remedio es buscar algo de espacio libre.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si dispone de una placa de ampliación
+de memoria, conéctela y repita lo que ha tecleado en este capítulo, utilizando</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>DIM</b>
+A(3069)</font>
+<p><font face="Arial,Helvetica">en sustitución de <b>DIM</b> A(150).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En resumen, esta es una historia
+enredada y la moraleja es evitar llenar el ordenador hasta los topes si puede. Sin
+embargo, la segunda moraleja es que las cosas no suelen ser tan graves como parecen.</font>
+<p><font face="Arial,Helvetica">1. Si el listado empieza a acortarse o las cosas empiezan
+a saltar por la pantalla, es que el espacio empieza a escasear.</font>
+<p><font face="Arial,Helvetica">2. Si <b>NEWLINE</b> parece no tener efecto al final de
+una línea, probablemente no haya espacio para procesar un número. Borre la línea usando
+<b>EDIT</b>-<b>NEWLINE</b> o <b>RUBOUT</b>.</font>
+<p><font face="Arial,Helvetica">3. <b>NEWLINE</b> puede hacer que se pierda una línea por
+completo.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para todas estas rarezas, el remedio
+es el mismo: no se asuste y busque algo de espacio libre.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Lo primero a considerar es
+<b>CLEAR</b>. Si tiene variables y no le importa perderlas, esto es lo que debe hacer.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En su defecto, busque sentencias
+innecesarias en el programa, como sentencias <b>REM</b>, y borre algunas de ellas.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cuando la memoria se llena pueden
+ocurrir cosas extrañas, pero no suelen ser fatales.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap22.html">Anterior: Capítulo 22</a>&nbsp;&nbsp;&nbsp;
+<a href="chap24.html">Siguiente: Capítulo 24</a></font>
+</body>
+</html>

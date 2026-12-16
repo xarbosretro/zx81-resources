@@ -1,0 +1,525 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 28: Las variables del sistema</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+28 - Las variables del sistema</font></font></b>
+<p><font face="Arial,Helvetica">Los bytes de memoria desde 16384 hasta 16508 están
+reservados para usos específicos del sistema. Puede examinarlos con PEEK para averiguar
+diversas cosas sobre el sistema, y algunos de ellos pueden modificarse útilmente con
+POKE. Se enumeran aquí junto con sus funciones.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Se denominan variables del sistema y
+tienen nombres, pero no las confunda con las variables utilizadas por BASIC. El ordenador
+no reconocerá esos nombres como referencias a variables del sistema; se dan únicamente
+como reglas mnemotécnicas para los humanos.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las abreviaturas de la columna 1
+tienen los siguientes significados:</font>
+<p><font face="Arial,Helvetica">X&nbsp;&nbsp; No debe hacerse POKE sobre la variable
+porque el sistema podría bloquearse.</font>
+<p><font face="Arial,Helvetica">N&nbsp;&nbsp; Hacer POKE sobre la variable no tendrá un
+efecto duradero.</font>
+<p><font face="Arial,Helvetica">S&nbsp;&nbsp; La variable se guarda con <b>SAVE</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El número de la columna 1 es el número
+de bytes de la variable. Para dos bytes, el primero es el byte menos significativo —al
+revés de lo que cabría esperar. Así pues, para escribir con POKE un valor v en una
+variable de dos bytes en la dirección n, utilice</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>POKE</b>
+n,v-256*<b>INT</b> (v/256)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>POKE</b>
+n+1,<b>INT</b> (v/256)</font>
+<p><font face="Arial,Helvetica">y para leer su valor con PEEK, utilice la expresión</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PEEK</b>
+n + 256*<b>PEEK</b> (n+1)</font>
+<p>
+<hr WIDTH="100%">
+<table WIDTH="100%" >
+<tr VALIGN=TOP>
+<td><i><font face="Arial,Helvetica">Notas&nbsp;</font></i></td>
+
+<td><i><font face="Arial,Helvetica">Dirección&nbsp;</font></i></td>
+
+<td><i><font face="Arial,Helvetica">Nombre&nbsp;</font></i></td>
+
+<td><i><font face="Arial,Helvetica">Contenido</font></i></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">1</font></td>
+
+<td><font face="Arial,Helvetica">16384</font></td>
+
+<td><font face="Arial,Helvetica">ERR_NR</font></td>
+
+<td><font face="Arial,Helvetica">1 menos que el código de informe. Empieza en 255 (para
+-1), así que <b>PEEK</b> 16384, si llega a funcionar, da 255. Puede usarse
+<b>POKE</b> 16384,n para forzar una parada por error: 0&nbsp;<img SRC="le.gif" height=12 width=9 align=ABSCENTER>
+n&nbsp;<img SRC="le.gif" height=12 width=9 align=ABSCENTER> 14 produce uno de los
+informes habituales, 15&nbsp;<img SRC="le.gif" height=12 width=9 align=ABSCENTER>
+n&nbsp;<img SRC="le.gif" height=12 width=9 align=ABSCENTER> 34 o 99&nbsp;<img SRC="le.gif" height=12 width=9 align=ABSCENTER>
+n&nbsp;<img SRC="le.gif" height=12 width=9 align=ABSCENTER> 127 produce un informe no
+estándar, y 35&nbsp;<img SRC="le.gif" height=12 width=9 align=ABSCENTER>
+n&nbsp;<img SRC="le.gif" height=12 width=9 align=ABSCENTER> 98 puede estropear el
+archivo de pantalla.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">X1</font></td>
+
+<td><font face="Arial,Helvetica">16385</font></td>
+
+<td><font face="Arial,Helvetica">FLAGS</font></td>
+
+<td><font face="Arial,Helvetica">Diversos indicadores (flags) para controlar el sistema BASIC.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">X2</font></td>
+
+<td><font face="Arial,Helvetica">16386</font></td>
+
+<td><font face="Arial,Helvetica">ERR_SP</font></td>
+
+<td><font face="Arial,Helvetica">Dirección del primer elemento en la pila de la máquina
+(tras los retornos de <b>GOSUB</b>).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">2</font></td>
+
+<td><font face="Arial,Helvetica">16388</font></td>
+
+<td><font face="Arial,Helvetica">RAMTOP</font></td>
+
+<td><font face="Arial,Helvetica">Dirección del primer byte por encima del área del
+sistema BASIC. Puede modificarla con POKE para hacer que NEW reserve espacio por encima
+de esa zona (véase el capítulo 26) o para engañar a CLS para que cree un archivo de
+pantalla mínimo (capítulo 27). Hacer POKE en RAMTOP no tiene efecto hasta que se
+ejecuta una de estas dos sentencias.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">N1</font></td>
+
+<td><font face="Arial,Helvetica">16390</font></td>
+
+<td><font face="Arial,Helvetica">MODE</font></td>
+
+<td><font face="Arial,Helvetica">Especifica el cursor K, L, F o G.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">N2</font></td>
+
+<td><font face="Arial,Helvetica">16391</font></td>
+
+<td><font face="Arial,Helvetica">PPC</font></td>
+
+<td><font face="Arial,Helvetica">Número de línea de la sentencia que se está ejecutando
+actualmente. Hacer POKE aquí no tiene efecto duradero excepto en la última línea del programa.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S1</font></td>
+
+<td><font face="Arial,Helvetica">16393</font></td>
+
+<td><font face="Arial,Helvetica">VERSN</font></td>
+
+<td><font face="Arial,Helvetica">0 identifica el BASIC del ZX81 en los programas guardados.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S2</font></td>
+
+<td><font face="Arial,Helvetica">16394</font></td>
+
+<td><font face="Arial,Helvetica">E_PPC</font></td>
+
+<td><font face="Arial,Helvetica">Número de la línea actual (con el cursor de programa).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SX2</font></td>
+
+<td><font face="Arial,Helvetica">16396</font></td>
+
+<td><font face="Arial,Helvetica">D_FILE</font></td>
+
+<td><font face="Arial,Helvetica">Véase el capítulo 27.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S2</font></td>
+
+<td><font face="Arial,Helvetica">16398</font></td>
+
+<td><font face="Arial,Helvetica">DF_CC</font></td>
+
+<td><font face="Arial,Helvetica">Dirección de la posición de <b>PRINT</b> en el
+archivo de pantalla. Puede modificarse con POKE para que la salida de <b>PRINT</b> se
+envíe a otro lugar.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SX2</font></td>
+
+<td><font face="Arial,Helvetica">16400</font></td>
+
+<td><font face="Arial,Helvetica">VARS</font></td>
+
+<td><font face="Arial,Helvetica">Véase el capítulo 27.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN2</font></td>
+
+<td><font face="Arial,Helvetica">16402</font></td>
+
+<td><font face="Arial,Helvetica">DEST</font></td>
+
+<td><font face="Arial,Helvetica">Dirección de la variable en una asignación.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SX2</font></td>
+
+<td><font face="Arial,Helvetica">16404</font></td>
+
+<td><font face="Arial,Helvetica">E_LINE</font></td>
+
+<td><font face="Arial,Helvetica">Véase el capítulo 27.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SX2</font></td>
+
+<td><font face="Arial,Helvetica">16406</font></td>
+
+<td><font face="Arial,Helvetica">CH_ADD</font></td>
+
+<td><font face="Arial,Helvetica">Dirección del siguiente carácter que va a interpretarse:
+el carácter posterior al argumento de <b>PEEK</b>, o el <b>NEWLINE</b> al final de una
+sentencia <b>POKE</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S2</font></td>
+
+<td><font face="Arial,Helvetica">16408</font></td>
+
+<td><font face="Arial,Helvetica">X_PTR</font></td>
+
+<td><font face="Arial,Helvetica">Dirección del carácter que precede al marcador&nbsp;<img SRC="invs.gif" height=14 width=14 align=ABSCENTER>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SX2</font></td>
+
+<td><font face="Arial,Helvetica">16410</font></td>
+
+<td><font face="Arial,Helvetica">STKBOT</font></td>
+
+<td><font face="Arial,Helvetica">Véase el capítulo 27.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SX2</font></td>
+
+<td><font face="Arial,Helvetica">16412</font></td>
+
+<td><font face="Arial,Helvetica">STKEND</font></td>
+
+<td><font face="Arial,Helvetica">Véase el capítulo 27.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN1</font></td>
+
+<td><font face="Arial,Helvetica">16414</font></td>
+
+<td><font face="Arial,Helvetica">BERG</font></td>
+
+<td><font face="Arial,Helvetica">Registro B de la calculadora.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN2</font></td>
+
+<td><font face="Arial,Helvetica">16415</font></td>
+
+<td><font face="Arial,Helvetica">MEM</font></td>
+
+<td><font face="Arial,Helvetica">Dirección del área utilizada como memoria de la
+calculadora. (Normalmente MEMBOT, pero no siempre).</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">S1</font></td>
+
+<td><font face="Arial,Helvetica">16417</font></td>
+
+<td><font face="Arial,Helvetica">no usada</font></td>
+
+<td></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">SX1</font></td>
+
+<td><font face="Arial,Helvetica">16418</font></td>
+
+<td><font face="Arial,Helvetica">DF_SZ</font></td>
+
+<td><font face="Arial,Helvetica">Número de líneas (incluida una línea en blanco) en la
+parte inferior de la pantalla.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S2</font></td>
+
+<td><font face="Arial,Helvetica">16419</font></td>
+
+<td><font face="Arial,Helvetica">S_TOP</font></td>
+
+<td><font face="Arial,Helvetica">Número de la línea superior del programa en los
+listados automáticos.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN2</font></td>
+
+<td><font face="Arial,Helvetica">16421</font></td>
+
+<td><font face="Arial,Helvetica">LAST_K</font></td>
+
+<td><font face="Arial,Helvetica">Indica qué teclas están pulsadas.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN1</font></td>
+
+<td><font face="Arial,Helvetica">16423</font></td>
+
+<td></td>
+
+<td><font face="Arial,Helvetica">Estado de antirrebote (debounce) del teclado.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN1</font></td>
+
+<td><font face="Arial,Helvetica">16424</font></td>
+
+<td><font face="Arial,Helvetica">MARGIN</font></td>
+
+<td><font face="Arial,Helvetica">Número de líneas en blanco encima o debajo de la
+imagen: 55 en Gran Bretaña, 31 en América.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SX2</font></td>
+
+<td><font face="Arial,Helvetica">16425</font></td>
+
+<td><font face="Arial,Helvetica">NXTLIN</font></td>
+
+<td><font face="Arial,Helvetica">Dirección de la siguiente línea de programa que va a
+ejecutarse.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S2</font></td>
+
+<td><font face="Arial,Helvetica">16427</font></td>
+
+<td><font face="Arial,Helvetica">OLDPPC</font></td>
+
+<td><font face="Arial,Helvetica">Número de línea al que salta <b>CONT</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN1</font></td>
+
+<td><font face="Arial,Helvetica">16429</font></td>
+
+<td><font face="Arial,Helvetica">FLAGX</font></td>
+
+<td><font face="Arial,Helvetica">Diversos indicadores (flags).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN2</font></td>
+
+<td><font face="Arial,Helvetica">16430</font></td>
+
+<td><font face="Arial,Helvetica">STRLEN</font></td>
+
+<td><font face="Arial,Helvetica">Longitud del destino de tipo cadena en una asignación.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN2</font></td>
+
+<td><font face="Arial,Helvetica">16432</font></td>
+
+<td><font face="Arial,Helvetica">T_ADDR</font></td>
+
+<td><font face="Arial,Helvetica">Dirección del siguiente elemento en la tabla de
+sintaxis (muy improbable que sea útil).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S2</font></td>
+
+<td><font face="Arial,Helvetica">16434</font></td>
+
+<td><font face="Arial,Helvetica">SEED</font></td>
+
+<td><font face="Arial,Helvetica">La semilla para <b>RND</b>. Es la variable que
+establece <b>RAND</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S2</font></td>
+
+<td><font face="Arial,Helvetica">16436</font></td>
+
+<td><font face="Arial,Helvetica">FRAMES</font></td>
+
+<td><font face="Arial,Helvetica">Cuenta los cuadros mostrados en el televisor. El bit
+15 está a 1. Los bits 0 a 14 se decrementan por cada cuadro enviado al televisor. Puede
+usarse para temporización, pero <b>PAUSE</b> también lo utiliza. <b>PAUSE</b> pone a 0
+el bit 15 y coloca en los bits 0 a 14 la duración de la pausa. Cuando estos llegan a
+cero, la pausa termina. Si la pausa se detiene por pulsar una tecla, el bit 15 vuelve a
+ponerse a 1.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S1</font></td>
+
+<td><font face="Arial,Helvetica">16438</font></td>
+
+<td><font face="Arial,Helvetica">COORDS</font></td>
+
+<td><font face="Arial,Helvetica">Coordenada x del último punto dibujado con <b>PLOT</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S1</font></td>
+
+<td><font face="Arial,Helvetica">16439</font></td>
+
+<td></td>
+
+<td><font face="Arial,Helvetica">Coordenada y del último punto dibujado con <b>PLOT</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S1</font></td>
+
+<td><font face="Arial,Helvetica">16440</font></td>
+
+<td><font face="Arial,Helvetica">PR_CC</font></td>
+
+<td><font face="Arial,Helvetica">Byte menos significativo de la dirección de la
+siguiente posición donde imprimirá <b>LPRINT</b> (en PRBUFF).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SX1</font></td>
+
+<td><font face="Arial,Helvetica">16441</font></td>
+
+<td><font face="Arial,Helvetica">S_POSN</font></td>
+
+<td><font face="Arial,Helvetica">Número de columna para la posición de <b>PRINT</b>.</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">SX1</font></td>
+
+<td><font face="Arial,Helvetica">16442</font></td>
+
+<td></td>
+
+<td><font face="Arial,Helvetica">Número de línea para la posición de <b>PRINT</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S1</font></td>
+
+<td><font face="Arial,Helvetica">16443</font></td>
+
+<td><font face="Arial,Helvetica">CDFLAG</font></td>
+
+<td><font face="Arial,Helvetica">Diversos indicadores (flags). El bit 7 está activado (1)
+durante el modo de cálculo y visualización (SLOW).</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">S33</font></td>
+
+<td><font face="Arial,Helvetica">16444</font></td>
+
+<td><font face="Arial,Helvetica">PRBUFF</font></td>
+
+<td><font face="Arial,Helvetica">Búfer de impresora (el carácter 33.º es <b>NEWLINE</b>).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">SN30</font></td>
+
+<td><font face="Arial,Helvetica">16477</font></td>
+
+<td><font face="Arial,Helvetica">MEMBOT</font></td>
+
+<td><font face="Arial,Helvetica">Área de memoria de la calculadora; se usa para guardar
+números que no pueden colocarse cómodamente en la pila de la calculadora.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">S2</font></td>
+
+<td><font face="Arial,Helvetica">16507</font></td>
+
+<td><font face="Arial,Helvetica">no usada</font></td>
+
+<td></td>
+</tr>
+</table>
+
+<hr WIDTH="100%">
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Pruebe este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=0 <b>TO</b> 21</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT PEEK</b> (<b>PEEK</b> 16400+256*<b>PEEK</b> 16401+N)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto le muestra los primeros 22 bytes
+del área de variables: intente relacionar la variable de control N con la descripción del
+capítulo 27.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. En el programa anterior, cambie la línea 20 por</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT PEEK</b> (16509+N)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto le muestra los primeros 22 bytes
+del área de programa. Relaciónelos con el propio programa.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap27.html">Anterior: Capítulo 27</a>&nbsp;&nbsp;&nbsp;
+<a href="appxa.html">Siguiente: Apéndice A</a></font>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 25: Cómo funciona el ordenador</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+25 - Cómo funciona el ordenador</font></font></b>
+<p><font face="Arial,Helvetica">La ilustración de la página siguiente muestra el
+interior del ZX81 (pero no lo desmonte usted mismo porque volver a montarlo puede ser
+una tarea delicada).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Como puede ver, todo tiene una
+abreviatura de tres letras (sigla).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las piezas de plástico con muchas
+patillas metálicas son los prodigiosos chips de silicio, que le han traído no solo los
+relojes digitales, sino también el Sinclair ZX81. Dentro de cada pieza de plástico hay
+un trozo de silicio del tamaño aproximado del cursor&nbsp;<img SRC="invk.gif" height=14 width=14 align=ABSCENTER>,
+unido mediante finos hilos a las patillas metálicas.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El cerebro detrás de toda la operación
+es el chip procesador, a menudo llamado CPU (Central Processor Unit, Unidad Central de
+Proceso). Este en particular es un procesador Z80 (en realidad un Z80A, que es más rápido).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El procesador controla todo el
+ordenador, realiza la aritmética, examina qué teclas ha pulsado, decide qué hacer como
+resultado y coordina la imagen del televisor. Sin embargo, pese a toda su inteligencia,
+no podría hacer nada de esto por sí solo. Dejado a su aire, no sabe nada de BASIC,
+aritmética de coma flotante ni televisores, y tiene que obtener todas sus instrucciones
+de otro chip, la ROM (Read Only Memory, Memoria de Solo Lectura). La ROM no es más que
+una larga lista de instrucciones que forman un programa informático completo que indica
+al procesador qué hacer en cualquier circunstancia previsible. Este programa no está
+escrito en BASIC, sino en lo que se denomina código máquina del Z80, y adopta la forma
+de una larga secuencia de bytes. (Recuerde que un byte es simplemente un número entre 0 y
+255). Cada byte tiene una dirección que indica en qué lugar de la ROM se encuentra; el
+primero tiene la dirección 0, el segundo la dirección 1, y así sucesivamente hasta 8191.
+Eso hace un total de 8192 = 8*1024 bytes, razón por la cual este BASIC del ZX81 se
+denomina a veces BASIC de 8K. 1K es 1024, o 2<sup>10</sup>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aunque existen chips similares en
+muchas máquinas distintas, esta secuencia concreta de instrucciones es exclusiva del ZX81
+y fue escrita especialmente para él por una pequeña empresa de matemáticos de Cambridge.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Puede ver qué byte hay en una
+dirección determinada mediante la función <b>PEEK</b>. Por ejemplo, este programa imprime
+los primeros 21 bytes de la ROM (y sus direcciones):</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>PRINT</b> "ADDRESS";<b>TAB</b> 8;"BYTE"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> A = 0 <b>TO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> A;<b>TAB</b> 8;<b>PEEK</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>NEXT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El siguiente chip a considerar es el
+de memoria, o chip RAM (Random Access Memory, Memoria de Acceso Aleatorio). Aquí es
+donde el procesador guarda la información que necesita conservar: su programa BASIC, las
+variables, la imagen para el televisor y diversas anotaciones (las <u>variables del
+sistema</u>) sobre el estado en que se encuentra el ordenador.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Al igual que la ROM, la memoria está
+organizada en bytes, cada uno con una dirección: las direcciones van desde 16384 hasta
+17407 (o posiblemente hasta 32767 si tiene un módulo RAM de 16K). Como ocurre con la
+ROM, puede averiguar los valores de estos bytes usando <b>PEEK</b>, pero la gran
+diferencia respecto a la ROM es que también puede cambiarlos. (La ROM, por supuesto, es
+fija e inalterable).</font>
+<center>
+<p><img SRC="fig25_1.jpg" height=474 width=692></center>
+
+<p><font face="Arial,Helvetica">Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>POKE</b>
+17300,57</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto hace que el byte de la dirección
+17300 tome el valor 57. Si ahora escribe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT
+PEEK</b> 17300</font>
+<p><font face="Arial,Helvetica">recupera su número 57. (Pruebe a introducir otros valores
+con POKE para comprobar que no hay trampa).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe que la dirección debe estar
+entre 0 y 65535; la mayoría de ellas se referirán a bytes de la ROM o a ningún sitio en
+absoluto, por lo que no tendrán ningún efecto. El valor debe estar entre -255 y +255, y
+si es negativo se le suma 256.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La capacidad de hacer POKE le otorga
+un inmenso poder sobre el ordenador si sabe cómo utilizarla; sin embargo, los
+conocimientos necesarios van bastante más allá de lo que puede impartirse en un manual
+introductorio como este.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El último gran chip es el chip lógico,
+o chip SCL (Sinclair Computer Logic). De nuevo, fue diseñado y fabricado especialmente
+para el ZX81, y conecta los demás chips entre sí de una manera muy ingeniosa para
+hacerles hacer más de lo que harían normalmente.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El modulador convierte la salida de
+televisión del ordenador a una forma adecuada para el televisor, y el regulador
+convierte los 9 voltios filtrados pero sin regular de la fuente de alimentación en
+5 voltios regulados.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Chips</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>POKE</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Funciones: <b>PEEK</b></font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap24.html">Anterior: Capítulo 24</a>&nbsp;&nbsp;&nbsp;
+<a href="chap26.html">Siguiente: Capítulo 26</a></font>
+</body>
+</html>

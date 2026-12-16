@@ -1,0 +1,314 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 9: Más sobre programación de ordenadores</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+9 - Más sobre programación de ordenadores</font></font></b>
+<p><font face="Arial,Helvetica">Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>NEW</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto borrará cualquier programa y
+variables anteriores que hubiera en el ZX81. (Es bastante parecido a <b>CLEAR</b>, pero
+<b>CLEAR</b> solo borra las variables). Ahora escriba con cuidado este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>REM</b> THIS PROGRAM EXTRACTS SQUARE ROOTS</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> A,<b>SQR</b> A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>GOTO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (Tendrá que escribir usted mismo la
+mayoría de los espacios en la línea 10).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora ejecútelo. Aparentemente la
+pantalla se queda en blanco y no pasa nada, pero mire el cursor en la esquina inferior
+izquierda: donde cabría esperar una&nbsp;<img SRC="invk.gif" height=14 width=14 align=ABSCENTER>
+hay en cambio una&nbsp;<img SRC="invl.gif" height=14 width=14 align=ABSCENTER>: la
+máquina ha entrado en <u>modo de entrada</u> (input mode). Este es el efecto de la
+sentencia <b>INPUT</b> de la línea 20. La máquina está esperando a que usted escriba un
+número (o incluso una expresión) y no continuará hasta que lo haga. Después de hacerlo,
+tendrá el efecto de</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>LET</b> A=... lo que haya escrito</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un momento, ¿qué ha pasado con la
+línea 10? Parece como si el ordenador la hubiera ignorado por completo. Pues así es.
+<b>REM</b> en la línea 10 significa comentario (remark) o recordatorio, y está ahí
+únicamente para recordarle qué hace el programa. Una sentencia <b>REM</b> consiste en
+<b>REM</b> seguido de cualquier cosa que desee, y el ordenador la ignorará.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Muy bien, estamos en modo de entrada
+para la línea 20. Escriba algún número, por ejemplo 4, y luego <b>NEWLINE</b>. El 4 y
+su raíz cuadrada aparecen en pantalla y podría pensar que eso es todo. Pero no: parece
+que quiere otro número. Esto se debe a la línea 40, <b>GOTO</b> 20, que significa
+exactamente lo que dice («ir a 20»). En lugar de quedarse sin programa y detenerse, el
+ordenador salta de nuevo a la línea 20 y empieza otra vez. Así que escriba otro número
+(2, por ejemplo; en cualquier caso, más vale que sea positivo).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Después de unos cuantos más, quizá
+se pregunte si la máquina se cansará alguna vez de este juego; no lo hará. La próxima vez
+que en su insaciabilidad le pida otro número, escriba <b>STOP</b> (SHIFT A) en su lugar;
+captará la indirecta. El ordenador responde con el informe D/20 —busque D en la lista de
+informes (apéndice B). 20 es la línea donde estaba esperando una entrada cuando usted lo
+detuvo.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¿Ha recordado de repente algunos
+números más de los que quería calcular la raíz cuadrada? Entonces escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>CONT</b></font>
+<p><font face="Arial,Helvetica">(abreviatura de CONTINUE) y el ordenador borrará la
+pantalla y le pedirá otro número.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Con <b>CONT</b>, el ordenador recuerda
+el número de línea del último informe que le envió con un código distinto de 0 y salta
+a esa línea. Como el último informe fue D/20 (y D no es 0), en nuestro caso <b>CONT</b>
+es idéntico a <b>GOTO</b> 20.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora escriba números hasta que la
+pantalla empiece a llenarse. Cuando esté llena, el ordenador se detendrá con el informe
+5/30. 5 significa «pantalla llena», y 30 es el número de la sentencia <b>PRINT</b> que
+intentaba ejecutar cuando descubrió que no quedaba sitio. De nuevo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>CONT</b></font>
+<p><font face="Arial,Helvetica">borrará la pantalla y continuará —esta vez, <b>CONT</b>
+significa <b>GOTO</b> 30.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe que la pantalla no se borra
+porque sea una sentencia <b>CONT</b>, sino porque es un comando. Todos los comandos
+(excepto <b>COPY</b>, que aparece en el capítulo 20) borran primero la pantalla.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cuando se canse de esto, detenga el
+programa usando <b>STOP</b> y recupere el listado pulsando <b>NEWLINE</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Mire la sentencia <b>PRINT</b> de la
+línea 30. Cada vez que se imprime el par de números A y <b>SQR</b> A, aparece en una
+línea nueva, y esto se debe a que la sentencia <b>PRINT</b> no termina en coma ni en
+punto y coma. Siempre que ocurra esto, la siguiente sentencia <b>PRINT</b> empieza a
+imprimir en una línea nueva. (Así, para insertar una línea en blanco, use una sentencia
+<b>PRINT</b> en la que no haya nada que imprimir: simplemente <b>PRINT</b> solo).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sin embargo, una sentencia <b>PRINT</b>
+puede terminar en coma o en punto y coma, y entonces la siguiente sentencia <b>PRINT</b>
+continúa imprimiendo como si ambas hubieran sido una única sentencia larga.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por ejemplo, con comas, sustituya
+la línea 30 por</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> A,</font>
+<p><font face="Arial,Helvetica">y ejecute el programa para ver cómo sucesivas sentencias
+<b>PRINT</b> pueden imprimir en la misma línea pero repartidas en dos columnas.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Con puntos y coma, en cambio, con</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> A;</font>
+<p><font face="Arial,Helvetica">todo queda pegado.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe también</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> A</font>
+<p><font face="Arial,Helvetica">Ahora escriba estas líneas adicionales:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+100 <b>REM</b> THIS PROGRAM MEASURES STRINGS</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+110 <b>INPUT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+120 <b>PRINT</b> A$,LEN A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+130 <b>GOTO</b> 110</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este es un programa distinto del
+anterior, pero puede mantener ambos en memoria al mismo tiempo. Para ejecutar el nuevo,
+escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>RUN</b>
+100</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este programa pide una cadena en
+lugar de un número, e imprime la cadena y su longitud. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+CAT&nbsp;&nbsp;&nbsp;&nbsp; (y <b>NEWLINE</b>, como de costumbre)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Como el ordenador espera una cadena,
+imprime dos comillas de cadena —esto le sirve de recordatorio y normalmente también le
+ahorra pulsaciones. Pero no tiene por qué limitarse a constantes de cadena (una cadena
+explícita con comillas de apertura y cierre y todos sus caracteres en medio); el
+ordenador evaluará cualquier expresión de cadena, como una con variables de cadena.
+En ese caso tendrá que borrar las comillas que ha mostrado el ordenador. Pruébelo:
+bórrelas (con&nbsp;<img SRC="right.gif" height=13 width=13 align=ABSCENTER>
+y <b>RUBOUT</b> dos veces) y escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Como A$ sigue teniendo el valor "CAT",
+el resultado vuelve a ser CAT 3.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora introduzca</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A$</font>
+<p><font face="Arial,Helvetica">de nuevo, pero esta vez sin borrar las comillas de cadena.
+Ahora A$ tiene el valor "A$" y el resultado es 2.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si desea utilizar <b>STOP</b> en
+una entrada de cadena, primero debe mover el cursor al principio de la línea usando&nbsp;<img SRC="left.gif" height=13 width=13 align=ABSCENTER>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora fíjese en el <b>RUN</b> 100
+que usamos antes. Salta a la línea 100, así que ¿no podríamos haber puesto <b>GOTO</b>
+100 en su lugar? En este caso resulta que la respuesta es sí, pero hay una diferencia.
+<b>RUN</b> 100 borra primero las variables (como <b>CLEAR</b> en el capítulo 6) y después
+funciona exactamente igual que <b>GOTO</b> 100. <b>GOTO</b> 100 no borra nada. Habrá
+ocasiones en que quiera ejecutar un programa sin borrar las variables; ahí <b>GOTO</b>
+es necesario y <b>RUN</b> sería desastroso, por lo que conviene adquirir la costumbre
+de escribir automáticamente <b>RUN</b> para iniciar un programa.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Otra diferencia es que puede escribir
+<b>RUN</b> sin número de línea y empezará en la primera línea del programa. <b>GOTO</b>
+debe llevar siempre un número de línea.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ambos programas se detuvieron porque
+escribió <b>STOP</b> en la línea <b>INPUT</b>; pero a veces —por error— escribirá un
+programa que no puede detener de ese modo y que no se detiene solo. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+200 <b>GOTO</b> 200</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>RUN</b>
+200</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto parece dispuesto a continuar
+eternamente a menos que desenchufe el aparato; pero hay un remedio menos drástico. Pulse
+la tecla <b>SPACE</b>, que lleva escrito «BREAK» encima. El programa se detendrá
+indicando D/200.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Al final de cada línea de programa, el
+ordenador comprueba si está pulsada esta tecla; si lo está, se detiene. La tecla
+<b>BREAK</b> también puede utilizarse cuando esté usando el magnetófono o la impresora.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ya ha visto las sentencias
+<b>PRINT</b>, <b>LET</b>, <b>INPUT</b>, <b>RUN</b>, <b>LIST</b>,
+<b>GOTO</b>,
+<b>CONT</b>,
+<b>CLEAR</b>,
+<b>NEW</b>
+y <b>REM</b>, y la mayoría de ellas pueden utilizarse tanto como comandos como en
+líneas de programa —esto es cierto para casi todas las sentencias en BASIC. La única
+excepción real es <b>INPUT</b>, que no puede utilizarse como comando (obtendrá el informe
+8 si lo intenta; la razón es que en el interior del ordenador se utiliza la misma zona
+tanto para comandos como para datos de entrada, y con un comando <b>INPUT</b> se
+produciría un lío). <b>RUN</b>, <b>LIST</b>, <b>CONT</b>, <b>CLEAR</b> y <b>NEW</b>
+no suelen tener mucha utilidad dentro de un programa, pero pueden usarse.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>GOTO</b>,
+<b>CONT</b>,
+<b>INPUT</b>,
+<b>NEW</b>,
+<b>REM</b>,
+<b>PRINT</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>STOP</b> en datos de entrada</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>BREAK</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. En el programa de las raíces cuadradas, pruebe a
+sustituir la línea 40 por <b>GOTO</b> 5, <b>GOTO</b> 10 o <b>GOTO</b> 15: no debería
+notarse ninguna diferencia en la ejecución del programa. Si el número de línea de una
+sentencia <b>GOTO</b> apunta a una línea inexistente, el salto se realiza a la siguiente
+línea posterior. Lo mismo ocurre con <b>RUN</b>; de hecho, <b>RUN</b> por sí solo significa
+en realidad <b>RUN</b> 0.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Ejecute el programa de longitud de cadenas y, cuando
+le pida una entrada, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+X$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (tras borrar las comillas)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por supuesto, X$ es una variable no
+definida y obtendrá el informe 2/110.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si ahora escribe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+X$="SOMETHING DEFINITE"</font>
+<p><font face="Arial,Helvetica">(que tiene su propio informe 0/0) y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>CONT</b></font>
+<p><font face="Arial,Helvetica">comprobará que puede utilizar X$ como dato de entrada
+sin ningún problema.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Lo importante de este ejercicio es que
+<b>CONT</b> tiene el efecto de <b>GOTO</b> 110. Ignora el informe 0/0 porque tenía código
+0 y toma su número de línea del informe anterior, 2/110. Esto está pensado para resultar
+útil: si un programa se detiene por algún error, puede hacer todo tipo de cosas para
+arreglarlo y <b>CONT</b> reanudará el trabajo después.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Pruebe este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>INPUT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> A$;" = ";<b>VAL</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">(véase capítulo 7, ejercicio 1).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Añada sentencias <b>PRINT</b>
+adicionales para que el ordenador anuncie lo que va a hacer y pida la cadena de entrada
+con exquisita cortesía.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Escriba un programa para introducir precios e
+imprimir el IVA correspondiente (al 15%). De nuevo, incluya sentencias <b>PRINT</b> para
+que indique lo que está haciendo. Modifique el programa para que también pueda introducir
+el tipo de IVA (a fin de permitir tipos cero o futuros presupuestos).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. Escriba un programa que imprima un total acumulado
+de los números que vaya introduciendo. (Sugerencia: tenga dos variables, TOTAL —puesta
+a 0 al principio— e ITEM. Introduzca ITEM, súmelo a TOTAL, imprima ambos y vuelva a
+empezar).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">6. Los listados automáticos (los que no son resultado
+de una sentencia <b>LIST</b>) pueden tenerle desconcertado. Si escribe un programa con
+50 líneas, todas ellas sentencias <b>REM</b>,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1 <b>REM</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+2 <b>REM</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+3 <b>REM</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:&nbsp; :</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:&nbsp; :</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+49 <b>REM</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>REM</b></font>
+<p><font face="Arial,Helvetica">podrá experimentar con ello.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Lo primero que debe recordar es que
+la línea actual (con&nbsp;<img SRC="invgt.gif" height=14 width=13 align=ABSCENTER>)
+siempre aparecerá en pantalla, y preferiblemente cerca del centro.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LIST</b>&nbsp;&nbsp;&nbsp;
+(y <b>NEWLINE</b>, por supuesto)</font>
+<p><font face="Arial,Helvetica">y luego pulse <b>NEWLINE</b> otra vez. Deberían
+aparecer las líneas 1 a 22 en pantalla. Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+23 <b>REM</b></font>
+<p><font face="Arial,Helvetica">y deberían aparecer las líneas 2 a 23; escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+28 <b>REM</b></font>
+<p><font face="Arial,Helvetica">y obtendrá las líneas 27 a 48. (En ambos casos, al
+escribir una línea nueva ha movido el cursor de programa, de modo que hay que generar un
+nuevo listado).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¿Le parece esto un poco arbitrario?
+En realidad intenta ofrecerle exactamente lo que desea, aunque, siendo los humanos
+criaturas impredecibles, no siempre acierta.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El ordenador guarda registro no solo
+de la línea actual, la que debe aparecer en pantalla, sino también de la <u>línea
+superior</u> de la pantalla. Cuando intenta hacer un listado, lo primero que hace es
+comparar la línea superior con la línea actual.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si la línea superior es posterior,
+no tiene sentido empezar ahí, así que utiliza la línea actual como nueva línea superior
+y elabora su listado.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; De lo contrario, intenta primero hacer
+el listado empezando en la línea superior. Si la línea actual entra en pantalla, todo va
+bien; si la línea actual queda justo por debajo del borde inferior de la pantalla, baja
+una posición la línea superior y vuelve a intentarlo; y si la línea actual queda muy por
+debajo de la pantalla, cambia la línea superior a la línea anterior a la actual.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Experimente moviendo la línea actual
+escribiendo</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+número de línea <b>REM</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>LIST</b> mueve la línea del cursor
+pero no la línea superior, por lo que los listados posteriores pueden ser distintos. Por
+ejemplo, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LIST</b></font>
+<p><font face="Arial,Helvetica">para obtener el listado de LIST y luego pulse NEWLINE de
+nuevo para hacer que la línea 0 sea la superior. Debería tener las líneas 1 a 22 en
+pantalla. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LIST</b>
+22</font>
+<p><font face="Arial,Helvetica">lo que le dará las líneas 22 a 43; cuando vuelva a pulsar
+<b>NEWLINE</b>, volverá a ver las líneas 1 a 22. Esto suele ser más útil para programas
+cortos que para los largos.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">7. ¿Qué harían <b>CONT</b>, <b>CLEAR</b> y <b>NEW</b>
+dentro de un programa? ¿Se le ocurre alguna utilidad para ello?</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap08.html">Anterior: Capítulo 8</a>&nbsp;&nbsp;&nbsp;
+<a href="chap10.html">Siguiente: Capítulo 10</a></font>
+</body>
+</html>

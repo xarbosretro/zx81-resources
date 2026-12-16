@@ -1,0 +1,168 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 7: Cadenas de caracteres</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+7 - Cadenas de caracteres</font></font></b>
+<p><font face="Arial,Helvetica">Una cosa que el ZX81 puede hacer y las calculadoras
+de bolsillo no es manejar texto. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+"HI THERE. I AM YOUR ZX81."&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (" es SHIFT P).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El escalofriante saludo entre
+comillas se denomina <u>cadena</u> (string, es decir, una cadena de caracteres) y puede
+contener cualquier carácter que desee excepto las comillas de cadena, ". (Pero puede
+utilizar la llamada <u>imagen de comillas</u>, "" (SHIFT Q), y una sentencia
+<b>PRINT</b> la imprimirá como ").</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un error tipográfico habitual con
+las cadenas es omitir una de las comillas; esto le mostrará el marcador&nbsp;<img SRC="invs.gif" height=14 width=14 align=ABSCENTER>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si imprime números, puede usar
+estas cadenas para explicar qué significan dichos números. Por ejemplo, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+EGGS=61</font>
+<p><font face="Arial,Helvetica">y luego</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+"THE PRICE OF EGGS IS ";EGGS;" NEW PENCE A DOZEN."</font>
+<p><font face="Arial,Helvetica">(No se preocupe porque sobrepase el final de la línea).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esta sentencia muestra tres elementos
+(elementos de <b>PRINT</b>), a saber, la cadena "THE PRICE OF EGGS IS ", el número 61
+(el valor de la variable EGGS) y después la cadena " NEW PENCE A DOZEN.". De hecho,
+puede imprimir con <b>PRINT</b> tantos elementos como desee, y cualquier mezcla de
+cadenas y números (o expresiones); observe que los espacios dentro de una cadena forman
+parte de ella tanto como las letras. No se ignoran ni siquiera al final.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Hay muchas cosas que puede hacer
+con las cadenas.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">1. Puede asignarlas a variables. Sin embargo, el nombre
+de la variable debe ser especial para indicar que su valor es una cadena y no un número:
+debe ser una sola letra seguida de $ (SHIFT U). Por ejemplo, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+A$="DOUBLE GLOUCESTER"</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+A$</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Puede sumarlas. Esto suele denominarse
+<u>concatenación</u>, que significa «encadenar», y eso es exactamente lo que hace. Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+"GAMMO" + "N RASHERS"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; No puede restar, multiplicar ni
+dividir cadenas, ni elevarlas a potencias.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Puede aplicar algunas funciones a las cadenas para
+obtener números, y viceversa.</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="100%" >
+<tr>
+<td><b><font face="Arial,Helvetica">LEN</font></b></td>
+
+<td></td>
+
+<td><font face="Arial,Helvetica">Se aplica a una cadena y el resultado es su longitud.
+Por ejemplo, <b>LEN</b> "CHEESE" = 6.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">VAL</font></b></td>
+
+<td></td>
+
+<td><font face="Arial,Helvetica">Se aplica a una cadena y el resultado es lo que da
+esa cadena al evaluarse como una expresión aritmética. Por ejemplo (si A = 9),
+<b>VAL</b> "1/2+<b>SQR</b>A" = 3.5. Si la cadena a la que se aplica <b>VAL</b>
+contiene variables, deben cumplirse dos reglas:</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td></td>
+
+<td><font face="Arial,Helvetica">(i)</font></td>
+
+<td><font face="Arial,Helvetica">Si la función <b>VAL</b> forma parte de una expresión
+mayor, debe ser el primer elemento; por ejemplo, 10 <b>LET</b> X = 7+<b>VAL</b> "Y"
+debe cambiarse a 10 <b>LET</b> X = <b>VAL</b> "Y" +7.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td></td>
+
+<td><font face="Arial,Helvetica">(ii)</font></td>
+
+<td><font face="Arial,Helvetica"><b>VAL</b> solo puede aparecer en la primera coordenada
+de una sentencia <b>PRINT AT</b>, <b>PLOT</b> o <b>UNPLOT</b> (véanse los capítulos 17
+y 18); por ejemplo, 10 <b>PLOT</b> 5, <b>VAL</b> "X" debe cambiarse a</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LET</b> Y = <b>VAL</b> "X"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+15 <b>PLOT</b> 5, Y</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica"><b>STR$</b> Se aplica a un número y el resultado es
+lo que aparecería en pantalla si el número se mostrara mediante una sentencia
+<b>PRINT</b>. Por ejemplo, <b>STR$</b> 3.5 = "3.5".</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Al igual que con los números, puede combinar estas
+operaciones para formar <u>expresiones de cadena</u>, como</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>VAL</b>
+(<b>STR$</b> <b>LEN</b> "123456"+"-4")</font>
+<p><font face="Arial,Helvetica">que se evalúa como</font>
+<p><img SRC="fig07_1.jpg" height=210 width=240>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cadenas de caracteres</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Operación: + (para cadenas)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Funciones: <b>LEN</b>,
+<b>VAL</b>,
+<b>STR$</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+A$="2+2"</font>
+<p><font face="Arial,Helvetica">y luego</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+A$;" = ",<b>VAL</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe a cambiar A$ por expresiones
+más complicadas y haga lo mismo, por ejemplo:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+A$="<b>ATN</b> 1*4"</font>
+<p><font face="Arial,Helvetica">(La respuesta aquí debería ser&nbsp;<img SRC="pi.gif" height=11 width=13>).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. La cadena "" sin ningún carácter se denomina cadena
+<u>vacía</u> o <u>nula</u>. Es la única cadena cuya longitud es 0. Recuerde que los
+espacios son significativos y una cadena vacía no es lo mismo que una que contiene
+espacios.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; No la confunda con la imagen de
+comillas, <b>""</b> (un único token, SHIFT Q). Este es un recurso especial para salvar
+el hecho de que no se pueden escribir comillas normales en medio de una cadena (¿por qué
+no?). Cuando la imagen de comillas aparece dentro de una cadena que lleva sus comillas
+en los extremos (por ejemplo, en el listado de un programa), se muestra como dos
+símbolos de comillas para distinguirla de las comillas ordinarias; pero cuando se
+muestra mediante una sentencia <b>PRINT</b>, aparece como un solo símbolo de comillas.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+"X";"";"X","<b>""</b>"."<b>""</b>";"";"<b>""</b>"</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Si disfruta humillando a los ordenadores, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+"2+2 = ";2+1</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap06.html">Anterior: Capítulo 6</a>&nbsp;&nbsp;&nbsp;
+<a href="chap08.html">Siguiente: Capítulo 8</a></font>
+</body>
+</html>

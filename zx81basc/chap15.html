@@ -1,0 +1,113 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 15: Cómo hacer que sus programas funcionen</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+15 - Cómo hacer que sus programas funcionen</font></font></b>
+<p><font face="Arial,Helvetica">El arte de programar ordenadores es algo más que saber
+qué hace cada sentencia. Probablemente ya habrá descubierto que la mayoría de sus
+programas tienen lo que técnicamente se conoce como <u>errores</u> (bugs) la primera vez
+que los escribe: quizá simples erratas al teclear, o quizá fallos en su propia idea de
+lo que debería hacer el programa. Puede que lo atribuya a la inexperiencia, pero se
+estaría engañando.</font>
+<p><font face="Arial,Helvetica">TODO PROGRAMA EMPIEZA TENIENDO ERRORES.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Muchos programas acaban también con
+errores. De esto se desprenden dos corolarios: primero, debe probar todos sus programas
+de inmediato; y segundo, no tiene sentido perder los nervios cada vez que no funcionen.
+El plan general puede ilustrarse mediante un <u>diagrama de flujo</u>:</font>
+<center>
+<p><img SRC="fig15_1.jpg" height=474 width=388></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La idea consiste en seguir las
+flechas de caja en caja, haciendo lo que indica cada una. Hemos utilizado distintos
+tipos de cajas para distintos tipos de instrucciones:</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="682" >
+<tr>
+<td><font face="Arial,Helvetica">Una caja redondeada</font></td>
+
+<td><img SRC="roundbox.gif" BORDER=0 height=36 width=120></td>
+
+<td><font face="Arial,Helvetica">es el inicio o el fin.</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">Una caja rectangular</font></td>
+
+<td><img SRC="rectbox.gif" BORDER=0 height=36 width=120></td>
+
+<td><font face="Arial,Helvetica">es una instrucción directa.</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">Un rombo</font></td>
+
+<td><img SRC="diamond.gif" BORDER=0 height=36 width=120></td>
+
+<td><font face="Arial,Helvetica">le pide que tome algún tipo de decisión antes de continuar.</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (Estas formas se utilizan bastante,
+pero nada trascendental depende de ellas).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por supuesto, estos diagramas de flujo
+están mal adaptados para describir actividades humanas; pensar siguiendo líneas rectas y
+fijas como estas no es bueno para la creatividad ni para la flexibilidad. Para los
+ordenadores, sin embargo, resultan ideales. Son óptimos para describir la estructura a
+gran escala de los programas, con una subrutina en casi cada caja, de modo que un
+diagrama de flujo para nuestro ejemplo de libras esterlinas del capítulo anterior podría ser:</font>
+<center>
+<p><img SRC="fig15_2.jpg" height=266 width=202></center>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Conceptualmente, pues, las cajas
+rectangulares corresponden a sentencias <b>GOSUB</b>; aunque en la práctica algunas cajas
+—como la superior que introduce L, S y D— se traducen directamente a sentencias BASIC,
+sin necesidad de subrutina.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cualquier cosa —como los diagramas de
+flujo, las subrutinas y también las sentencias <b>REM</b>— que haga más claro el programa
+le proporcionará una mejor comprensión del mismo, y entonces inevitablemente cometerá
+menos errores. Pero las subrutinas también ayudan a eliminar los errores que ya haya
+cometido, al hacer que el programa sea más fácil de probar. Le resultará mucho más
+sencillo probar las subrutinas por separado y asegurarse de que encajan bien entre sí,
+que probar todo un programa sin estructurar.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las subrutinas ayudan, pues, con la
+caja «buscar los errores», y esta es la caja en la que necesita toda la ayuda posible,
+pues suele ser la más exasperante. Otros consejos para encontrar errores son:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) Compruebe que no haya erratas al
+teclear. Hágalo siempre.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) Intente calcular qué valor
+deberían tener todas las variables en cada etapa —y, si es posible, explíquelo mediante
+sentencias <b>REM</b>. Puede comprobar las variables en un punto determinado del
+programa insertando allí una sentencia <b>PRINT</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) Si el efecto del programa es
+hacer que se detenga con un informe de error, utilice esa información tan a fondo como
+pueda. Busque el código del informe y averigüe por qué se detuvo en esa línea. Imprima
+los valores de las variables si es necesario.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iv) Puede recorrer un programa línea
+a línea escribiendo sus líneas como comandos.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (v) Finja ser el ordenador: ejecute el
+programa sobre usted mismo usando lápiz y papel para anotar los valores de las variables.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Una vez encontrados los errores,
+corregirlos es muy parecido a escribir el programa original, pero debe volver a probar el
+programa. Es sorprendentemente fácil corregir un error solo para introducir otro.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. El diagrama de flujo de la calculadora LSD no tiene
+caja de «fin». ¿Importa esto? ¿Dónde pondría una si quisiera hacerlo?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Dibuje los diagramas de flujo de los programas con
+bucles del capítulo 12.</font>
+<p><font face="Arial, Helvetica">
+<br>
+<a href="chap14.html">Anterior: Capítulo 14</a>&nbsp;&nbsp;&nbsp;
+<a href="chap16.html">Siguiente: Capítulo 16</a></font>
+</body>
+</html>

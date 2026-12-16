@@ -1,0 +1,214 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 4: El Sinclair ZX81 como calculadora</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+4 - El Sinclair ZX81 como calculadora</font></font></b>
+<p><font face="Arial,Helvetica">Encienda el ordenador. Ahora puede utilizarlo
+como calculadora, siguiendo la línea del capítulo 2: escriba <b>PRINT</b>, luego
+lo que quiera calcular y después <b>NEWLINE</b>. (Por lo general ya no nos
+molestaremos en decirle que pulse <b>NEWLINE</b>).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Como cabría esperar, el ZX81
+no solo puede sumar, sino también restar, multiplicar (usando un asterisco * en lugar
+del signo habitual de multiplicar —esto es bastante común en informática) y dividir
+(usando / en lugar de&nbsp;<img SRC="div.gif" height=9 width=10 align=ABSCENTER>).
+Pruébelos.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; +, -, * y / son <u>operaciones</u>,
+y los números sobre los que operan son sus <u>operandos</u>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El ordenador también puede elevar
+un número a la potencia de otro mediante la operación <b><font size=+1>**</font></b>
+(SHIFT H; no escriba * —SHIFT B— dos veces): escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+2<b><font size=+1>**</font></b>3 (Recuerde pulsar <b>NEWLINE</b>).</font>
+<p><font face="Arial,Helvetica">y obtendrá la respuesta 8 (2 <u>elevado a la potencia</u>
+3, o 2<sup>3</sup>, o 2 al cubo).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp; El ZX81 también calculará combinaciones
+de operaciones. Por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+20-2*3<b><font size=+1>**</font></b>2+4/2*3</font>
+<p><font face="Arial,Helvetica">da como respuesta 8. Da todo un rodeo para obtenerlo,
+porque primero calcula todas las potencias (<b><font size=+1>**</font></b>) en orden
+de izquierda a derecha, luego todas las multiplicaciones y divisiones (* y /), de
+nuevo de izquierda a derecha, y después las sumas y restas (+ y -), otra vez de
+izquierda a derecha. Así, nuestro ejemplo se resuelve en las siguientes etapas:</font>
+<p><img SRC="fig04_1.jpg" height=296 width=378>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Formalizamos esto asignando a
+cada operación una <u>prioridad</u>, un número entre 1 y 16. Las operaciones con
+mayor prioridad se evalúan primero, y las operaciones con igual prioridad se evalúan
+en orden de izquierda a derecha.</font>
+<br>&nbsp;
+<table WIDTH="260" >
+<tr>
+<td><b><font face="Arial,Helvetica"><font size=+1>**</font></font></b></td>
+
+<td><font face="Arial,Helvetica">tiene prioridad 10</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">* y /</font></td>
+
+<td><font face="Arial,Helvetica">tienen prioridad 8</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">+ y -</font></td>
+
+<td><font face="Arial,Helvetica">tienen prioridad 6</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cuando - se usa para negar algo,
+como al escribir -1, tiene prioridad 9. (Este es el menos <u>unario</u>, frente al
+menos <u>binario</u> de 3-1: una operación unaria tiene un operando, mientras que
+una binaria tiene dos. Observe que en el ZX81 no se puede usar + como operación unaria).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este orden es absolutamente rígido,
+pero puede alterarlo usando paréntesis: todo lo que está entre paréntesis se evalúa
+primero y se trata después como un solo número, de modo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+3*2+2</font>
+<p><font face="Arial,Helvetica">da la respuesta 6+2 = 8, pero</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+3*(2+2)</font>
+<p><font face="Arial,Helvetica">da la respuesta 3*4 = 12.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Una combinación como esta se denomina
+<u>expresión</u> —en este caso, una expresión <u>aritmética</u> o <u>numérica</u>
+porque el resultado es un número. En general, siempre que el ordenador espere un
+número de usted, puede darle en su lugar una expresión y él calculará el resultado.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Puede escribir números con punto
+decimal (use el punto) y también puede utilizar notación científica —como es muy
+habitual en las calculadoras de bolsillo. En ella, tras un número ordinario (con o
+sin punto decimal), puede escribir una <u>parte exponencial</u> formada por la letra E,
+luego quizá + o -, y después un número sin punto decimal. Aquí la E significa
+«*10<b><font size=+1>**</font></b>» («multiplicado por diez elevado a»), de modo que</font>
+<br>&nbsp;
+<table WIDTH="393" >
+<tr>
+<td><font face="Arial,Helvetica">2.34E0</font></td>
+
+<td><font face="Arial,Helvetica">= 2.34 * 10**0&nbsp; = 2.34</font></td>
+
+<td></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">2.34E3</font></td>
+
+<td><font face="Arial,Helvetica">= 2.34 * 10**3&nbsp; = 2340</font></td>
+
+<td></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">2.34E-2</font></td>
+
+<td><font face="Arial,Helvetica">= 2.34 * 10**-2 = 0.0234</font></td>
+
+<td><font face="Arial,Helvetica">y así sucesivamente.</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">(Pruebe a imprimir estos valores en el ZX81).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La forma más sencilla de entender
+esto es imaginar que la parte exponencial desplaza el punto decimal hacia la derecha
+(para un exponente positivo) o hacia la izquierda (para un exponente negativo).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; También puede imprimir más de una
+cosa a la vez, separándolas con comas (,) o con puntos y coma (; o SHIFT X). Si usa
+una coma, el siguiente número se mostrará empezando en el margen izquierdo o en mitad
+de la línea, en la columna 16. Si usa un punto y coma, el siguiente número se mostrará
+inmediatamente a continuación del anterior.</font>
+<p><font face="Arial,Helvetica">Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+1;2;3;4;5;6;7;8;9;10</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+1,2,3,4,5,6,7,8,9,10</font>
+<p><font face="Arial,Helvetica">para ver las diferencias. Si lo desea, puede mezclar
+comas y puntos y coma dentro de una misma sentencia <b>PRINT</b>.</font>
+<br>&nbsp;
+<br>&nbsp;
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>PRINT</b>, con
+comas y puntos y coma</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Operaciones: +,-,*,/,<b><font size=+1>**</font></b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Expresiones, notación científica</font>
+<br>&nbsp;
+<br>&nbsp;
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+2.34E0</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+2.34E1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+2.34E2</font>
+<p><font face="Arial,Helvetica">y así sucesivamente hasta</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+2.34E15</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Verá que al cabo de un rato el ZX81
+también empieza a utilizar notación científica. Esto se debe a que nunca ocupa más de
+14 espacios para escribir un número. Del mismo modo, pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+2.34E-1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+2.34E-2</font>
+<p><font face="Arial,Helvetica">y así sucesivamente.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+1,,2,,3,,,4,,,,5</font>
+<p><font face="Arial,Helvetica">Una coma siempre le hace avanzar un poco para el
+siguiente número. Ahora pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+1;;2;;3;;;4;;;;5</font>
+<p><font face="Arial,Helvetica">¿Por qué una serie de puntos y coma no se diferencia
+en nada de uno solo?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. <b>PRINT</b> ofrece solo 8 dígitos significativos. Pruebe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+4294967295, 4294967295 -429E7</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto demuestra que el ordenador
+puede conservar todos los dígitos de 4294967295, aunque no esté dispuesto a mostrarlos
+todos a la vez.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Si tiene tablas de logaritmos, compruebe esta regla:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Elevar 10 a la potencia de un número
+equivale a calcular el antilogaritmo de ese número.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por ejemplo, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+10<b><font size=+1>**</font></b>0.3010</font>
+<p><font face="Arial,Helvetica">y busque el antilogaritmo de 0.3010. ¿Por qué los
+resultados no son exactamente iguales?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. El ZX81 utiliza aritmética de <u>coma flotante</u>,
+lo que significa que mantiene separados los dígitos de un número (su <u>mantisa</u>) y
+la posición del punto (el <u>exponente</u>). Esto no siempre es exacto, ni siquiera
+para números enteros. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+1E10+1-1E10,1E10-1E10+1</font>
+<p><font face="Arial,Helvetica">Los números se almacenan con una precisión de unos
+9 dígitos y medio, por lo que 1E10 es demasiado grande para guardarse con total exactitud.
+La imprecisión (en realidad alrededor de 2) es mayor que 1, de modo que los números
+1E10 y 1E10+1 le parecen iguales al ordenador.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para un ejemplo aún más peculiar, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+5E9+1-5E9</font>
+<p><font face="Arial,Helvetica">Aquí la imprecisión en 5E9 es de solo alrededor de 1,
+y el 1 que se va a sumar en realidad se <u>redondea hacia arriba</u> a 2. Aquí los
+números 5E9+1 y 5E9+2 le parecen iguales al ordenador.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El mayor entero (número sin decimales)
+que puede almacenarse con total precisión es 2<sup>32</sup>-1 (4.294.967.295).</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap03.html">Anterior: Capítulo 3</a>&nbsp;&nbsp;&nbsp;
+<a href="chap05.html">Siguiente: Capítulo 5</a></font>
+</body>
+</html>

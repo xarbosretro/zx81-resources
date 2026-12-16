@@ -1,0 +1,212 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 6: Variables</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+6 - Variables</font></font></b>
+<p><font face="Arial,Helvetica">«Mi calculadora de bolsillo —dirá usted— puede guardar
+un número y recordarlo más tarde. ¿Puede hacer eso su ZX81?».</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sí. De hecho puede guardar
+literalmente cientos de ellos mediante la sentencia <b>LET</b>. Suponga que los huevos
+cuestan 58 peniques la docena y quiere recordarlo. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+EGGS=58&nbsp;&nbsp;&nbsp;&nbsp; (y <b>NEWLINE</b>, por supuesto)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En primer lugar, el ordenador ha
+reservado un espacio en su interior donde puede almacenar un número; en segundo lugar,
+ha dado a ese espacio el nombre «EGGS» para que pueda referirse a él más adelante.
+Esta combinación de espacio de almacenamiento y nombre se denomina <u>variable</u>.
+En tercer lugar, ha guardado el número 58 en dicho espacio: decimos que ha <u>asignado</u>
+el <u>valor</u> 58 a la variable [cuyo <u>nombre</u> es] EGGS. EGGS es una variable
+numérica, porque su valor es un número.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¿Quiere saber cuánto cuestan los
+huevos? Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+EGGS</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si quiere saber el precio de media
+docena de huevos, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+EGGS/2</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; De hecho, si quisiera saber el
+cuadrado del coseno del precio de un huevo, podría escribir</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT
+COS</b> (EGGS/12)**2</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; «Qué fácil», pensará, y se estará
+preguntando qué hacer a continuación cuando entra corriendo su ama de llaves diciendo:
+«¡Válgame Dios, los huevos acaban de subir a 61 peniques la docena!».</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Bien. No hay tiempo que perder. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+EGGS=61</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto no reserva ningún espacio de
+almacenamiento adicional, sino que reemplaza el antiguo valor 58 por 61. Ahora puede escribir</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+EGGS</font>
+<p><font face="Arial,Helvetica">con la seguridad de obtener el precio más actualizado disponible.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+MILK</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Obtendrá un informe 2/0 y, al
+buscar el código 2 en el apéndice B, verá que significa «variable no encontrada»:
+el ordenador no tiene ni la menor idea de cuánto cuesta la leche porque usted no se lo
+ha dicho. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+MILK=18.5</font>
+<p><font face="Arial,Helvetica">y todo irá bien.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+MILK</font>
+<p><font face="Arial,Helvetica">de nuevo).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Una variable no tiene por qué
+llamarse como productos de la compra: puede usar cualquier letra o dígito siempre que
+el primer carácter sea una letra. También puede intercalar espacios para facilitar la
+lectura, pero no contarán como parte del nombre.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por ejemplo, estos nombres están
+permitidos para las variables:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; TWO POUNDS OF APPLES
+BUT NOT GOLDEN DELICIOUS</font>
+<br><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; RADIO 3</font>
+<br><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; RADIO 33</font>
+<br><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; X</font>
+<br><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; K9P</font>
+<p><font face="Arial,Helvetica">pero estos no:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; 3 BEARS (empieza por un dígito)</font>
+<br><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; TALBOT? (? no es letra ni dígito)</font>
+<br>&nbsp;&nbsp; .<img SRC="wob.gif" height=14 width=222><font face="Arial,Helvetica">
+(no se permiten caracteres en vídeo inverso)</font>
+<br><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; FOTHERINGTON-THOMAS (- no es letra ni dígito)</font>
+<p><font face="Arial,Helvetica">Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>CLEAR</b></font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+EGGS</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Volverá a obtener el informe 2
+(variable no encontrada). El efecto de <b>CLEAR</b> es liberar todo el espacio de
+almacenamiento que se había reservado para las variables; entonces cada variable queda
+como si nunca hubiera sido definida. Apagar y encender el ordenador también hace esto,
+pero en ese caso no recuerda absolutamente nada al volver a encenderse.</font>
+<p><font face="Arial,Helvetica">&nbsp; Las expresiones pueden contener el nombre de
+una variable en cualquier lugar donde puedan llevar un número.</font>
+<p><font face="Arial,Helvetica"><b>Nota</b>: En algunas versiones de BASIC se permite
+omitir <b>LET</b> y escribir simplemente (por ejemplo)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+EGGS=58</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto <u>no</u> está permitido en
+el ZX81. En cualquier caso, le resultaría bastante difícil teclearlo.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Asimismo, en algunas versiones solo
+se comprueban los dos primeros caracteres de un nombre, de modo que RADIO 3 y RADIO 33
+contarían como el mismo nombre; y en otras el nombre de una variable debe ser una letra
+seguida de un dígito. Ninguna de estas restricciones se aplica al ZX81.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Además, en algunas versiones de
+BASIC, si una variable aún no ha aparecido en el lado izquierdo de una sentencia
+<b>LET</b>, se supone que tiene el valor 0. Como ha visto arriba con <b>PRINT</b> MILK,
+esto no ocurre en el ZX81.</font>
+<br>&nbsp;
+<br>&nbsp;
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Variables</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>LET</b>,
+<b>CLEAR</b></font>
+<br>&nbsp;
+<br>&nbsp;
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. ¿Por qué los nombres de variables tienen que
+empezar por una letra?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Si no está familiarizado con la elevación a potencias
+(<b><font size=+1>**</font></b>, SHIFT H), haga este ejercicio.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En su nivel más elemental,
+«A<b><font size=+1>**</font></b>B» significa «A multiplicado por sí mismo B veces»,
+pero evidentemente esto solo tiene sentido si B es un número entero positivo. Para
+encontrar una definición válida para otros valores de B, consideramos la regla</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A <b><font size=+1>**</font></b> (B+C) = A<b><font size=+1>**</font></b>B
+* A<b><font size=+1>**</font></b>C</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; No necesitará mucho convencimiento
+para ver que esto se cumple cuando B y C son ambos enteros positivos, pero si decidimos
+que queremos que se cumpla incluso cuando no lo son, nos vemos obligados a aceptar que</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="290" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A<b><font size=+1>**</font></b>0</font></td>
+
+<td><font face="Arial,Helvetica">= 1</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A<b><font size=+1>**</font></b>(-B)</font></td>
+
+<td><font face="Arial,Helvetica">= 1/A<b><font size=+1>**</font></b>B</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A<b><font size=+1>**</font></b>(1/B)</font></td>
+
+<td><font face="Arial,Helvetica">= la raíz B-ésima de A</font></td>
+</tr>
+</table>
+<font face="Arial,Helvetica">y</font>
+<table WIDTH="230" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A<b><font size=+1>**</font></b>(B*C)</font></td>
+
+<td><font face="Arial,Helvetica">= (A<b><font size=+1>**</font></b>B)<b><font size=+1>**</font></b>C</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si nunca había visto nada de esto
+antes, no intente memorizarlo de inmediato; simplemente recuerde que</font>
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="190" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A<b><font size=+1>**</font></b>-1</font></td>
+
+<td><font face="Arial,Helvetica">= 1/A</font></td>
+</tr>
+</table>
+<font face="Arial,Helvetica">y</font>
+<table WIDTH="315" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A<b><font size=+1>**</font></b>(1/2)</font></td>
+
+<td><font face="Arial,Helvetica">= la raíz cuadrada de A</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">y quizá cuando se familiarice con estas dos, el resto
+empiece a cobrar sentido.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Experimente con todo esto pidiendo
+al ordenador que imprima varias expresiones que contengan <b><font size=+1>**</font></b>;
+por ejemplo:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+3<b><font size=+1>**</font></b>(2+0),3<b><font size=+1>**</font></b>2*3<b><font size=+1>**</font></b>0</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>PRINT</b>
+4<b><font size=+1>**</font></b>-1,1/4</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>LET</b>
+E=<b>EXP</b> 1</font>
+<p><font face="Arial,Helvetica">Ahora E tiene el valor 2.718281828..., la base de los
+logaritmos neperianos. Compruebe la regla</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>EXP</b>
+un número = E <b><font size=+1>**</font></b> ese número</font>
+<p><font face="Arial,Helvetica">para varios números.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap05.html">Anterior: Capítulo 5</a>&nbsp;&nbsp;&nbsp;
+<a href="chap07.html">Siguiente: Capítulo 7</a></font>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 16: Almacenamiento en cinta</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+16 - Almacenamiento en cinta</font></font></b>
+<p><font face="Arial,Helvetica">Como se mencionó en el capítulo 1 —y sin duda ya habrá
+comprobado por experiencia propia—, al apagar el ZX81 se pierden todos los programas y
+variables almacenados en su interior. La única forma de conservarlos es hacer que el
+ordenador los grabe en una cinta de casete; más adelante podrá volver a cargarlos y el
+ordenador quedará restaurado prácticamente al mismo estado en que se encontraba cuando
+realizó la grabación.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Con el ZX81 habrá encontrado un par
+de cables (elemento 5 en el capítulo 1) que conectan el ZX81 a un grabador de casetes.
+Debe aportar su propio magnetófono, y unos funcionan mejor que otros.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En primer lugar, en lo que respecta al
+ZX81, los grabadores de casete portátiles monofónicos económicos son al menos tan buenos
+como los equipos estéreo caros, y además dan menos problemas. Le resultará muy útil un
+contador de cinta.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En segundo lugar, el magnetófono debe
+tener una toma de entrada para micrófono y una toma de salida para auriculares (si no
+tiene esta última, pruebe con la toma de altavoz externo). Preferiblemente deben ser
+conectores jack de 3,5 mm (es decir, que encajen con las clavijas de los cables
+suministrados), ya que otros tipos a menudo no proporcionan una señal lo bastante potente
+para el ZX81.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cualquier cinta de casete debería
+funcionar, aunque son preferibles las cintas de bajo ruido.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora, tras hacerse con un grabador de
+casetes adecuado, conéctelo al ordenador: un cable debe conectar la toma de entrada de
+micrófono del grabador con la toma marcada como «MIC» en el lateral del ZX81, y el otro
+conecta la toma de salida de auriculares del grabador con la toma «EAR» del ZX81.
+Asegúrese de que los cables no estén cruzados (aunque no dañará el ZX81 si lo están).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Introduzca algún programa en el
+ordenador, por ejemplo el programa del juego de caracteres del capítulo 11. Tendrá que
+darle un nombre al programa cuando lo guarde, y es buena idea incluir este nombre dentro
+del programa para que aparezca en los listados: la forma más sencilla es mediante una
+sentencia <b>REM</b>. Así que escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+5 <b>REM</b> "CHARACTERS"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora —y esto es solo un ensayo en
+seco para que vea qué ocurre— escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>SAVE</b>
+"CHARACTERS"</font>
+<p><font face="Arial,Helvetica">y observe el televisor. Durante cinco segundos será
+simplemente de un color grisáceo; luego, durante unos seis segundos, aparecerá un patrón
+característico de finas franjas blancas y negras, y después la pantalla volverá a ponerse
+blanca con el informe 0/0. El ordenador estaba enviando una señal a la toma «MIC», pero
+también estaba enviando la misma señal al televisor, produciendo la imagen que ha visto.
+La parte gris era un silencio inicial y la parte blanca y negra era el programa.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Lo que desea hacer, por supuesto, es
+capturar esa señal en cinta, así que hagámoslo bien esta vez.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Cómo guardar un programa</font></b>
+<p><font face="Arial,Helvetica">1. Sitúe la cinta en una parte que esté virgen o que esté
+dispuesto a sobrescribir.</font>
+<p><font face="Arial,Helvetica">2. Con un micrófono, grabe su propia voz diciendo
+«characters». Esto no es imprescindible, pero facilitará encontrar el programa más
+adelante. Vuelva a conectar el ordenador al magnetófono.</font>
+<p><font face="Arial,Helvetica">3. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>SAVE</b>
+"CHARACTERS"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (<u>sin</u> <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">4. Ponga el magnetófono a grabar.</font>
+<p><font face="Arial,Helvetica">5. Pulse <b>NEWLINE</b>.</font>
+<p><font face="Arial,Helvetica">6. Observe el televisor como antes. Cuando haya terminado
+(con el informe 0/0), detenga el magnetófono.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para asegurarse de que ha funcionado,
+debería escuchar ahora la cinta a través del propio altavoz del magnetófono.
+(Probablemente tendrá que desenchufar el cable de la toma de auriculares del magnetófono).
+Rebobine la cinta hasta el punto en que empezó antes y reprodúzcala.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Primero oirá su propia voz diciendo
+«characters».</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Después viene un suave zumbido grave.
+En realidad no forma parte de la grabación, sino que es el final de la señal destinada al
+televisor (antes de que pulsara <b>NEWLINE</b>), que también se envió al magnetófono.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; A continuación vienen cinco segundos de
+silencio, el comienzo propiamente dicho de la señal de cinta. Esto corresponde al periodo
+en que la pantalla del televisor se puso gris.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Después vienen unos seis segundos de
+un zumbido muy agudo y estridente, que a máximo volumen resultará muy desagradablemente
+alto. Esta es la grabación del programa y corresponde a los patrones blancos y negros de
+la pantalla del televisor.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por último, volverá el suave zumbido grave.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si no ha oído estos distintos zumbidos,
+compruebe que había conectado correctamente el ordenador y el magnetófono. En algunos
+magnetófonos ocurre que la clavija jack no hace contacto si se introduce hasta el fondo.
+Pruebe a sacarla aproximadamente una décima de pulgada (unos 2,5 mm): a veces se nota
+cómo encaja en una posición más natural.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Supongamos ahora que la grabación
+suena bien al oído humano y desea intentar cargarla de nuevo en el ordenador.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Cómo cargar un programa con nombre</font></b>
+<p><font face="Arial,Helvetica">1. Rebobine la cinta hasta el lugar donde empezó.</font>
+<p><font face="Arial,Helvetica">2. Asegúrese de que la toma «EAR» del ordenador está
+conectada a la toma de auriculares del magnetófono.</font>
+<p><font face="Arial,Helvetica">3. Gire el control de volumen del magnetófono hasta
+aproximadamente tres cuartos del volumen máximo; si tiene control de tono, ajústelo de
+modo que los agudos estén altos y los graves bajos (para que suene siseante).</font>
+<p><font face="Arial,Helvetica">4. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LOAD</b>
+"CHARACTERS" (de nuevo, <u>sin</u> <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">5. Ponga en marcha la reproducción en el magnetófono.</font>
+<p><font face="Arial,Helvetica">6. Pulse <b>NEWLINE</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; De nuevo podrá ver imágenes de la
+grabación en el televisor, pero esta vez tendrán un aspecto diferente, siendo todo un
+patrón en blanco y negro. Las dos partes, el silencio y el programa, se distinguirán con
+menos facilidad, pero debería poder ver que la parte del programa tiene líneas mucho más
+anchas y definidas. (Pruebe el ejercicio 1 en algún momento).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Al cabo de quince segundos debería
+haberse cargado y detenido con el informe 0/0. De lo contrario, pulse la tecla
+<b>BREAK</b> (espacio), que debería sacarlo de su sufrimiento.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Lo más probable que haya fallado es el
+nivel de volumen: este debe ser</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) lo bastante alto como para que el
+ordenador capte la parte del programa,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) no tan alto como para que la
+parte del programa salga distorsionada (esto es en realidad bastante raro),</font>
+<p><font face="Arial,Helvetica">y (iii) lo bastante bajo como para que el ordenador
+reconozca la parte silenciosa como silencio.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El mejor ajuste consiste en subir el
+volumen <u>todo lo posible sin que la parte silenciosa resulte ruidosa</u>; puede hacer
+esto mientras escucha la grabación por el altavoz. Si el silencio es incorregiblemente
+ruidoso, puede que tenga otros problemas:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Algunos magnetófonos forman un bucle
+de realimentación con el ZX81. Esto solo puede ocurrir cuando los cables EAR y MIC están
+conectados al mismo tiempo, así que la solución es usar <b>SAVE</b> con el cable EAR
+desconectado.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Algunos magnetófonos pueden grabar un
+zumbido de la red eléctrica. Esto se soluciona haciéndolos funcionar con pilas.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp; Algunos magnetófonos —especialmente los
+viejos y desgastados— son intrínsecamente ruidosos. Puede ayudar utilizar una cinta de
+mejor calidad, aunque no debería ser necesario.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe a limpiar el cabezal del
+magnetófono de casete, por si estuviera sucio.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por último, puede existir el mismo
+problema al introducir la clavija hasta el fondo en la toma de auriculares que se mencionó
+para la toma de micrófono.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si tiene un programa en cinta y no
+recuerda su nombre, aun así puede cargarlo. (Pruébelo con el programa "CHARACTERS" que
+estaba usando antes).</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Cómo cargar un programa sin nombre</font></b>
+<p><font face="Arial,Helvetica">1. Sitúe la cinta en el silencio inicial.</font>
+<p><font face="Arial,Helvetica">2. Compruebe todo y ajuste los controles como antes. Es
+muy posible que tenga que ser más cuidadoso con el nivel de volumen que cuando conocía el
+nombre.</font>
+<p><font face="Arial,Helvetica">3. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LOAD</b>
+"" (<u>sin</u> <b>NEWLINE</b>)</font>
+<p><font face="Arial,Helvetica">4. Ponga en marcha la reproducción en el magnetófono.</font>
+<p><font face="Arial,Helvetica">5. Pulse <b>NEWLINE</b>.</font>
+<p><font face="Arial,Helvetica">6. El resto es igual que antes.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La idea es que si el nombre del
+programa que pide cargar es la cadena vacía, el ordenador carga el primer programa que
+encuentra. Observe que cuando guarda un programa no puede darle como nombre la cadena
+vacía; si lo intenta, obtendrá el error F.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>LOAD</b> y <b>SAVE</b> también
+pueden usarse dentro de programas. Con <b>SAVE</b>, el programa se guardará en un estado
+tal que, al cargarse, continuará ejecutándose inmediatamente a partir de la línea
+siguiente a la sentencia <b>SAVE</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por ejemplo, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+5 <b>REM</b> "USELESS"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>PRINT</b> "THIS IS ALL IT DOES"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>STOP</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+100 <b>SAVE</b> "USELESS"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+110 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Conecte el magnetófono, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>RUN</b>
+100 (sin <b>NEWLINE</b>),</font>
+<p><font face="Arial,Helvetica">ponga el magnetófono a grabar y pulse <b>NEWLINE</b>.
+Cuando el programa se haya guardado a sí mismo, seguirá ejecutándose. Descubrirá después
+que la última S de USELESS en la línea 100 ha cambiado a vídeo inverso, pero no hay de
+qué preocuparse.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para cargarlo, rebobine la cinta hasta
+algún punto anterior al comienzo del programa, escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LOAD</b>
+"USELESS" (sin <b>NEWLINE</b>),</font>
+<p><font face="Arial,Helvetica">inicie la reproducción de la cinta hacia el ordenador y
+pulse <b>NEWLINE</b>. Cuando se haya cargado, continuará en la línea 110 y se ejecutará
+por sí solo sin ningún esfuerzo por su parte.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe cómo colocar la sentencia
+<b>SAVE</b> al final del programa significa que, para ejecutarlo sin guardar (<b>SAVE</b>),
+basta con escribir <b>RUN</b> —no tiene que saltar por encima de la sentencia <b>SAVE</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; No utilice <b>SAVE</b> desde dentro de
+una rutina <b>GOSUB</b>: no funcionará correctamente.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; No ponga caracteres en vídeo inverso en
+el nombre de un programa. Cualquier parte del nombre posterior al carácter en vídeo
+inverso se perderá.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El nombre no debe contener más de 127
+caracteres.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El nombre en un <b>LOAD</b> o
+<b>SAVE</b> no tiene por qué ser una constante de cadena; puede ser cualquier expresión
+con valor de cadena, como A$ o CHR$ 100.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Guardar un programa en cinta</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cargar un programa con nombre desde cinta</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cargar el primer programa disponible desde cinta</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Guardar un programa para que se cargue
+y luego se ejecute solo</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>SAVE</b>,
+<b>LOAD</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Nota</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; No puede cargar programas que hayan
+sido guardados desde otros tipos de ordenadores ni desde el ZX80 con su propio BASIC de
+enteros. Sus programas guardados tampoco pueden cargarse en otros tipos de ordenadores ni
+en el ZX80 con BASIC de enteros. El ZX80 con el BASIC del ZX81, en cambio, es compatible
+con el ZX81; los programas guardados en cualquiera de ellos pueden cargarse en el otro.
+Después de cargar un programa de ZX80, el ZX81 quedará en modo rápido (FAST).</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Grabe una cinta con un montón de programas cortos,
+empiece a reproducirla hacia el ordenador y escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LOAD</b>
+"NOT THE NAME OF A PROGRAM"</font>
+<p><font face="Arial,Helvetica">Debería poder ver fácilmente en el televisor la
+diferencia entre los tramos vacíos de la cinta (con un patrón en blanco y negro bastante
+desestructurado) y los programas (con líneas más definidas). Ambos patrones son
+distintos de lo que se ve al guardar. Si baja el volumen mientras pasa un programa,
+podrá ver cómo la imagen cambia al patrón de espacio vacío cuando la señal se vuelve
+demasiado débil como para parecer un programa.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Haga una cinta en la que el primer programa, al
+cargarse, imprima un menú (una lista de los demás programas de la cinta), le pida que
+elija un programa y a continuación lo cargue.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Vuelva a escribir el programa "CHARACTERS" y luego
+escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+X=7</font>
+<p><font face="Arial,Helvetica">de modo que —aunque no aparezca en el programa— el
+ordenador contenga ahora una variable X con valor 7. Ahora guarde el programa, apague y
+encienda el ordenador (para asegurarse de que no hay trampa) y vuelva a cargar el programa.
+Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT</b>
+X</font>
+<p><font face="Arial,Helvetica">y obtendrá el resultado 7. La sentencia <b>SAVE</b>
+guardó no solo el programa, sino también todas las variables —incluida X.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si quiere conservar estas variables
+cuando ejecute el programa, debe acordarse de usar <b>GOTO</b> y no <b>RUN</b> (como se
+mencionó en el capítulo 9). Puede evitar tener que acordarse de esto haciendo que el
+programa se ejecute solo (usando <b>SAVE</b> como línea de programa).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Escriba un programa muy largo y luego desconecte
+momentáneamente la alimentación. Este tipo de cosas ocurre a veces de forma espontánea;
+no es un error de programación (bug), sino un <u>fallo eléctrico momentáneo</u> (glitch).
+No puede hacer nada al respecto salvo llorar. Si ocurre más a menudo de lo que puede
+soportar, probablemente haya algún problema técnico, pero merecerá la pena guardar en
+cinta el programa incompleto a mitad de camino.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap15.html">Anterior: Capítulo 15</a>&nbsp;&nbsp;&nbsp;
+<a href="chap17.html">Siguiente: Capítulo 17</a></font>
+</body>
+</html>

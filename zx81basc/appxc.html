@@ -1,0 +1,1100 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Ap&eacute;ndice C: El ZX81 para quienes entienden BASIC</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Ap&eacute;ndice
+C - El ZX81 para quienes entienden BASIC</font></font></b>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Generalidades</font></b>
+<p><font face="Arial,Helvetica">Si ya conoce el lenguaje BASIC, no deber&iacute;a
+tener muchos problemas para utilizar el ZX81, aunque presenta una o dos idiosincrasias.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) Las palabras no se deletrean
+letra a letra, sino que disponen de teclas propias; esto se trata en el cap&iacute;tulo 2 (para
+las palabras clave y teclas con desplazamiento) y en el cap&iacute;tulo 5 (para los nombres de funci&oacute;n). En el
+texto, estas palabras aparecen impresas en <b>NEGRITA</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) El BASIC del ZX81 carece de
+READ, DATA y RESTORE (aunque v&eacute;ase el ejercicio 3 del cap&iacute;tulo 22 al respecto),
+de funciones definidas por el usuario (FN y DEF; pero en ocasiones puede usarse <b>VAL</b>),
+y de l&iacute;neas con m&uacute;ltiples sentencias.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) Las prestaciones de manejo de cadenas
+son muy completas pero no est&aacute;ndar: v&eacute;ase el cap&iacute;tulo 21, y tambi&eacute;n
+el cap&iacute;tulo 22 (para matrices de cadenas).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iv) El juego de caracteres del ZX81 es
+completamente propio.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (v) La pantalla del televisor
+no est&aacute; mapeada en memoria de forma convencional.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (vi) Si est&aacute; acostumbrado
+a utilizar <b>PEEK</b> y <b>POKE</b> en otra m&aacute;quina, recuerde
+que todas las direcciones ser&aacute;n distintas en el ZX81.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Velocidad</font></b>
+<p><font face="Arial,Helvetica">La m&aacute;quina funciona a dos velocidades, llamadas
+<u>modo c&oacute;mputo y visualizaci&oacute;n</u> (compute &amp; display) y modo <u>r&aacute;pido</u> (fast).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En el modo c&oacute;mputo y visualizaci&oacute;n,
+la imagen de televisi&oacute;n se genera continuamente y el c&aacute;lculo se realiza
+durante las franjas en blanco superior e inferior.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En modo r&aacute;pido, la imagen
+de televisi&oacute;n se desactiva durante el c&aacute;lculo y solo se muestra al
+final del programa, mientras espera datos de <b>INPUT</b> o durante una pausa
+(v&eacute;ase <b>PAUSE</b>).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El modo r&aacute;pido se ejecuta unas
+cuatro veces m&aacute;s deprisa y debe emplearse en programas con mucho c&aacute;lculo
+en comparaci&oacute;n con la salida en pantalla, o al teclear programas largos.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El cambio entre velocidades
+se realiza mediante las sentencias <b>FAST</b> y <b>SLOW</b> (q.v.).</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">El teclado</font></b>
+<p><font face="Arial,Helvetica">Los caracteres del ZX81 comprenden no solo los <u>s&iacute;mbolos</u>
+individuales (letras, d&iacute;gitos, etc.), sino tambi&eacute;n los <u>tokens</u> compuestos
+(palabras clave, nombres de funci&oacute;n, etc.; aqu&iacute; impresos en <b>NEGRITA</b>)
+y todos ellos se introducen desde el teclado en lugar de deletrearse. Para dar cabida a todo ello,
+algunas teclas tienen hasta cinco significados distintos, determinados en parte pulsando
+<b>SHIFT</b> al mismo tiempo que la tecla deseada y en parte seg&uacute;n el modo en que se encuentre la m&aacute;quina.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El modo viene indicado
+por el <u>cursor</u>, una letra en v&iacute;deo inverso que muestra d&oacute;nde se insertar&aacute;
+el siguiente car&aacute;cter desde el teclado.</font>
+<p><img SRC="invk.gif" height=14 width=14><font face="Arial,Helvetica">
+El modo (para palabras clave) se activa autom&aacute;ticamente cuando la m&aacute;quina espera
+una orden o l&iacute;nea de programa (en lugar de datos de <b>INPUT</b>), y por su
+posici&oacute;n en la l&iacute;nea sabe que debe esperar un n&uacute;mero de l&iacute;nea o una palabra clave.
+Esto ocurre al principio de la l&iacute;nea, justo despu&eacute;s de unos d&iacute;gitos al
+inicio de la l&iacute;nea, o justo despu&eacute;s de <b>THEN</b>. Si no se pulsa SHIFT, la siguiente
+tecla se interpretar&aacute; como palabra clave (escritas en su mayor&iacute;a <u>encima</u>
+de las teclas) o como d&iacute;gito.</font>
+<p><img SRC="invl.gif" height=14 width=14><font face="Arial,Helvetica">
+El modo (para letras) se da normalmente en todos los dem&aacute;s casos. Sin pulsar SHIFT, la
+siguiente tecla se interpretar&aacute; como el s&iacute;mbolo principal de dicha tecla.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Tanto en el modo&nbsp;<img SRC="invk.gif" height=14 width=14>
+como en el&nbsp;<img SRC="invl.gif" height=14 width=14>, las teclas pulsadas junto con SHIFT
+se interpretar&aacute;n como el car&aacute;cter secundario en rojo de la esquina superior derecha
+de la tecla.</font>
+<p><img SRC="invf.gif" height=14 width=14><font face="Arial,Helvetica">
+El modo (para funciones) se activa tras pulsar <b>FUNCTION</b> (<b>NEWLINE</b> con SHIFT)
+y dura &uacute;nicamente una pulsaci&oacute;n. Esa tecla se interpretar&aacute;
+como un nombre de funci&oacute;n, los cuales aparecen <u>debajo</u> de las teclas.</font>
+<p><img SRC="invg.gif" height=14 width=14><font face="Arial,Helvetica">
+El modo gr&aacute;fico se activa tras pulsar <b>GRAPHICS</b> (9 con SHIFT)
+y permanece activo hasta que vuelve a pulsarse. Una tecla sin SHIFT dar&aacute; el v&iacute;deo
+inverso de su interpretaci&oacute;n en modo&nbsp;<img SRC="invl.gif" height=14 width=14>;
+una tecla con SHIFT tambi&eacute;n lo har&aacute;, siempre que sea un s&iacute;mbolo, pero si la tecla
+con SHIFT normalmente produjera un token, en modo gr&aacute;fico produce el s&iacute;mbolo gr&aacute;fico
+que figura en la esquina inferior derecha de la tecla.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">La pantalla</font></b>
+<p><font face="Arial,Helvetica">Consta de 24 l&iacute;neas de 32 caracteres cada una,
+y se divide en dos partes. La parte superior tiene como m&aacute;ximo 22 l&iacute;neas y muestra
+un listado o la salida del programa. La parte inferior, de al menos dos l&iacute;neas,
+se utiliza para introducir &oacute;rdenes, l&iacute;neas de programa y datos de <b>INPUT</b>,
+as&iacute; como para mostrar los informes.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Entrada por teclado: aparece
+en la mitad inferior de la pantalla a medida que se teclea, insert&aacute;ndose cada car&aacute;cter
+(s&iacute;mbolo simple o token compuesto) justo delante del cursor.
+El cursor puede desplazarse a la izquierda con&nbsp;<img SRC="left.gif" height=13 width=13>
+(5 con SHIFT) o a la derecha con&nbsp;<img SRC="right.gif" height=13 width=13>
+(8 con SHIFT). El car&aacute;cter anterior al cursor puede borrarse con <b>RUBOUT</b>
+(0 con SHIFT). (Nota: puede borrarse la l&iacute;nea entera pulsando <b>EDIT</b>
+(1 con SHIFT) seguido de <b>NEWLINE</b>; o, si se trata de datos de <b>INPUT</b>,
+simplemente pulsando <b>EDIT</b>).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Al pulsar <b>NEWLINE</b>,
+la l&iacute;nea se ejecuta, se incorpora al programa o se utiliza como dato
+de INPUT seg&uacute;n corresponda, a menos que contenga un error de sintaxis. En tal caso,
+el s&iacute;mbolo&nbsp;<img SRC="invs.gif" height=14 width=14> aparece justo delante
+del error.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; A medida que se introducen l&iacute;neas
+de programa, se muestra un listado en la mitad superior de la pantalla. La forma
+en que se genera el listado es bastante compleja y se explica con mayor
+detalle en el cap&iacute;tulo 9, ejercicio 6. La &uacute;ltima l&iacute;nea introducida se denomina
+<u>l&iacute;nea actual</u> y se se&ntilde;ala con el s&iacute;mbolo&nbsp;<img SRC="invgt.gif" height=14 width=13>,
+aunque puede cambiarse mediante las teclas&nbsp;<img SRC="down.gif" height=13 width=13>
+(6 con SHIFT) y&nbsp;<img SRC="up.gif" height=13 width=13> (7 con SHIFT).
+Si se pulsa <b>EDIT</b> (1 con SHIFT), la l&iacute;nea actual baja
+a la parte inferior de la pantalla y puede editarse.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cuando se ejecuta una orden
+o un programa, en primer lugar se borra la pantalla y a continuaci&oacute;n la salida
+se muestra en la mitad superior y permanece all&iacute; hasta que se introduce una l&iacute;nea
+de programa, se pulsa <b>NEWLINE</b> con una l&iacute;nea vac&iacute;a, o se pulsa&nbsp;<img SRC="down.gif" height=13 width=13>
+o&nbsp;<img SRC="up.gif" height=13 width=13>. En la parte inferior
+aparece un informe de la forma m/n, donde m es un c&oacute;digo que indica lo sucedido
+(v&eacute;ase el ap&eacute;ndice B) y n es el n&uacute;mero de la &uacute;ltima l&iacute;nea ejecutada, o
+0 si se trata de una orden directa. El informe permanece hasta que se pulsa una tecla (e indica el modo&nbsp;<img SRC="invk.gif" height=14 width=14>).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En determinadas circunstancias,
+la tecla <b>SPACE</b> act&uacute;a como <b>BREAK</b>, deteniendo el ordenador con
+el informe D. Esto se detecta:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(i) al final de una sentencia mientras se ejecuta un programa,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(ii) mientras el ordenador busca un programa en cinta,</font>
+<p><font face="Arial,Helvetica">o&nbsp;&nbsp;&nbsp; (iii) mientras el ordenador
+utiliza la impresora (o intenta usarla por error cuando no est&aacute; conectada).</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">El BASIC</font></b>
+<p><font face="Arial,Helvetica">Los n&uacute;meros se almacenan con una precisi&oacute;n de 9
+o 10 d&iacute;gitos. El n&uacute;mero mayor que puede obtenerse es aproximadamente 10<sup>38</sup>,
+y el menor n&uacute;mero (positivo) es aproximadamente 4 * 10<sup>-39</sup>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un n&uacute;mero se almacena en
+el ZX81 en coma flotante binaria con un byte de exponente e (1&nbsp;<img SRC="le.gif" height=12 width=9>
+e&nbsp;<img SRC="le.gif" height=12 width=9> 255) y cuatro bytes de mantisa
+m (&frac12;&nbsp;<img SRC="le.gif" height=12 width=9> m&nbsp;<img SRC="le.gif" height=12 width=9>
+1). Esto representa el n&uacute;mero m * 2<sup>e-128</sup>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Puesto que &frac12;&nbsp;<img SRC="le.gif" height=12 width=9>
+m&nbsp;<img SRC="le.gif" height=12 width=9> 1, el bit m&aacute;s significativo
+de la mantisa m es siempre 1. Por tanto, en la pr&aacute;ctica podemos sustituirlo
+por un bit que indique el signo: 0 para n&uacute;meros positivos y 1 para negativos.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El cero tiene una representaci&oacute;n especial
+en la que los 5 bytes son 0.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las variables num&eacute;ricas tienen
+nombres de longitud arbitraria, que comienzan por una letra y contin&uacute;an con letras
+y d&iacute;gitos. Todos ellos son significativos, de modo que, por ejemplo, LONGNAME y
+LONGNAMETOO son nombres distintos. Los espacios se ignoran.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las variables de control para
+bucles <b>FOR</b>-<b>NEXT</b>
+tienen nombres de una sola letra.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las matrices num&eacute;ricas tienen
+nombres de una sola letra, que puede coincidir con el nombre de una variable
+simple. Pueden tener un n&uacute;mero arbitrario de dimensiones de tama&ntilde;o arbitrario.
+Los sub&iacute;ndices empiezan en 1.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las cadenas (strings) son totalmente
+flexibles en longitud. El nombre de una cadena consta de una sola letra seguida
+de $.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las matrices de cadenas pueden tener
+un n&uacute;mero arbitrario de dimensiones de tama&ntilde;o arbitrario. El nombre es una sola letra
+seguida de $ y no puede coincidir con el nombre de una cadena simple. Todas las
+cadenas de una misma matriz tienen la misma longitud fija, que se especifica
+como una dimensi&oacute;n final adicional en la sentencia <b>DIM</b>. Los sub&iacute;ndices empiezan
+en 1.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <u>Segmentaci&oacute;n (Slicing)</u>: Pueden
+especificarse subcadenas mediante segmentadores (slicers).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un segmentador puede ser</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(i) vac&iacute;o</font>
+<p><font face="Arial,Helvetica">o</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(ii) una expresi&oacute;n num&eacute;rica</font>
+<p><font face="Arial,Helvetica">o</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(iii) expresi&oacute;n num&eacute;rica opcional <b>TO</b> expresi&oacute;n num&eacute;rica opcional</font>
+<p><font face="Arial,Helvetica">y se utiliza para expresar una subcadena
+bien mediante</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (a) expresi&oacute;n de cadena
+(segmentador)</font>
+<p><font face="Arial,Helvetica">o bien mediante</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (b) variable de matriz de cadenas
+(sub&iacute;ndice,...,sub&iacute;ndice, segmentador)</font>
+<p><font face="Arial,Helvetica">que significa lo mismo que</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; variable de matriz de cadenas
+(sub&iacute;ndice,...,sub&iacute;ndice)(segmentador)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En (a), supongamos que la
+expresi&oacute;n de cadena tiene el valor s$.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si el segmentador est&aacute; vac&iacute;o,
+el resultado es s$ considerada como subcadena de s&iacute; misma.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si el segmentador es una expresi&oacute;n
+num&eacute;rica con valor m, el resultado es el m-&eacute;simo car&aacute;cter de s$ (una
+subcadena de longitud 1).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si el segmentador tiene la
+forma (iii), supongamos que la primera expresi&oacute;n num&eacute;rica tiene el valor m
+(el valor por defecto es 1) y la segunda, n (el valor por defecto es la
+longitud de s$).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si 1&nbsp;<img SRC="le.gif" height=12 width=9>
+m&nbsp;<img SRC="le.gif" height=12 width=9> n&nbsp;<img SRC="le.gif" height=12 width=9>
+longitud de s$, el resultado es la subcadena de s$ que empieza en el
+m-&eacute;simo car&aacute;cter y termina en el n-&eacute;simo.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si 0&nbsp;<img SRC="le.gif" height=12 width=9>
+n&nbsp;<img SRC="le.gif" height=12 width=9> m, el resultado es la cadena
+vac&iacute;a.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En caso contrario, se produce el error 3.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La segmentaci&oacute;n se realiza
+antes de evaluar funciones u operaciones, a menos que los par&eacute;ntesis indiquen lo contrario.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Se pueden asignar valores a las
+subcadenas (v&eacute;ase <b>LET</b>).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El argumento de una funci&oacute;n
+no necesita par&eacute;ntesis si es una constante o una variable (posiblemente con sub&iacute;ndices
+o segmentada).</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<p>
+<hr WIDTH="100%">
+<table WIDTH="100%" >
+<tr VALIGN=TOP>
+<td><i><font face="Arial,Helvetica">Funci&oacute;n&nbsp;</font></i></td>
+
+<td><i><font face="Arial,Helvetica">Tipo de operando</font></i>
+<p><font face="Arial,Helvetica">(x)</font></td>
+
+<td><i><font face="Arial,Helvetica">Resultado</font></i></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">ABS</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Valor absoluto.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">ACS</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Arcocoseno en radianes.</font>
+<p><font face="Arial,Helvetica">Error A si x no est&aacute; en el rango de -1 a +1.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">AND</font></b></td>
+
+<td><font face="Arial,Helvetica">operaci&oacute;n binaria; el operando derecho es siempre
+un n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Operando izquierdo num&eacute;rico:</font>
+<p><font face="Arial,Helvetica">A <b>AND</b> B = A si B&nbsp;<img SRC="ne.gif" height=14 width=11>
+0, 0 si B = 0</font>
+<p><font face="Arial,Helvetica">Operando izquierdo de cadena:</font>
+<p><font face="Arial,Helvetica">A$ <b>AND</b> B = A$ si B&nbsp;<img SRC="ne.gif" height=14 width=11>
+0, "" si B = 0</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">ASN</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Arcoseno en radianes.</font>
+<p><font face="Arial,Helvetica">Error A si x no est&aacute; en el rango de -1 a +1.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">ATN</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Arcotangente en radianes.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">CHR$</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">El car&aacute;cter cuyo c&oacute;digo es x, redondeado
+al entero m&aacute;s pr&oacute;ximo.</font>
+<p><font face="Arial,Helvetica">Error B si x no est&aacute; en el rango de 0 a 255.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">CODE</font></b></td>
+
+<td><font face="Arial,Helvetica">cadena</font></td>
+
+<td><font face="Arial,Helvetica">El c&oacute;digo del primer car&aacute;cter de x (o
+0 si x es la cadena vac&iacute;a).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">COS</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero (en radianes)</font></td>
+
+<td><font face="Arial,Helvetica">Coseno</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">EXP</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">e<sup>x</sup></font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">INKEY$</font></b></td>
+
+<td><font face="Arial,Helvetica">ninguno</font></td>
+
+<td><font face="Arial,Helvetica">Lee el teclado. El resultado es el
+car&aacute;cter que representa (en modo&nbsp;<img SRC="invl.gif" height=14 width=14>)
+la tecla pulsada si hay exactamente una, o la cadena vac&iacute;a en caso contrario.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">INT</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Parte entera (siempre redondea hacia abajo).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">LEN</font></b></td>
+
+<td><font face="Arial,Helvetica">cadena</font></td>
+
+<td><font face="Arial,Helvetica">Longitud</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">LN</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Logaritmo natural (en base e). Error A
+si x&nbsp;<img SRC="le.gif" height=12 width=9> 0</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">NOT</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">0 si x&nbsp;<img SRC="ne.gif" height=14 width=11>
+0, 1 si x = 0.</font>
+<p><font face="Arial,Helvetica"><b>NOT</b> tiene prioridad 4.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">OR</font></b></td>
+
+<td><font face="Arial,Helvetica">operaci&oacute;n binaria; ambos operandos son n&uacute;meros</font></td>
+
+<td><font face="Arial,Helvetica">A <b>OR</b> B = 1 si B&nbsp;<img SRC="ne.gif" height=14 width=11>
+0, A si B = 0</font>
+<p><font face="Arial,Helvetica"><b>OR</b> tiene prioridad 2.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">PEEK</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">El valor del byte en memoria cuya
+direcci&oacute;n es x (redondeado al entero m&aacute;s pr&oacute;ximo).</font>
+<p><font face="Arial,Helvetica">Error B si x no est&aacute; en el rango de 0 a 65535.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">PI</font></b></td>
+
+<td><font face="Arial,Helvetica">ninguno</font></td>
+
+<td><img SRC="pi.gif" height=11 width=13><font face="Arial,Helvetica">
+(3.14159265..)</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">RND</font></b></td>
+
+<td><font face="Arial,Helvetica">ninguno</font></td>
+
+<td><font face="Arial,Helvetica">El siguiente n&uacute;mero pseudoaleatorio y en una secuencia
+generada tomando las potencias de 75 m&oacute;dulo 65537, restando 1 y
+dividiendo por 65536. 0<img SRC="le.gif" height=12 width=9> y&nbsp;<img SRC="le.gif" height=12 width=9>
+1.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">SGN</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Signo: el signo (-1, 0 o +1) de x.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">SIN</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero (en radianes)</font></td>
+
+<td><font face="Arial,Helvetica">Seno</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">SQR</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Ra&iacute;z cuadrada</font>
+<p><font face="Arial,Helvetica">Error B si x &lt; 0</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">STR$</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">La cadena de caracteres que se
+mostrar&iacute;a si se imprimiera x.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">TAN</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero (en radianes)</font></td>
+
+<td><font face="Arial,Helvetica">Tangente</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">USR</font></b></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Llama a la subrutina en c&oacute;digo m&aacute;quina cuya
+direcci&oacute;n de inicio es x (redondeada al entero m&aacute;s pr&oacute;ximo). Al regresar, el
+resultado es el contenido del par de registros bc. Error B si x no est&aacute; en
+el rango de 0 a 65535.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">VAL</font></b></td>
+
+<td><font face="Arial,Helvetica">cadena</font></td>
+
+<td><font face="Arial,Helvetica">Eval&uacute;a x (sin sus comillas delimitadoras)
+como una expresi&oacute;n num&eacute;rica.</font>
+<p><font face="Arial,Helvetica">Error C si x contiene un error de sintaxis o
+da un valor de cadena.</font>
+<p><font face="Arial,Helvetica">Son posibles otros errores, dependiendo de la
+expresi&oacute;n.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica">-</font></td>
+
+<td><font face="Arial,Helvetica">n&uacute;mero</font></td>
+
+<td><font face="Arial,Helvetica">Negaci&oacute;n</font></td>
+</tr>
+</table>
+
+<hr WIDTH="100%">
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">Las siguientes son operaciones binarias:</font>
+<table WIDTH="500" >
+<tr>
+<td><font face="Arial,Helvetica">+</font></td>
+
+<td><font face="Arial,Helvetica">Suma (en n&uacute;meros) o concatenaci&oacute;n
+(en cadenas).</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">-</font></td>
+
+<td><font face="Arial,Helvetica">Resta</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">*</font></td>
+
+<td><font face="Arial,Helvetica">Multiplicaci&oacute;n</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">/</font></td>
+
+<td><font face="Arial,Helvetica">Divisi&oacute;n</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica"><font size=+1>**</font></font></b></td>
+
+<td><font face="Arial,Helvetica">Elevaci&oacute;n a una potencia. Error B si el
+operando izquierdo es negativo.</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">=</font></td>
+
+<td><font face="Arial,Helvetica">Igual a*</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">></font></td>
+
+<td><font face="Arial,Helvetica">Mayor que*</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">&lt;</font></td>
+
+<td><font face="Arial,Helvetica">Menor que*</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">&lt;=</font></b></td>
+
+<td><font face="Arial,Helvetica">Menor o igual que*</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">>=</font></b></td>
+
+<td><font face="Arial,Helvetica">Mayor o igual que*</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">&lt;></font></b></td>
+
+<td><font face="Arial,Helvetica">Distinto de*</font></td>
+</tr>
+</table>
+<font face="Arial,Helvetica">* Ambos operandos deben ser del mismo tipo.
+El resultado es un n&uacute;mero: 1 si se cumple la comparaci&oacute;n y 0 si no se cumple.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">Las funciones y operaciones tienen las siguientes
+prioridades:</font>
+<table WIDTH="500" >
+<tr>
+<td><i><font face="Arial,Helvetica">Operaci&oacute;n</font></i></td>
+
+<td><i><font face="Arial,Helvetica">Prioridad</font></i></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">Sub&iacute;ndices y segmentaci&oacute;n</font></td>
+
+<td><font face="Arial,Helvetica">12</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">Todas las funciones excepto <b>NOT</b> y el menos
+unario</font></td>
+
+<td><font face="Arial,Helvetica">11</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">**</font></td>
+
+<td><font face="Arial,Helvetica">10</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">Menos unario</font></td>
+
+<td><font face="Arial,Helvetica">9</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">* , /</font></td>
+
+<td><font face="Arial,Helvetica">8</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">+ , - (- binario)</font></td>
+
+<td><font face="Arial,Helvetica">6</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">= , > , &lt; , <b>&lt;=</b> , <b>>=</b>,
+<b>&lt;></b></font></td>
+
+<td><font face="Arial,Helvetica">5</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">NOT</font></b></td>
+
+<td><font face="Arial,Helvetica">4</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">AND</font></b></td>
+
+<td><font face="Arial,Helvetica">3</font></td>
+</tr>
+
+<tr>
+<td><b><font face="Arial,Helvetica">OR</font></b></td>
+
+<td><font face="Arial,Helvetica">2</font></td>
+</tr>
+</table>
+
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">Sentencias</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En esta lista,</font>
+<table WIDTH="600" >
+<tr>
+<td><font face="Arial,Helvetica">&amp;alpha;</font></td>
+
+<td><font face="Arial,Helvetica">representa una sola letra</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">v</font></td>
+
+<td><font face="Arial,Helvetica">representa una variable</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">x,y,z</font></td>
+
+<td><font face="Arial,Helvetica">representan expresiones num&eacute;ricas</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">m,n</font></td>
+
+<td><font face="Arial,Helvetica">representan expresiones num&eacute;ricas que se
+redondean al entero m&aacute;s pr&oacute;ximo</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">e</font></td>
+
+<td><font face="Arial,Helvetica">representa una expresi&oacute;n</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">f</font></td>
+
+<td><font face="Arial,Helvetica">representa una expresi&oacute;n con valor de cadena</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica">s</font></td>
+
+<td><font face="Arial,Helvetica">representa una sentencia</font></td>
+</tr>
+</table>
+
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Tenga en cuenta que se permiten
+expresiones arbitrarias en cualquier lugar (excepto en los n&uacute;meros de l&iacute;nea al
+principio de una sentencia).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Todas las sentencias excepto
+<b>INPUT</b>
+pueden usarse tanto como &oacute;rdenes directas como dentro de programas (aunque tengan
+m&aacute;s sentido en un caso que en el otro).</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<p>
+<hr WIDTH="100%">
+<table WIDTH="100%" >
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">CLEAR</font></b></td>
+
+<td><font face="Arial,Helvetica">Borra todas las variables, liberando el espacio
+que ocupaban.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">CLS</font></b></td>
+
+<td><font face="Arial,Helvetica">(Clear Screen) Borra el archivo de pantalla.
+V&eacute;ase el cap&iacute;tulo 27 respecto al archivo de pantalla.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">CONT</font></b></td>
+
+<td><font face="Arial,Helvetica">Supongamos que p/q fue el &uacute;ltimo informe con un
+c&oacute;digo distinto de cero. Entonces <b>CONT</b> tiene el efecto <b>GOTO</b> q si p&nbsp;<img SRC="ne.gif" height=14 width=11>
+9, o <b>GOTO</b> q+1 si p = 9 (sentencia <b>STOP</b>).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">COPY</font></b></td>
+
+<td><font face="Arial,Helvetica">Env&iacute;a una copia de la pantalla a la impresora,
+si est&aacute; conectada; en caso contrario no hace nada.</font>
+<p><font face="Arial,Helvetica">A diferencia del resto de &oacute;rdenes, una orden <b>COPY</b>
+no borra primero la pantalla. No debe haber espacios antes de
+<b>COPY</b>.</font>
+<p><font face="Arial,Helvetica">Informe D si se pulsa <b>BREAK</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>DIM</b> &amp;alpha;(n<sub>1</sub>,...,n<sub>k</sub>)</font></td>
+
+<td><font face="Arial,Helvetica">Borra cualquier matriz con el nombre &amp;alpha;
+y crea una matriz &amp;alpha; de n&uacute;meros con k dimensiones n<sub>1</sub>,...,n<sub>k</sub>.
+Inicializa todos los valores a 0.</font>
+<p><font face="Arial,Helvetica">Se produce el error 4 si no hay espacio suficiente para
+alojar la matriz. Una matriz no est&aacute; definida hasta que se dimensiona en una sentencia <b>DIM</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>DIM</b> &amp;alpha;$(n<sub>1</sub>,...,n<sub>k</sub>)</font></td>
+
+<td><font face="Arial,Helvetica">Borra cualquier matriz o cadena con el nombre
+&amp;alpha;$ y crea una matriz &amp;alpha;$ de caracteres con k
+dimensiones n<sub>1</sub>,...,n<sub>k</sub>. Inicializa todos los valores
+a "". Puede considerarse como una matriz de cadenas de longitud fija n<sub>k</sub>,
+con k-1 dimensiones n<sub>1</sub>,...,n<sub>k-1</sub>.</font>
+<p><font face="Arial,Helvetica">Se produce el error 4 si no hay espacio suficiente para
+alojar la matriz. Una matriz no est&aacute; definida hasta que se dimensiona en una sentencia <b>DIM</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">FAST</font></b></td>
+
+<td><font face="Arial,Helvetica">Inicia el modo r&aacute;pido, en el que el archivo de
+pantalla se muestra solo al final del programa, mientras se teclean datos de <b>INPUT</b>,
+o durante una pausa.</font></td>
+</tr>
+
+<tr>
+<td><font face="Arial,Helvetica"><b>FOR</b> &amp;alpha;=x <b>TO</b> y&nbsp;</font></td>
+
+<td><font face="Arial,Helvetica"><b>FOR</b> &amp;alpha;=x <b>TO</b> y <b>STEP</b>
+1</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>FOR</b> &amp;alpha;=x <b>TO</b> y <b>STEP</b>
+z</font></td>
+
+<td><font face="Arial,Helvetica">Borra cualquier variable simple &amp;alpha;
+y establece una variable de control con valor x, l&iacute;mite y, paso z y direcci&oacute;n
+de bucle igual a 1 m&aacute;s que el n&uacute;mero de l&iacute;nea de la sentencia <b>FOR</b> (-1 si
+es una orden directa). Comprueba si el valor inicial es mayor (si el paso es&nbsp;<img SRC="ge.gif" height=12 width=9>
+0) o menor (si el paso es &lt; 0) que el l&iacute;mite, y de ser as&iacute; salta a la sentencia
+<b>NEXT</b>
+&amp;alpha; situada al comienzo de una l&iacute;nea.</font>
+<p><font face="Arial,Helvetica">V&eacute;ase <b>NEXT</b> &amp;alpha;.</font>
+<p><font face="Arial,Helvetica">Se produce el error 4 si no hay espacio para
+la variable de control.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>GOSUB</b> n</font></td>
+
+<td><font face="Arial,Helvetica">Introduce el n&uacute;mero de l&iacute;nea de la sentencia <b>GOSUB</b>
+en una pila y despu&eacute;s act&uacute;a como <b>GOTO</b> n.</font>
+<p><font face="Arial,Helvetica">Puede producirse el error 4 si no hay suficientes
+<b>RETURN</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>GOTO</b> n</font></td>
+
+<td><font face="Arial,Helvetica">Salta a la l&iacute;nea n (o, si no existe,
+a la primera l&iacute;nea posterior).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>IF</b> x <b>THEN</b> s</font></td>
+
+<td><font face="Arial,Helvetica">Si x es verdadera (distinta de cero), se ejecuta s.
+No se permite la forma '<b>IF</b> x <b>THEN</b> n&uacute;mero de l&iacute;nea'.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>INPUT</b> v</font></td>
+
+<td><font face="Arial,Helvetica">Se detiene (sin ning&uacute;n indicador especial) y espera
+a que el usuario teclee una expresi&oacute;n; el valor de esta se asigna a
+v. En modo r&aacute;pido, se muestra el archivo de pantalla. <b>INPUT</b> no puede
+usarse como orden directa; se produce el error 8 si lo intenta.</font>
+<p><font face="Arial,Helvetica">Si el primer car&aacute;cter de la l&iacute;nea de <b>INPUT</b>
+es <b>STOP</b>, el programa se detiene con el informe D.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>LET</b> v=e</font></td>
+
+<td><font face="Arial,Helvetica">Asigna el valor de e a la variable
+v.</font>
+<p><font face="Arial,Helvetica"><b>LET</b> no puede omitirse.</font>
+<p><font face="Arial,Helvetica">Una variable simple no est&aacute; definida hasta que
+se le asigna un valor en una sentencia <b>LET</b> o <b>INPUT</b>.</font>
+<p><font face="Arial,Helvetica">Si v es una variable de cadena con sub&iacute;ndices
+o una variable de cadena segmentada (subcadena), la asignaci&oacute;n es <u>procrusteana</u>:
+el valor de cadena de e se trunca o se rellena con espacios por
+la derecha para que tenga la misma longitud que la variable v.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">LIST</font></b></td>
+
+<td><font face="Arial,Helvetica"><b>LIST</b> 0</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>LIST</b> n</font></td>
+
+<td><font face="Arial,Helvetica">Lista el programa en el televisor, empezando
+por la l&iacute;nea n, y convierte n en la l&iacute;nea actual.</font>
+<p><font face="Arial,Helvetica">Error 4 o 5 si el listado es demasiado largo
+para caber en la pantalla; <b>CONT</b> volver&aacute; a hacer exactamente lo mismo.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">LLIST</font></b></td>
+
+<td><font face="Arial,Helvetica"><b>LLIST</b> 0</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>LLIST</b> n</font></td>
+
+<td><font face="Arial,Helvetica">Igual que <b>LIST</b>, pero utilizando la impresora
+en lugar del televisor.</font>
+<p><font face="Arial,Helvetica">No debe hacer nada si la impresora no est&aacute;
+conectada.</font>
+<p><font face="Arial,Helvetica">Se detiene con el informe D si se pulsa <b>BREAK</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>LOAD</b> f</font></td>
+
+<td><font face="Arial,Helvetica">Busca un programa llamado f en cinta
+y lo carga junto con sus variables.</font>
+<p><font face="Arial,Helvetica">Si f = "", carga el primer programa
+disponible.</font>
+<p><font face="Arial,Helvetica">Si se pulsa <b>BREAK</b> o se detecta un error de cinta,
+entonces:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) si a&uacute;n no se ha le&iacute;do ning&uacute;n
+programa de la cinta, se detiene con el informe D y el programa anterior;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) si se ha le&iacute;do parte de un programa,
+ejecuta <b>NEW</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>LPRINT</b> ...</font></td>
+
+<td><font face="Arial,Helvetica">Igual que <b>PRINT</b>, pero utilizando la impresora
+en lugar del televisor. Se env&iacute;a una l&iacute;nea de texto a la impresora:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) cuando la impresi&oacute;n desborda
+de una l&iacute;nea a la siguiente,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) despu&eacute;s de una sentencia <b>LPRINT</b>
+que no termine en coma ni en punto y coma,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) cuando una coma o un elemento
+<b>TAB</b> requiere una nueva l&iacute;nea, o</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iv) al final del
+programa, si queda algo sin imprimir.</font>
+<p><font face="Arial,Helvetica">En un elemento <b>AT</b>, solo tiene efecto el n&uacute;mero
+de columna; el n&uacute;mero de l&iacute;nea se ignora (salvo que surgen las mismas condiciones
+de error que en <b>PRINT</b> si est&aacute; fuera de rango). Un elemento <b>AT</b>
+nunca env&iacute;a una l&iacute;nea de texto a la impresora.</font>
+<p><font face="Arial,Helvetica">No deber&iacute;a tener efecto si la impresora
+est&aacute; ausente. Se detiene con el informe D si se pulsa <b>BREAK</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">NEW</font></b></td>
+
+<td><font face="Arial,Helvetica">Reinicia el sistema BASIC desde cero, borrando
+programa y variables, y utilizando la memoria hasta (pero sin incluir)
+el byte cuya direcci&oacute;n figura en la variable del sistema RAMTOP (bytes 16388 y
+16389).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>NEXT</b> &amp;alpha;</font></td>
+
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) Busca la variable de control
+&amp;alpha;.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) Suma su paso (step) a
+su valor.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) Si el paso es&nbsp;<img SRC="ge.gif" height=12 width=9>
+0 y el valor > l&iacute;mite; o si el paso es &lt; 0 y el valor &lt;
+l&iacute;mite, salta a la l&iacute;nea de bucle.</font>
+<p><font face="Arial,Helvetica">Error 1 si existe una variable simple &amp;alpha;.</font>
+<p><font face="Arial,Helvetica">Error 2 si no existe ninguna variable simple ni de control
+&amp;alpha;.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>PAUSE</b> n</font></td>
+
+<td><font face="Arial,Helvetica">Detiene el c&aacute;lculo y muestra el archivo de pantalla
+durante n fotogramas (a 50 fotogramas por segundo) o hasta que se pulse una tecla.</font>
+<p><font face="Arial,Helvetica">0&nbsp;<img SRC="le.gif" height=12 width=9>
+n&nbsp;<img SRC="le.gif" height=12 width=9> 65535; en caso contrario, error B. Si n&nbsp;<img SRC="ge.gif" height=12 width=9>
+32767, la pausa no est&aacute; temporizada, sino que dura hasta que se pulse una tecla.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>PLOT</b> m,n</font></td>
+
+<td><font face="Arial,Helvetica">Ennegrece el p&iacute;xel ( | m | , | n | )
+y desplaza la posici&oacute;n de <b>PRINT</b> justo despu&eacute;s de ese p&iacute;xel.</font>
+<p><font face="Arial,Helvetica">0&nbsp;<img SRC="le.gif" height=12 width=9>
+| m |&nbsp;<img SRC="le.gif" height=12 width=9> 63, 0&nbsp;<img SRC="le.gif" height=12 width=9>
+| n |&nbsp;<img SRC="le.gif" height=12 width=9> 43; en caso contrario, error B.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>POKE</b> m,n</font></td>
+
+<td><font face="Arial,Helvetica">Escribe el valor n en el byte de memoria
+con direcci&oacute;n m.</font>
+<p><font face="Arial,Helvetica">0&nbsp;<img SRC="le.gif" height=12 width=9>
+m&nbsp;<img SRC="le.gif" height=12 width=9> 65535, -255&nbsp;<img SRC="le.gif" height=12 width=9>
+n&nbsp;<img SRC="le.gif" height=12 width=9> 255; en caso contrario, error B.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>PRINT</b> ...</font></td>
+
+<td><font face="Arial,Helvetica">Los '...' representan una secuencia de elementos de <b>PRINT</b>,
+separados por comas o puntos y coma, que se escriben en el archivo de pantalla
+para su visualizaci&oacute;n en el televisor. La posici&oacute;n (l&iacute;nea y columna)
+donde se va a imprimir el siguiente car&aacute;cter se denomina posici&oacute;n de <b>PRINT</b>.</font>
+<p><font face="Arial,Helvetica">Un elemento de <b>PRINT</b> puede ser:</font>
+<p><font face="Arial,Helvetica">(i) vac&iacute;o, es decir, nada.</font>
+<p><font face="Arial,Helvetica">(ii) una expresi&oacute;n num&eacute;rica.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En primer lugar, se imprime un signo
+menos si el valor es negativo. Sea ahora x el m&oacute;dulo del valor.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si x&nbsp;<img SRC="le.gif" height=12 width=9>
+10<sup>-5</sup> o x&nbsp;<img SRC="ge.gif" height=12 width=9> 10<sup>13</sup>,
+se imprime utilizando notaci&oacute;n cient&iacute;fica. La mantisa tiene hasta
+ocho d&iacute;gitos (sin ceros a la derecha), y el punto decimal (ausente
+si solo hay un d&iacute;gito) va tras el primero. El exponente es E, seguido
+de + o -, seguido de uno o dos d&iacute;gitos.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En caso contrario, x se imprime
+en notaci&oacute;n decimal ordinaria con hasta ocho d&iacute;gitos significativos y
+sin ceros a la derecha despu&eacute;s del punto decimal. Un punto decimal justo al
+principio va siempre seguido de un cero, de modo que, por ejemplo, .03 y 0.3 se
+imprimen como tales.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; 0 se imprime como un &uacute;nico
+d&iacute;gito 0.</font>
+<p><font face="Arial,Helvetica">(iii) una expresi&oacute;n de cadena.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Los tokens de la cadena
+se expanden, posiblemente con un espacio antes o despu&eacute;s.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El car&aacute;cter de imagen de comillas
+se imprime como ".</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Los caracteres no utilizados y
+los caracteres de control se imprimen como ?.</font>
+<p><font face="Arial,Helvetica">(iv) AT m,n</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La posici&oacute;n de <b>PRINT</b>
+se cambia a la l&iacute;nea |m| (contando desde arriba) y columna n (contando desde
+la izquierda).</font>
+<p><font face="Arial,Helvetica">&nbsp;0&nbsp;<img SRC="le.gif" height=12 width=9>
+| m |&nbsp;<img SRC="le.gif" height=12 width=9> 21; en caso contrario, error 5 si | m
+| = 22 o 23, o error B en otro caso.</font>
+<p><font face="Arial,Helvetica">&nbsp;0&nbsp;<img SRC="le.gif" height=12 width=9>
+| n |&nbsp;<img SRC="le.gif" height=12 width=9> 31; en caso contrario, error B.</font>
+<p><font face="Arial,Helvetica">(v) <b>TAB</b> n</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; n se reduce m&oacute;dulo
+32. A continuaci&oacute;n, la posici&oacute;n de <b>PRINT</b> se desplaza a la columna n, permaneciendo en la
+misma l&iacute;nea salvo que ello implicara retroceder, en cuyo caso pasa
+a la l&iacute;nea siguiente.</font>
+<p><font face="Arial,Helvetica">&nbsp;0&nbsp;<img SRC="le.gif" height=12 width=9>
+n&nbsp;<img SRC="le.gif" height=12 width=9> 255; en caso contrario, error B.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un punto y coma entre
+dos elementos deja invariable la posici&oacute;n de <b>PRINT</b>, de modo que el segundo
+elemento sigue inmediatamente despu&eacute;s del primero. Una coma, por el contrario,
+avanza la posici&oacute;n de <b>PRINT</b> al menos un espacio y, tras ello,
+tantos como sean necesarios para dejarla en la columna 0 o 16, saltando a una
+nueva l&iacute;nea si es preciso.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Al final de la sentencia <b>PRINT</b>,
+si no termina en punto y coma ni en coma, se produce un salto de l&iacute;nea.</font>
+<p><font face="Arial,Helvetica">Puede producirse el error 4 (falta de memoria) con
+3K o menos de memoria.</font>
+<p><font face="Arial,Helvetica">El error 5 significa que la pantalla est&aacute; llena.</font>
+<p><font face="Arial,Helvetica">En ambos casos, la soluci&oacute;n es <b>CONT</b>,
+que borrar&aacute; la pantalla y continuar&aacute;.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">RAND</font></b></td>
+
+<td><font face="Arial,Helvetica"><b>RAND</b> 0</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>RAND</b> n</font></td>
+
+<td><font face="Arial,Helvetica">Establece la variable del sistema (llamada SEED)
+utilizada para generar el siguiente valor de <b>RND</b>. Si n&nbsp;<img SRC="ne.gif" height=14 width=11>
+0, SEED recibe el valor n; si n = 0, recibe el valor
+de otra variable del sistema (llamada FRAMES) que cuenta los fotogramas mostrados hasta el momento
+en el televisor, por lo que deber&iacute;a ser bastante aleatorio.</font>
+<p><font face="Arial,Helvetica">Se produce el error B si n no est&aacute; en el rango
+de 0 a 65535.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>REM</b> ...</font></td>
+
+<td><font face="Arial,Helvetica">Sin efecto. '...' puede ser cualquier secuencia de
+caracteres excepto <b>NEWLINE</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">RETURN</font></b></td>
+
+<td><font face="Arial,Helvetica">Extrae un n&uacute;mero de l&iacute;nea de la pila de <b>GOSUB</b>
+y salta a la l&iacute;nea siguiente a &eacute;l.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Se produce el error 7 cuando
+no hay ning&uacute;n n&uacute;mero de l&iacute;nea en la pila. Hay alg&uacute;n error en su programa;
+los <b>GOSUB</b>
+no est&aacute;n debidamente equilibrados con los <b>RETURN</b>.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">RUN</font></b></td>
+
+<td><font face="Arial,Helvetica"><b>RUN</b> 0</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>RUN</b> n</font></td>
+
+<td><font face="Arial,Helvetica"><b>CLEAR</b> y a continuaci&oacute;n <b>GOTO</b> n.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>SAVE</b> f</font></td>
+
+<td><font face="Arial,Helvetica">Graba el programa y las variables en
+cinta y lo denomina f. <b>SAVE</b> no debe usarse dentro de una subrutina
+<b>GOSUB</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Se produce el error F si f
+es la cadena vac&iacute;a, lo cual no est&aacute; permitido.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">SCROLL</font></b></td>
+
+<td><font face="Arial,Helvetica">Desplaza el archivo de pantalla una l&iacute;nea hacia arriba,
+perdi&eacute;ndose la l&iacute;nea superior y cre&aacute;ndose una l&iacute;nea vac&iacute;a en la parte inferior.</font>
+<p><font face="Arial,Helvetica">Nota: la nueva l&iacute;nea est&aacute; realmente vac&iacute;a, con
+solo un car&aacute;cter <b>NEWLINE</b> y sin espacios (v&eacute;ase el cap&iacute;tulo 27).</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">SLOW</font></b></td>
+
+<td><font face="Arial,Helvetica">Pone el ordenador en modo c&oacute;mputo y visualizaci&oacute;n,
+en el que el archivo de pantalla se muestra continuamente y el c&aacute;lculo
+se realiza durante los espacios superior e inferior de la imagen.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><b><font face="Arial,Helvetica">STOP</font></b></td>
+
+<td><font face="Arial,Helvetica">Detiene el programa con el informe 9. <b>CONT</b>
+reanudar&aacute; la ejecuci&oacute;n en la l&iacute;nea siguiente.</font></td>
+</tr>
+
+<tr VALIGN=TOP>
+<td><font face="Arial,Helvetica"><b>UNPLOT</b> m,n</font></td>
+
+<td><font face="Arial,Helvetica">Igual que <b>PLOT</b>, pero borra un p&iacute;xel
+en lugar de ennegrecerlo.</font></td>
+</tr>
+</table>
+
+<hr WIDTH="100%">
+<p><font face="Arial, Helvetica">
+<a href="appxb.html">Anterior: Ap&eacute;ndice B</a></font>
+</body>
+</html>

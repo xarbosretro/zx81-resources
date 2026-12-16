@@ -1,0 +1,102 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 20: La impresora ZX81</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+20 - La impresora ZX81</font></font></b>
+<p><font face="Arial,Helvetica">Si dispone de una impresora ZX81, tendrá algunas
+instrucciones de funcionamiento junto con ella. Este capítulo cubre las sentencias BASIC
+necesarias para hacerla funcionar.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las dos primeras, <b>LPRINT</b> y
+<b>LLIST</b>, son exactamente iguales que <b>PRINT</b> y <b>LIST</b>, salvo que utilizan
+la impresora en lugar del televisor. (La L es un accidente histórico: cuando se inventó
+BASIC solía utilizarse un teletipo electrónico en lugar de un televisor, de modo que
+<b>PRINT</b> significaba realmente imprimir; si se deseaban mensajes de salida se usaba
+una impresora de líneas muy rápida conectada al ordenador, y una sentencia <b>LPRINT</b>
+que significaba «Line printer <b>PRINT</b>», impresión en impresora de líneas).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe este programa, por ejemplo:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>LPRINT</b> "THIS PROGRAM:",,,,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>LLIST</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>LPRINT</b> ,,"PRINTS OUT THE CHARACTER SET.",,,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>FOR</b> N=0 <b>TO</b> 255</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>LPRINT CHR$</b> N;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La tercera sentencia, <b>COPY</b>,
+imprime una copia de la pantalla del televisor. Por ejemplo, obtenga en pantalla un
+listado del programa anterior y escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>COPY</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Siempre puede detener la impresora
+cuando esté funcionando pulsando la tecla <b>BREAK</b> (espacio).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si ejecuta estas sentencias sin la
+impresora conectada, debería perder simplemente toda la salida y continuar con la
+siguiente sentencia. Sin embargo, a veces puede quedarse bloqueado, y cuando esto ocurre
+la tecla BREAK lo sacará de ahí.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>LPRINT</b>,
+<b>LLIST</b>,
+<b>COPY</b></font>
+<p><font face="Arial,Helvetica"><b>Nota</b>: Ninguna de estas sentencias pertenece al
+BASIC estándar, aunque <b>LPRINT</b> se utiliza en otros ordenadores.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Pruebe esto:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=31 <b>TO</b> 0 <b>STEP</b> -1</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT AT</b> 31-N,N;<b>CHR$</b> (<b>CODE</b> "0" +N);</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Verá un patrón de letras avanzando
+en diagonal desde la esquina superior derecha hasta que llega a la parte inferior de
+la pantalla, momento en que el programa se detiene con el informe de error 5.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora cambie «<b>AT</b> 31-N,N» en
+la línea 20 por «<b>TAB</b> N». El programa tendrá exactamente el mismo efecto que antes.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora cambie <b>PRINT</b> en la línea
+20 por <b>LPRINT</b>. Esta vez no habrá error 5, que no debería producirse con la
+impresora, y el patrón continuará diez líneas más con los dígitos.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Ahora cambie «<b>TAB</b> N» por
+«<b>AT</b> 21-N,N», manteniendo <b>LPRINT</b>. Esta vez obtendrá una única línea de
+símbolos. El motivo de la diferencia es que la salida de <b>LPRINT</b> no se imprime de
+inmediato, sino que se organiza en un <u>búfer</u> que almacena la imagen de una línea
+de longitud de lo que el ordenador imprimirá cuando le llegue el turno. La impresión tiene
+lugar:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp; (i) cuando el búfer está lleno,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp; (ii) después de una sentencia
+<b>LPRINT</b> que no termine en coma ni punto y coma,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp; (iii) cuando un elemento coma o
+<b>TAB</b> requiere una línea nueva,</font>
+<p><font face="Arial,Helvetica">o (iv) al final de un programa, si queda algo sin imprimir.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El punto (iii) explica por qué nuestro
+programa con <b>TAB</b> funciona como lo hace. En cuanto a <b>AT</b>, se ignora el número
+de línea y la posición de <b>LPRINT</b> (como la posición de <b>PRINT</b>, pero para la
+impresora en lugar del televisor) se desplaza al número de columna. Un elemento <b>AT</b>
+nunca puede hacer que se envíe una línea a la impresora. (En realidad, el número de línea
+tras <b>AT</b> no se ignora por completo: debe estar entre -21 y +21 o se producirá un
+error. Por esta razón lo más seguro es especificar siempre la línea 0. El elemento
+«<b>AT</b> 21-N,N» de la versión final de nuestro programa sería mucho mejor, aunque
+menos ilustrativo, si se sustituyera por «<b>AT</b> 0,N»).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Haga una gráfica impresa de <b>SIN</b> ejecutando el
+programa del capítulo 18 y usando después <b>COPY</b>.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap19.html">Anterior: Capítulo 19</a>&nbsp;&nbsp;&nbsp;
+<a href="chap21.html">Siguiente: Capítulo 21</a></font>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 18: Gráficos</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+18 - Gráficos</font></font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí tiene algunas de las
+características más elegantes del ZX81; utilizan lo que se denomina <u>píxeles</u>
+(elementos de imagen). La pantalla en la que puede mostrar información tiene 22 líneas y
+32 columnas, lo que hace 22*32 = 704 posiciones de carácter, y cada una de ellas contiene
+4 píxeles, divididos como una porción de pastel Battenberg.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Un píxel se especifica mediante dos
+números, sus <u>coordenadas</u>. El primero, su <u>coordenada x</u>, indica la distancia
+horizontal desde el borde izquierdo, y el segundo, su <u>coordenada y</u>, indica la
+altura desde la parte inferior. Estas coordenadas suelen escribirse como un par entre
+paréntesis, de modo que (0,0), (63,0), (0,43) y (63,43) son las esquinas inferior
+izquierda, inferior derecha, superior izquierda y superior derecha.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La sentencia</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PLOT</b>
+coordenada-x, coordenada-y</font>
+<p><font face="Arial,Helvetica">ennegrece el píxel con dichas coordenadas, mientras que
+la sentencia</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>UNPLOT</b>
+coordenada-x, coordenada-y</font>
+<p><font face="Arial,Helvetica">lo borra (lo deja en blanco).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pruebe este programa del sarampión:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>PLOT INT</b> (<b>RND</b>*64),<b>INT</b> (<b>RND</b>*44)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>GOTO</b> 10</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Dibuja un punto aleatorio cada vez
+que pulsa <b>NEWLINE</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aquí tiene un programa bastante más
+útil. Traza la gráfica de la función <b>SIN</b> (una onda sinusoidal) para valores entre
+0 y 2<img SRC="pi.gif" height=11 width=13>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=0 <b>TO</b> 63</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PLOT</b> N, 22+20*<b>SIN</b> (N/32*<b>PI</b>)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Este otro traza la gráfica de
+<b>SQR</b> (parte de una parábola) entre 0 y 4:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=0 <b>TO</b> 63</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PLOT</b> N,20*<b>SQR</b> (N/16)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Observe que las coordenadas de píxel
+son bastante diferentes de la línea y columna de un elemento <b>AT</b>. Al final de este
+capítulo hay un diagrama que le resultará útil para calcular coordenadas de píxel y
+números de línea y columna.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Existen tres diferencias entre los números de un
+elemento <b>AT</b> y las coordenadas de píxel; ¿cuáles son?</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Suponga que la posición de
+<b>PRINT</b> corresponde a <b>AT</b> L,C (de línea y columna). Demuéstrese a sí mismo
+que los cuatro píxeles de esa posición tienen coordenadas x iguales a 2*C o 2*C+1, y
+coordenadas y iguales a 2*(21-L) o 2*(21-L)+1. (Mire el diagrama).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Haga un roedor de queso modificando el programa del
+sarampión para que primero llene la pantalla de negro (un cuadrado negro es un espacio en
+vídeo inverso) y luego borre puntos aleatorios con <b>UNPLOT</b>. Si solo dispone de 1K de
+memoria —es decir, la máquina estándar sin memoria adicional—, se quedará sin espacio,
+por lo que tendrá que adaptar el programa para que utilice solo una parte de la pantalla.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. Modifique el programa de la gráfica de <b>SIN</b> para
+que, antes de trazar la propia gráfica, imprima una línea horizontal de "-" como eje x y
+una línea vertical de "/" como eje y.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">4. Escriba programas para trazar gráficas de más
+funciones, por ejemplo <b>COS</b>, <b>EXP</b>, <b>LN</b>, <b>ATN</b>, <b>INT</b>, etc.
+Para cada una tendrá que asegurarse de que la gráfica quepa en la pantalla, por lo que
+deberá tener en cuenta:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) en qué intervalo va a tomar la
+función (correspondiente al intervalo de 0 a 2<img SRC="pi.gif" height=11 width=13>
+para la gráfica de <b>SIN</b>);</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) en qué lugar de la pantalla
+colocar el eje x (correspondiente al 22 de la línea 20 en el programa de <b>SIN</b>);</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) cómo escalar el eje y de la
+gráfica (correspondiente al 20 de la línea 20 del programa de <b>SIN</b>).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Verá que <b>COS</b> es la más fácil:
+es igual que <b>SIN</b>.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">5. Ejecute esto:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>PLOT</b> 21,21</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> "HEAVY QUOTES"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PLOT</b> 46,21</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>PLOT</b> hace avanzar la posición
+de <b>PRINT</b>. (<b>UNPLOT</b> también lo hace).</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">6. Esta subrutina dibuja una línea (bastante) recta desde
+el píxel (A,B) hasta el píxel (C,D).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Utilícela como parte de un programa
+principal que proporcione los valores de A, B, C y D.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (Si no tiene ampliación de memoria,
+probablemente tendrá que omitir las sentencias <b>REM</b>).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1000 <b>LET</b> U=C-A</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1005 <b>REM</b> U SHOWS HOW MANY STEPS ALONG WE NEED TO GO</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1010 <b>LET</b> V=D-B</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1015 <b>REM</b> V SHOWS HOW MANY STEPS UP</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1020 <b>LET</b> D1X=<b>SGN</b> U</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1030 <b>LET</b> D1Y=<b>SGN</b> V</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1035 <b>REM</b> (D1X,D1Y) IS A SINGLE STEP IN A DIAGONAL DIRECTION</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1040 <b>LET</b> D2X=<b>SGN</b> U</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1050 <b>LET</b> D2Y=0</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1055 <b>REM</b> (D2X,D2Y) IS A SINGLE STEP LEFT OR RIGHT</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1060 <b>LET</b> M=<b>ABS</b> U</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1070 <b>LET</b> N=<b>ABS</b> V</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1080 <b>IF</b> M>N <b>THEN GOTO</b> 1130</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1090 <b>LET</b> D2X=0</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1100 <b>LET</b> D2Y=<b>SGN</b> V</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1105 <b>REM</b> NOW (D2X,D2Y) IS A SINGLE STEP UP OR DOWN</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1110 <b>LET</b> M=<b>ABS</b> V</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1120 <b>LET</b> N=<b>ABS</b> U</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1130 <b>REM</b> M IS THE LARGER OF ABS U &amp; ABS V, N IS THE SMALLER</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1140 <b>LET</b> S=<b>INT</b> (M/2)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1145 <b>REM</b> WE WANT TO MOVE FROM (A,B) TO (C,D) IN M STEPS USING N
+UP- DOWN OR RIGHT-LEFT STEPS D2, &amp; M-N DIAGONAL STEPS D1, DISTRIBUTED
+AS EVENLY AS POSSIBLE</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1150 <b>FOR</b> I=0 <b>TO</b> M</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1160 <b>PLOT</b> A,B</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1170 <b>LET</b> S=S+N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1180 <b>IF</b> S&lt;M <b>THEN GOTO</b> 1230</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1190 <b>LET</b> S=S-M</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1200 <b>LET</b> A=A+D1X</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1210 <b>LET</b> B=B+D1Y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1215 <b>REM</b> A DIAGONAL STEP</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1220 <b>GOTO</b> 1250</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1230 <b>LET</b> A=A+D2X</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1240 <b>LET</b> B=B+D2Y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1245 <b>REM</b> AN UP-DOWN OR RIGHT-LEFT STEP</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1250 <b>NEXT</b> I</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1260 <b>RETURN</b></font>
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<table WIDTH="100%" >
+<tr>
+<td><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La última parte (líneas 1150 en
+adelante) mezcla los M-N pasos D1 de manera uniforme con los N pasos D2. Imagine un
+tablero de Monopoly con M casillas alrededor del borde, numeradas de 0 a M-1. La casilla
+en la que se encuentra en cada momento es la número S, empezando en la esquina opuesta
+a la salida (GO). Cada movimiento le hace avanzar N casillas alrededor del tablero y, en
+la línea recta en pantalla, realiza o bien un paso izquierda-derecha / arriba-abajo (si
+pasa por GO en el tablero), o bien un paso diagonal en caso contrario. Como su recorrido
+total por el tablero es de M*N pasos, es decir, N vueltas completas, pasa por GO N veces
+y, repartidos uniformemente entre sus M pasos, hay N pasos izquierda-derecha /
+arriba-abajo.</font></td>
+
+<td><img SRC="fig18_1.jpg" height=254 width=260></td>
+</tr>
+</table>
+
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Adapte el programa para que, si otro
+parámetro, E, vale 1, la línea se dibuje en negro (como aquí), y si vale 0, se dibuje en
+blanco (usando <b>UNPLOT</b>). Entonces podrá borrar una línea que acabe de trazar
+volviéndola a dibujar en blanco.</font>
+<center>
+<p><img SRC="fig18_2.jpg" height=490 width=654></center>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap17.html">Anterior: Capítulo 17</a>&nbsp;&nbsp;&nbsp;
+<a href="chap19.html">Siguiente: Capítulo 19</a></font>
+</body>
+</html>

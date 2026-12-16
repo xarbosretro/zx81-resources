@@ -1,0 +1,94 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 17: Impresión con florituras</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+17 - Impresión con florituras</font></font></b>
+<p><font face="Arial,Helvetica">Recordará que una sentencia <b>PRINT</b> tiene una lista
+de elementos, cada uno de ellos una expresión (o posiblemente nada en absoluto), y que
+van separados por comas o puntos y coma. Existen otros dos tipos de elementos de
+<b>PRINT</b> que sirven para decirle al ordenador no <u>qué</u>, sino <u>dónde</u>
+imprimir. Por ejemplo, <b>PRINT AT</b> 11,16; "*" imprime un asterisco en el centro de
+la pantalla.</font>
+<p><font face="Arial,Helvetica"><b>AT</b> línea, columna</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; desplaza la <u>posición de
+impresión</u> (el lugar donde se imprimirá el siguiente elemento) a la línea y columna
+especificadas. Las líneas se numeran de 0 (arriba) a 21, y las columnas de 0 (a la
+izquierda) a 31.</font>
+<p><font face="Arial,Helvetica"><b>TAB</b> columna</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; desplaza la posición de impresión a
+la columna especificada. Permanece en la misma línea o, si eso implicara retroceder,
+pasa a la línea siguiente. Observe que el ordenador reduce el número de columna módulo
+32 (lo divide entre 32 y toma el resto); así que <b>TAB</b> 33 significa lo mismo que
+<b>TAB</b> 1.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT
+TAB</b> 30,1;<b>TAB</b> 12;"CONTENTS";<b>AT</b> 3,1;"CHAPTER";<b>TAB</b>
+24;"PAGE"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (Así es como podría imprimir el
+encabezado de un índice, con 1 como número de página).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Algunos detalles menores:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) Lo mejor es terminar estos nuevos
+elementos con punto y coma, como hemos hecho arriba. Puede usar comas (o nada, al final
+de la sentencia), pero eso significa que tras haber fijado cuidadosamente la posición de
+<b>PRINT</b> vuelve a desplazarla de inmediato —lo cual no suele ser muy útil.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) Aunque <b>AT</b> y <b>TAB</b> no
+son funciones, debe pulsar la tecla <b>FUNCTION</b> (SHIFT <b>NEWLINE</b>) para
+obtenerlas.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) No puede imprimir en las dos
+líneas inferiores (22 y 23) de la pantalla porque están reservadas para comandos, datos
+de <b>INPUT</b>, informes, etc. Las referencias a la «línea inferior» suelen referirse
+a la línea 21.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iv) Puede utilizar <b>AT</b> para
+colocar la posición de <b>PRINT</b> incluso donde ya haya algo impreso; lo anterior se
+sobrescribirá.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Hay otras dos sentencias relacionadas
+con <b>PRINT</b>, a saber, <b>CLS</b> y <b>SCROLL</b>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>CLS</b> borra la pantalla (Clear
+Screen), pero nada más.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; <b>SCROLL</b> desplaza toda la
+pantalla una línea hacia arriba (perdiéndose la línea superior) y sitúa la posición de
+<b>PRINT</b> al principio de la línea inferior.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para ver cómo funciona esto, ejecute
+este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>SCROLL</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>INPUT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>PRINT</b> A$</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>GOTO</b> 10</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Elementos de <b>PRINT</b>:
+<b>AT</b>,
+<b>TAB</b></font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>CLS</b>,
+<b>SCROLL</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Pruebe a ejecutar esto:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> I=0 <b>TO</b> 20</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> <b>TAB</b> 8*I;I;</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> I</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto muestra qué significa que el
+número de <b>TAB</b> se reduzca módulo 32. Para un ejemplo más elegante, cambie el 8 de
+la línea 20 por un 6.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap16.html">Anterior: Capítulo 16</a>&nbsp;&nbsp;&nbsp;
+<a href="chap18.html">Siguiente: Capítulo 18</a></font>
+</body>
+</html>

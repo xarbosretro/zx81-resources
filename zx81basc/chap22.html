@@ -1,0 +1,231 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <meta name="Author" content="Robin Stuart">
+   <meta name="GENERATOR" content="Mozilla/4.77 [en] (X11; U; Linux 2.4.3-20mdk i686) [Netscape]">
+   <title>Capítulo 22: Matrices (Arrays)</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EF" vlink="#51188E" alink="#FF0000">
+<b><font face="Arial,Helvetica"><font size=+1>Capítulo
+22 - Matrices (Arrays)</font></font></b>
+<p><font face="Arial,Helvetica">Suponga que tiene una lista de números, por ejemplo el
+número de recaudadores de impuestos que han fallecido cada mes en el ejercicio fiscal
+actual. Para almacenarlos en un ordenador podría crear una variable independiente para
+cada mes, pero le resultaría muy incómodo. Podría decidir llamar a las variables
+ALAS NO MORE 1, ALAS NO MORE 2, y así sucesivamente hasta ALAS NO MORE 12, pero el
+programa para imprimir esos doce números sería bastante largo y aburrido de teclear.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Qué agradable sería poder escribir esto:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+5 <b>REM</b> THIS PROGRAM WILL NOT WORK</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=1 <b>TO</b> 12</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> ALAS NO MORE N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Pues no puede.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sin embargo, existe un mecanismo
+mediante el cual puede aplicar esta idea, y utiliza <u>matrices</u> (arrays). Una matriz
+es un conjunto de variables, o <u>elementos</u>, todas con el mismo nombre y distinguidas
+únicamente por un número (el <u>subíndice</u>) escrito entre paréntesis detrás del
+nombre. En nuestro ejemplo el nombre sería A (al igual que las variables de control de los
+bucles <b>FOR-NEXT</b>, el nombre de una matriz debe ser una sola letra), y las doce
+variables serían entonces A(1), A(2), y así sucesivamente hasta A(12).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Los elementos de una matriz se
+denominan variables <u>con subíndice</u>, por oposición a las variables <u>simples</u>
+con las que ya está familiarizado.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Antes de poder usar una matriz, debe
+reservar cierto espacio para ella dentro del ordenador, y esto se hace mediante una
+sentencia <b>DIM</b> (de dimensión).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>DIM</b>
+A(12)</font>
+<p><font face="Arial,Helvetica">crea una matriz llamada A de <u>dimensión</u> 12 (es
+decir, hay 12 variables con subíndice A(1),...,A(12)) e inicializa los 12 valores a 0.
+También borra cualquier matriz llamada A que existiera previamente. (Pero no una variable
+simple: una matriz y una variable simple con el mismo nombre pueden coexistir, y no
+debería haber confusión entre ellas porque la variable de matriz siempre lleva un
+subíndice).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El subíndice puede ser una expresión
+numérica arbitraria, así que ahora puede escribir</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>FOR</b> N=1 <b>TO</b> 12</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>PRINT</b> A(N)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; También puede crear matrices con más
+de una dimensión. En una matriz bidimensional necesita dos números para especificar uno de
+los elementos —de forma muy parecida a los números de línea y columna para especificar una
+posición de carácter en la pantalla del televisor—, por lo que tiene la forma de una
+tabla. Alternativamente, si imagina los números de línea y columna (bidimensionales)
+refiriéndose a una página impresa, podría tener una dimensión adicional para los números
+de página. Por supuesto, hablamos de matrices numéricas; así que los elementos no serían
+caracteres impresos como en un libro, sino números. Piense en los elementos de una matriz
+tridimensional C como especificados por C(número de página, número de línea, número de
+columna).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Por ejemplo, para crear una matriz
+bidimensional B de dimensiones 3 y 6, se utiliza una sentencia <b>DIM</b>:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>DIM</b>
+B(3,6)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto le proporciona entonces 3*6 = 18
+variables con subíndice:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+B(1,1), B(1,2),..., B(1,6)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+B(2,1), B(2,2),..., B(2,6)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+B(3,1), B(3,2),..., B(3,6)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; El mismo principio funciona para
+cualquier número de dimensiones.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Aunque puede tener un número y una
+matriz con el mismo nombre, no puede tener dos matrices con el mismo nombre, ni siquiera
+si tienen distinto número de dimensiones.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; También existen matrices de cadenas.
+Las cadenas de una matriz se diferencian de las cadenas simples en que tienen longitud
+fija y la asignación a ellas es siempre procrusteana —otra forma de verlas es como
+matrices (con una dimensión adicional) de caracteres individuales. El nombre de una
+matriz de cadenas es una sola letra seguida de $, y una matriz de cadenas y una variable
+de cadena simple no pueden tener el mismo nombre (a diferencia del caso de los números).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Suponga entonces que quiere una
+matriz A$ de cinco cadenas. Debe decidir qué longitud van a tener esas cadenas:
+supongamos que 10 caracteres cada una es suficiente. Entonces escribe</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>DIM</b>
+A$(5,10)&nbsp; (teclee esto)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Esto crea una matriz de caracteres de
+5*10, pero también puede pensar en cada fila como una cadena:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A$(1)=A$(1,1)&nbsp; A$(1,2)&nbsp; ...&nbsp; A$(1,10)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A$(2)=A$(2,1)&nbsp; A$(2,2)&nbsp; ...&nbsp; A$(2,10)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A$(5)=A$(5,1)&nbsp; A$(5,2)&nbsp; ...&nbsp; A$(5,10)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si indica el mismo número de
+subíndices (dos en este caso) que dimensiones había en la sentencia <b>DIM</b>, obtiene un
+único carácter; pero si omite el último, obtiene una cadena de longitud fija. Así, por
+ejemplo, A$(2,7) es el séptimo carácter de la cadena A$(2); utilizando la notación de
+rebanado, también podríamos escribirlo como A$(2)(7). Ahora escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>LET</b>
+A$(2)="1234567890"</font>
+<p><font face="Arial,Helvetica">y</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT</b>
+A$(2),A$(2,7)</font>
+<p><font face="Arial,Helvetica">Obtendrá</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1234567890&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Para el último subíndice (el que puede
+omitir), también puede poner un rebanado, de modo que, por ejemplo,</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A$(2,4 <b>TO</b> 8) = A$(2)(4 <b>TO</b> 8) = "45678"</font>
+<p><font face="Arial,Helvetica">Recuerde:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En una matriz de cadenas, todas las
+cadenas tienen la misma longitud fija.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La sentencia <b>DIM</b> lleva un
+número adicional (el último) para especificar dicha longitud.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Cuando escriba una variable con
+subíndice para una matriz de cadenas, puede añadir un número adicional, o un rebanador,
+que se corresponda con el número adicional de la sentencia <b>DIM</b>.</font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Resumen</font></b>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Matrices (la forma en que el ZX81
+maneja las matrices de cadenas es ligeramente no estándar).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Sentencias: <b>DIM</b></font>
+<br>&nbsp;
+<br><b><font face="Arial,Helvetica"></font></b>&nbsp;<b><font face="Arial,Helvetica"></font></b>
+<p><b><font face="Arial,Helvetica">Ejercicios</font></b>
+<p><font face="Arial,Helvetica">1. Cree una matriz M$ de doce cadenas en la que M$(N) sea
+el nombre del N-ésimo mes. (Pista: la sentencia <b>DIM</b> será <b>DIM</b> M$(12,9)).
+Pruébela imprimiendo todos los M$(N) (use un bucle). Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>PRINT</b>
+"NOW IS THE MONTH OF ";M$(5);"ING";"WHEN MERRY LADS ARE PLAYING"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; ¿Qué puede hacer con todos esos espacios?</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">2. Puede tener matrices de cadenas sin dimensiones. Escriba</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b>DIM</b>
+A$(10)</font>
+<p><font face="Arial,Helvetica">y comprobará que A$ se comporta exactamente igual que
+una variable de cadena, salvo que siempre tiene longitud 10 y la asignación a ella es
+siempre procrusteana.</font>
+<br>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">3. READ, DATA y RESTORE; ¿quién los necesita?</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; La mayoría de los dialectos de BASIC
+(pero no el del ZX81) tienen tres sentencias llamadas READ, DATA y RESTORE.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Una sentencia DATA es una lista de
+expresiones, y al reunir todas las sentencias DATA del programa se obtiene una larga
+lista de expresiones, la <u>lista DATA</u>.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Las sentencias READ se utilizan para
+asignar estas expresiones, una por una, a variables:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+READ X</font>
+<p><font face="Arial,Helvetica">por ejemplo, asigna la expresión actual de la lista DATA
+a la variable X y avanza a la siguiente expresión para la próxima sentencia READ.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; [RESTORE vuelve al principio de la
+lista DATA].</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; En teoría, siempre puede sustituir las
+sentencias READ y DATA por sentencias <b>LET</b>; sin embargo, uno de sus principales
+usos es inicializar matrices, como en este programa:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+5 <b>REM</b> THIS PROGRAM WILL NOT WORK IN ZX81 BASIC</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>DIM</b> M$(12,3)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> N=1 <b>TO</b> 12</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>READ</b> M$(N)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+50 <b>DATA</b> "JAN","FEB","MAR","APR"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+60 <b>DATA</b> "MAY","JUN","JUL","AUG"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+70 <b>DATA</b> "SEP","OCT","NOV","DEC"</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Si solo quiere ejecutar este programa
+una vez, bien puede sustituir la línea 30 por una sentencia <b>INPUT</b> así:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+10 <b>DIM</b> M$(12,3)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+20 <b>FOR</b> N=1 <b>TO</b> 12</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+30 <b>INPUT</b> M$(N)</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+40 <b>NEXT</b> N</font>
+<p><font face="Arial,Helvetica">y no tendrá que teclear nada extra. Sin embargo, si
+desea guardar el programa, sin duda no querrá teclear los meses cada vez que lo ejecute.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Le sugerimos que utilice este método:</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (i) Inicialice la matriz usando un
+programa como el anterior.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (ii) Elimine las líneas del programa
+de inicialización. (No use <b>NEW</b>, porque quiere conservar la matriz).</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iii) Escriba el resto del programa y
+guárdelo. Esto guardará también las variables, incluida la matriz.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (iv) Cuando vuelva a cargar el
+programa, también cargará la matriz.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; (v) Cuando ejecute el programa,
+<u>no use <b>RUN</b></u>, ya que borra las variables. Utilice en su lugar <b>GOTO</b>
+con un número de línea.</font>
+<p><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp; Alternativamente, puede utilizar la
+técnica de <b>LOAD</b> y autoejecución del capítulo 16 y su ejercicio 3. En ese caso,
+en la etapa (iii) anterior usará una sentencia <b>SAVE</b> dentro del programa, y la
+etapa (v) se omitirá por completo.</font>
+<p><font face="Arial, Helvetica">
+<hr>
+<a href="chap21.html">Anterior: Capítulo 21</a>&nbsp;&nbsp;&nbsp;
+<a href="chap23.html">Siguiente: Capítulo 23</a></font>
+</body>
+</html>
