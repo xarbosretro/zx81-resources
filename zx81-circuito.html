@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuito Interno Sinclair ZX81 — Simulador Interactivo</title>
+  <style>
+    /* =====================================================================
+       ESTÉTICA SINCLAIR ZX81 RESOURCES (NEGRO PURO, ROJO #EE0000, AZUL #1E78FF)
+       Sin dependencias externas obligatorias; respaldo Courier New / monospace
+       ===================================================================== */
+    :root {
+      --bg: #000000;
+      --bg-panel: #080808;
+      --bg-card: #0D0D0D;
+      --text: #E8E8E8;
+      --text-dim: #9A9A9A;
+      --red: #EE0000;
+      --red-bright: #FF2A2A;
+      --blue: #1E78FF;
+      --blue-bright: #4DA6FF;
+      --data-color: #FFD93D;
+      --video-color: #00FF88;
+      --border: #2D2D2D;
+      --font-mono: 'Courier New', Courier, monospace;
+      --font-ui: Verdana, Arial, Helvetica, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Cabecera estilo ZX81 Resources */
+    .app-container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .header {
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--red-bright);
+      letter-spacing: 2px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--blue);
+      letter-spacing: 0.8px;
+      margin-top: 3px;
+    }
+
+    .header-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    /* Barra de controles de simulación */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .mode-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button.ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background-color: #111111;
+      color: var(--text);
+      border: 1px solid #444444;
+      padding: 7px 11px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button.ctrl-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue-bright);
+    }
+
+    button.ctrl-btn.active {
+      background-color: var(--red);
+      border-color: var(--red-bright);
+      color: #FFFFFF;
+    }
+
+    button.ctrl-btn.play-btn {
+      border-color: var(--blue);
+      color: var(--blue-bright);
+      min-width: 92px;
+    }
+
+    button.ctrl-btn.play-btn.paused {
+      border-color: var(--data-color);
+      color: var(--data-color);
+    }
+
+    .speed-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .speed-group label {
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    input[type="range"] {
+      accent-color: var(--red);
+      cursor: pointer;
+      width: 110px;
+    }
+
+    /* Leyenda de buses */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      padding: 4px 2px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Grid principal: Diagrama + Panel lateral */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .diagram-panel {
+      background-color: #050505;
+      border: 1px solid var(--border);
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diagram-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--blue);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      background:
+        radial-gradient(circle at center, #0E0E0E 0%, #020202 100%);
+      border: 1px solid #1C1C1C;
+    }
+
+    svg#zx81-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    /* Estilos de nodos interactivos del SVG */
+    .chip-node {
+      cursor: pointer;
+    }
+
+    .chip-node rect.chip-body {
+      fill: #0F0F0F;
+      stroke: #555555;
+      stroke-width: 1.8;
+      transition: stroke 0.15s, fill 0.15s;
+    }
+
+    .chip-node:hover rect.chip-body,
+    .chip-node.selected rect.chip-body {
+      stroke: var(--red-bright);
+      fill: #1A0808;
+      stroke-width: 2.4;
+    }
+
+    .chip-node.ula-node rect.chip-body {
+      stroke: var(--blue);
+    }
+    .chip-node.ula-node:hover rect.chip-body,
+    .chip-node.ula-node.selected rect.chip-body {
+      stroke: #66B2FF;
+      fill: #081526;
+    }
+
+    .chip-node.active-pulse rect.chip-body {
+      filter: drop-shadow(0 0 6px rgba(238, 0, 0, 0.75));
+    }
+
+    .bus-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.45;
+      transition: opacity 0.2s;
+    }
+    .bus-addr { stroke: var(--blue); stroke-width: 2.2; }
+    .bus-data { stroke: var(--data-color); stroke-width: 2.2; }
+    .bus-ctrl { stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 5 3; }
+    .bus-video { stroke: var(--video-color); stroke-width: 2.2; }
+    .bus-clock { stroke: #C084FC; stroke-width: 1.6; }
+
+    /* Panel lateral: CRT + Estado + Inspector */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--red-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 1px solid var(--red);
+      padding-bottom: 4px;
+      margin: 0 0 8px 0;
+    }
+
+    .card-title.blue {
+      color: var(--blue-bright);
+      border-bottom-color: var(--blue);
+    }
+
+    /* Mini pantalla TV CRT */
+    .crt-bezel {
+      background: #141414;
+      border: 2px solid #444444;
+      padding: 6px;
+      position: relative;
+    }
+
+    canvas#crt-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-color: #050505;
+      image-rendering: pixelated;
+    }
+
+    .crt-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+    }
+
+    /* Osciloscopio / Log de fase en tiempo real */
+    .phase-box {
+      background-color: #020202;
+      border: 1px solid #2A2A2A;
+      border-left: 3px solid var(--blue);
+      padding: 7px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .phase-label {
+      color: var(--blue-bright);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .phase-text {
+      color: #FFFFFF;
+      font-weight: bold;
+      margin-top: 2px;
+      min-height: 16px;
+    }
+
+    .log-list {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 6px;
+      border-top: 1px solid #1E1E1E;
+      padding-top: 5px;
+      max-height: 82px;
+      overflow: hidden;
+    }
+
+    .log-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .log-line.latest {
+      color: var(--video-color);
+    }
+
+    /* Panel de inspección técnica */
+    .inspector-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: bold;
+      color: #FFFFFF;
+      margin: 0 0 4px 0;
+    }
+
+    .inspector-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      background-color: var(--red);
+      color: #FFFFFF;
+      padding: 1px 5px;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+
+    .inspector-desc {
+      color: var(--text);
+      font-size: 11.5px;
+      margin: 0 0 8px 0;
+    }
+
+    .inspector-specs {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .inspector-specs td {
+      border-top: 1px solid #222222;
+      padding: 4px 2px;
+      vertical-align: top;
+    }
+
+    .inspector-specs td:first-child {
+      color: var(--blue-bright);
+      width: 40%;
+      padding-right: 6px;
+    }
+
+    .inspector-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Adaptación responsive */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .header-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div>
+        <h1 class="brand-title">Sinclair ZX81 — Circuito Interno Dinámico</h1>
+        <div class="brand-sub">SIMULADOR INTERACTIVO DE ARQUITECTURA Z80A + ULA FERRANTI 2C210E (1981)</div>
+      </div>
+      <div class="header-meta">
+        RELOJ: 6.5 MHz / 3.25 MHz<br>
+        4 CHIPS PRINCIPALES · ZX81 RESOURCES
+      </div>
+    </header>
+
+    <!-- Selector de modo y controles de velocidad -->
+    <section class="controls-bar" aria-label="Controles de simulación">
+      <div class="mode-buttons" id="mode-buttons">
+        <button class="ctrl-btn active" data-mode="slow">1. Modo SLOW (Vídeo + CPU)</button>
+        <button class="ctrl-btn" data-mode="fast">2. Modo FAST (Solo CPU)</button>
+        <button class="ctrl-btn" data-mode="keyboard">3. Leer Teclado ($FE)</button>
+        <button class="ctrl-btn" data-mode="tape">4. Cargar Cinta (LOAD "")</button>
+      </div>
+      <div class="speed-group">
+        <button class="ctrl-btn play-btn" id="play-pause-btn">⏸ Pausa</button>
+        <label for="speed-slider">
+          Velocidad
+          <input type="range" id="speed-slider" min="0.2" max="2.5" step="0.1" value="1">
+          <span id="speed-value">1.0x</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Leyenda de señales -->
+    <div class="legend" aria-label="Leyenda de buses">
+      <span class="legend-item"><span class="legend-dot" style="background: var(--blue);"></span>Bus Direcciones (A0–A15)</span>
+      <span class="legend-item"><span class="legend-dot" style="background: var(--data-color);"></span>Bus Datos (D0–D7)</span>
+      <span class="legend-item"><span class="legend-dot" style="background: var(--red);"></span>Control / Interrupciones (/NMI, /MREQ, /IORQ, /RD, /WR, /M1, /WAIT)</span>
+      <span class="legend-item"><span class="legend-dot" style="background: var(--video-color);"></span>Vídeo / Audio (RF, EAR/MIC)</span>
+      <span class="legend-item"><span class="legend-dot" style="background: #C084FC;"></span>Reloj (6.5 / 3.25 MHz)</span>
+    </div>
+
+    <div class="workspace">
+      <!-- Diagrama Esquemático Interactivo en SVG -->
+      <div class="diagram-panel">
+        <div class="diagram-title">
+          <span>DIAGRAMA ESQUEMÁTICO EN TIEMPO REAL</span>
+          <span id="active-mode-badge" style="color: var(--red-bright);">MODO: SLOW</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="zx81-svg" viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama interactivo del circuito interno del Sinclair ZX81">
+            <!-- Etiquetas de buses principales -->
+            <text x="410" y="138" fill="#4DA6FF" font-family="Courier New, monospace" font-size="11" font-weight="bold" text-anchor="middle">BUS DE DIRECCIONES (A0–A15)</text>
+            <text x="410" y="176" fill="#FFD93D" font-family="Courier New, monospace" font-size="11" font-weight="bold" text-anchor="middle">BUS DE DATOS (D0–D7)</text>
+            <text x="410" y="214" fill="#FF5555" font-family="Courier New, monospace" font-size="10" font-weight="bold" text-anchor="middle">LÍNEAS DE CONTROL (/MREQ · /IORQ · /RD · /WR · /M1 · /WAIT · /NMI)</text>
+
+            <!-- Pistas / Buses principales (ID usados para animar pulsos) -->
+            <!-- Bus Direcciones horizontal -->
+            <path id="path-addr-bus" class="bus-line bus-addr" d="M 110 148 L 710 148" />
+            <!-- Bus Datos horizontal -->
+            <path id="path-data-bus" class="bus-line bus-data" d="M 110 186 L 710 186" />
+            <!-- Bus Control horizontal -->
+            <path id="path-ctrl-bus" class="bus-line bus-ctrl" d="M 110 224 L 710 224" />
+
+            <!-- Derivaciones hacia CPU Z80A (izquierda arriba) -->
+            <path id="path-cpu-addr" class="bus-line bus-addr" d="M 155 110 L 155 148" />
+            <path id="path-cpu-data" class="bus-line bus-data" d="M 185 110 L 185 186" />
+            <path id="path-cpu-ctrl" class="bus-line bus-ctrl" d="M 215 110 L 215 224" />
+
+            <!-- Derivaciones hacia ULA (centro abajo) -->
+            <path id="path-ula-addr" class="bus-line bus-addr" d="M 380 148 L 380 280" />
+            <path id="path-ula-data" class="bus-line bus-data" d="M 410 186 L 410 280" />
+            <path id="path-ula-ctrl" class="bus-line bus-ctrl" d="M 440 224 L 440 280" />
+
+            <!-- Derivaciones hacia ROM (centro arriba) -->
+            <path id="path-rom-addr" class="bus-line bus-addr" d="M 390 110 L 390 148" />
+            <path id="path-rom-data" class="bus-line bus-data" d="M 420 110 L 420 186" />
+            <path id="path-rom-ctrl" class="bus-line bus-ctrl" d="M 450 110 L 450 224" />
+
+            <!-- Derivaciones hacia RAM (derecha arriba) -->
+            <path id="path-ram-addr" class="bus-line bus-addr" d="M 625 110 L 625 148" />
+            <path id="path-ram-data" class="bus-line bus-data" d="M 655 110 L 655 186" />
+            <path id="path-ram-ctrl" class="bus-line bus-ctrl" d="M 685 110 L 685 224" />
+
+            <!-- Reloj 6.5 MHz -> ULA -> CPU (3.25 MHz) -->
+            <path id="path-xtal-ula" class="bus-line bus-clock" d="M 185 335 L 315 335" />
+            <text x="250" y="328" fill="#C084FC" font-family="Courier New, monospace" font-size="9" text-anchor="middle">6.5 MHz</text>
+
+            <path id="path-ula-clk-cpu" class="bus-line bus-clock" d="M 315 305 L 125 305 L 125 110" />
+            <text x="220" y="298" fill="#C084FC" font-family="Courier New, monospace" font-size="9" text-anchor="middle">CLK 3.25 MHz (÷2)</text>
+
+            <!-- Teclado (A8-A15 entra desde bus addr y vuelve 5 bits a ULA) -->
+            <path id="path-addr-kbd" class="bus-line bus-addr" d="M 110 148 L 110 432 L 155 432" />
+            <path id="path-kbd-ula" class="bus-line bus-data" d="M 295 432 L 365 432 L 365 390" />
+            <text x="330" y="424" fill="#FFD93D" font-family="Courier New, monospace" font-size="9" text-anchor="middle">KD0–KD4</text>
+
+            <!-- Salida Vídeo RF desde ULA -->
+            <path id="path-ula-video" class="bus-line bus-video" d="M 505 315 L 605 315" />
+            <text x="555" y="308" fill="#00FF88" font-family="Courier New, monospace" font-size="9" text-anchor="middle">VIDEO + SYNC</text>
+
+            <!-- Interfaz Cassette EAR/MIC <-> ULA -->
+            <path id="path-tape-ula" class="bus-line bus-video" d="M 605 425 L 470 425 L 470 390" />
+            <text x="540" y="418" fill="#00FF88" font-family="Courier New, monospace" font-size="9" text-anchor="middle">EAR (IN) / MIC (OUT)</text>
+
+            <!-- Línea directa /NMI (ULA -> CPU) -->
+            <path id="path-nmi" class="bus-line bus-ctrl" d="M 315 360 L 250 360 L 250 110" />
+            <text x="282" y="373" fill="#FF5555" font-family="Courier New, monospace" font-size="9" text-anchor="middle">/NMI (64µs)</text>
+
+            <!-- ==================== BLOQUES / CHIPS ==================== -->
+
+            <!-- CPU Z80A -->
+            <g class="chip-node selected" data-chip="cpu" id="node-cpu">
+              <rect class="chip-body" x="85" y="25" width="180" height="85" rx="4" />
+              <rect x="85" y="25" width="180" height="20" fill="#2A0808" />
+              <text x="175" y="39" fill="#FF4444" font-family="Courier New, monospace" font-size="12" font-weight="bold" text-anchor="middle">CPU Z80A (IC2)</text>
+              <text x="175" y="61" fill="#FFFFFF" font-family="Courier New, monospace" font-size="11" text-anchor="middle">3.25 MHz · 8 bits</text>
+              <text x="175" y="77" fill="#AAAAAA" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">A0–A15 · D0–D7</text>
+              <text x="175" y="93" fill="#4DA6FF" font-family="Courier New, monospace" font-size="9" text-anchor="middle">Ejecuta BASIC y D-FILE</text>
+            </g>
+
+            <!-- ROM 8KB -->
+            <g class="chip-node" data-chip="rom" id="node-rom">
+              <rect class="chip-body" x="330" y="25" width="180" height="85" rx="4" />
+              <rect x="330" y="25" width="180" height="20" fill="#181818" />
+              <text x="420" y="39" fill="#FFD93D" font-family="Courier New, monospace" font-size="12" font-weight="bold" text-anchor="middle">ROM 8 KB (IC3)</text>
+              <text x="420" y="61" fill="#FFFFFF" font-family="Courier New, monospace" font-size="11" text-anchor="middle">$0000 – $1FFF</text>
+              <text x="420" y="77" fill="#AAAAAA" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">BASIC + Sistema Operativo</text>
+              <text x="420" y="93" fill="#00FF88" font-family="Courier New, monospace" font-size="9" text-anchor="middle">Font Set: $1E00–$1FFF</text>
+            </g>
+
+            <!-- RAM 1KB / 16KB -->
+            <g class="chip-node" data-chip="ram" id="node-ram">
+              <rect class="chip-body" x="570" y="25" width="175" height="85" rx="4" />
+              <rect x="570" y="25" width="175" height="20" fill="#181818" />
+              <text x="657" y="39" fill="#FFD93D" font-family="Courier New, monospace" font-size="12" font-weight="bold" text-anchor="middle">RAM 1KB / 16KB (IC4)</text>
+              <text x="657" y="61" fill="#FFFFFF" font-family="Courier New, monospace" font-size="11" text-anchor="middle">$4000 – $43FF (int.)</text>
+              <text x="657" y="77" fill="#AAAAAA" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">Variables + Programa BASIC</text>
+              <text x="657" y="93" fill="#4DA6FF" font-family="Courier New, monospace" font-size="9" text-anchor="middle">D-FILE (Archivo Pantalla)</text>
+            </g>
+
+            <!-- ULA Ferranti 2C210E -->
+            <g class="chip-node ula-node" data-chip="ula" id="node-ula">
+              <rect class="chip-body" x="315" y="280" width="190" height="110" rx="5" />
+              <rect x="315" y="280" width="190" height="22" fill="#0A2240" />
+              <text x="410" y="295" fill="#4DA6FF" font-family="Courier New, monospace" font-size="12" font-weight="bold" text-anchor="middle">ULA (IC1) 2C210E</text>
+              <text x="410" y="317" fill="#FFFFFF" font-family="Courier New, monospace" font-size="10.5" text-anchor="middle">Ferranti Custom Chip</text>
+              <text x="410" y="335" fill="#CCCCCC" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">· Generador Vídeo + Sync</text>
+              <text x="410" y="350" fill="#CCCCCC" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">· Truco NOP (bit 6 D-FILE)</text>
+              <text x="410" y="365" fill="#CCCCCC" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">· Divisor CLK · /NMI · I/O $FE</text>
+              <text x="410" y="381" fill="#00FF88" font-family="Courier New, monospace" font-size="9" text-anchor="middle">El corazón del ZX81</text>
+            </g>
+
+            <!-- Reloj Maestro 6.5 MHz -->
+            <g class="chip-node" data-chip="clock" id="node-clock">
+              <rect class="chip-body" x="55" y="310" width="130" height="52" rx="4" />
+              <text x="120" y="332" fill="#C084FC" font-family="Courier New, monospace" font-size="11" font-weight="bold" text-anchor="middle">CRISTAL X1</text>
+              <text x="120" y="349" fill="#FFFFFF" font-family="Courier New, monospace" font-size="11" text-anchor="middle">6.5 MHz</text>
+            </g>
+
+            <!-- Teclado de Membrana 8x5 -->
+            <g class="chip-node" data-chip="keyboard" id="node-keyboard">
+              <rect class="chip-body" x="155" y="400" width="140" height="65" rx="4" />
+              <text x="225" y="422" fill="#4DA6FF" font-family="Courier New, monospace" font-size="11" font-weight="bold" text-anchor="middle">TECLADO 8×5</text>
+              <text x="225" y="438" fill="#FFFFFF" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">Matriz Membrana</text>
+              <text x="225" y="453" fill="#AAAAAA" font-family="Courier New, monospace" font-size="9" text-anchor="middle">A8–A15 → Puerto $FE</text>
+            </g>
+
+            <!-- Modulador RF / TV -->
+            <g class="chip-node" data-chip="video" id="node-video">
+              <rect class="chip-body" x="605" y="285" width="160" height="65" rx="4" />
+              <text x="685" y="307" fill="#00FF88" font-family="Courier New, monospace" font-size="11" font-weight="bold" text-anchor="middle">MODULADOR RF / TV</text>
+              <text x="685" y="324" fill="#FFFFFF" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">Vídeo Compuesto B/N</text>
+              <text x="685" y="339" fill="#AAAAAA" font-family="Courier New, monospace" font-size="9" text-anchor="middle">Canal 36 UHF (PAL)</text>
+            </g>
+
+            <!-- Interfaz Cassette EAR/MIC -->
+            <g class="chip-node" data-chip="tape" id="node-tape">
+              <rect class="chip-body" x="605" y="395" width="160" height="65" rx="4" />
+              <text x="685" y="417" fill="#00FF88" font-family="Courier New, monospace" font-size="11" font-weight="bold" text-anchor="middle">CASSETTE (EAR/MIC)</text>
+              <text x="685" y="434" fill="#FFFFFF" font-family="Courier New, monospace" font-size="9.5" text-anchor="middle">300 baudios · Pulsos</text>
+              <text x="685" y="449" fill="#AAAAAA" font-family="Courier New, monospace" font-size="9" text-anchor="middle">LOAD "" / SAVE ""</text>
+            </g>
+
+            <!-- Capa dinámica donde JS dibuja los pulsos luminosos -->
+            <g id="pulse-layer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Panel lateral -->
+      <aside class="side-panel">
+        <!-- Mini Pantalla CRT Simulada + Fase actual -->
+        <div class="card">
+          <h2 class="card-title">Salida TV CRT Simulada</h2>
+          <div class="crt-bezel">
+            <canvas id="crt-canvas" width="256" height="160"></canvas>
+          </div>
+          <div class="crt-label">
+            <span id="crt-status">SYNC: 50 Hz PAL</span>
+            <span id="crt-cpu-load">CPU: ~25%</span>
+          </div>
+
+          <div class="phase-box">
+            <div class="phase-label">Fase del ciclo actual:</div>
+            <div class="phase-text" id="phase-text">Iniciando simulación...</div>
+            <div class="log-list" id="log-list"></div>
+          </div>
+        </div>
+
+        <!-- Inspector de componentes -->
+        <div class="card">
+          <h2 class="card-title blue">Inspector de Hardware</h2>
+          <div id="inspector-content">
+            <!-- Rellenado dinámicamente por JS -->
+          </div>
+          <div class="inspector-hint">Haz clic o pasa el ratón por cualquier chip del diagrama para inspeccionarlo.</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer-note">
+      <span>ZX81 Resources · Simulación educativa del hardware Sinclair ZX81 (1981)</span>
+      <span>100% HTML5 + SVG + Canvas sin librerías externas</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ===================================================================
+      // 1. DATOS TÉCNICOS DE CADA BLOQUE PARA EL PANEL DE INSPECCIÓN
+      // ===================================================================
+      const CHIP_INFO = {
+        cpu: {
+          name: 'CPU Z80A (IC2)',
+          tag: 'Microprocesador 8 bits',
+          desc: 'Ejecuta el intérprete BASIC y el código máquina del usuario. En el ZX81, el Z80A realiza un doble papel ingenioso: en modo SLOW también ayuda a generar la señal de vídeo recorriendo el archivo de pantalla (D-FILE).',
+          specs: [
+            ['Frecuencia', '3.25 MHz (reloj ÷ 2)'],
+            ['Bus Direcciones', 'A0–A15 (64 KB máx.)'],
+            ['Bus Datos', 'D0–D7 bidireccional'],
+            ['Control clave', '/MREQ, /IORQ, /RD, /WR, /M1, /NMI, /WAIT']
+          ]
+        },
+        ula: {
+          name: 'ULA Ferranti 2C210E (IC1)',
+          tag: 'Chip a medida',
+          desc: 'Reemplaza a 18 circuitos integrados estándar. Divide el reloj de 6.5 MHz, genera las interrupciones /NMI para el vídeo, aplica el "truco NOP" interceptando el bus de datos cuando se lee el D-FILE, lee el teclado y gestiona la cinta.',
+          specs: [
+            ['Función vídeo', 'Lee ROM font y envía píxeles a RF'],
+            ['Truco NOP', 'Bit 6=0 en D-FILE → fuerza opcode $00 (NOP)'],
+            ['Puerto I/O', '$FE (lectura teclado/EAR, sync)'],
+            ['Temporización', '/NMI cada 64 µs (línea horizontal)']
+          ]
+        },
+        rom: {
+          name: 'ROM 8 KB (IC3)',
+          tag: 'Memoria solo lectura',
+          desc: 'Almacena el sistema operativo y el intérprete Sinclair BASIC de 8 KB. Al final de la ROM ($1E00–$1FFF) reside la tabla de patrones de los 64 caracteres (8×8 píxeles) usada por la ULA durante el refresco de pantalla.',
+          specs: [
+            ['Mapa', '$0000 – $1FFF (8192 bytes)'],
+            ['Juego caracteres', '$1E00 – $1FFF (512 bytes)'],
+            ['Rutina D-FILE', 'Invocada vía /NMI en modo SLOW'],
+            ['Idioma', 'Sinclair BASIC (por tokens)']
+          ]
+        },
+        ram: {
+          name: 'RAM 1 KB / 16 KB (IC4)',
+          tag: 'Memoria lectura/escritura',
+          desc: 'Incluye 1 KB interno (un chip 4118 o dos 2114), ampliable hasta 16 KB mediante el cartucho trasero. Guarda las variables del sistema, el programa BASIC y el D-FILE (el texto que se muestra en la TV).',
+          specs: [
+            ['Mapa interno', '$4000 – $43FF (1024 bytes)'],
+            ['Ampliada 16K', '$4000 – $7FFF'],
+            ['D-FILE', 'Archivo de pantalla (32×24 máx.)'],
+            ['Truco RAM', 'En 1K se comprime para ahorrar bytes']
+          ]
+        },
+        clock: {
+          name: 'Cristal de Cuarzo X1',
+          tag: 'Reloj Maestro',
+          desc: 'Oscilador de referencia que proporciona una frecuencia estable de 6.5 MHz a la ULA. La ULA la usa directamente para el reloj de píxeles de vídeo y la divide entre 2 para alimentar al Z80A a 3.25 MHz.',
+          specs: [
+            ['Frecuencia base', '6.5 MHz'],
+            ['Reloj píxel', '6.5 MHz (resolución 256×192)'],
+            ['Reloj CPU', '3.25 MHz (6.5 ÷ 2)']
+          ]
+        },
+        keyboard: {
+          name: 'Teclado de Membrana 8×5',
+          tag: 'Entrada de usuario',
+          desc: 'Matriz pasiva de 40 teclas sin diodos. La CPU selecciona una fila poniendo un cero en una de las líneas altas del bus de direcciones (A8–A15) y lee las 5 columnas (KD0–KD4) a través de la ULA en el puerto $FE.',
+          specs: [
+            ['Organización', '8 filas × 5 columnas = 40 teclas'],
+            ['Escaneo', 'Líneas A8–A15 (activo a nivel bajo)'],
+            ['Lectura', 'IN A, ($FE) → bits D0–D4']
+          ]
+        },
+        video: {
+          name: 'Modulador RF / Salida TV',
+          tag: 'Salida de vídeo',
+          desc: 'Convierte la señal de vídeo compuesto monocromo (luminancia y sincronismos H/V) generada por la ULA en una señal de radiofrecuencia UHF sintonizable en un televisor analógico.',
+          specs: [
+            ['Tipo señal', 'Compuesto B/N (sin color ni sonido)'],
+            ['Estándar', 'PAL 50 Hz (canal 36 UHF)'],
+            ['Resolución', '32×24 caracteres / 64×48 PLOT']
+          ]
+        },
+        tape: {
+          name: 'Interfaz de Cassette',
+          tag: 'Almacenamiento externo',
+          desc: 'Permite guardar (SAVE) y cargar (LOAD) programas mediante tonos de audio. En la carga, los pulsos del magnetofón entran por el conector EAR hacia la ULA, que los digitaliza para que el Z80A los reconstruya y almacene en RAM.',
+          specs: [
+            ['Velocidad', '~300 baudios'],
+            ['Entrada', 'Jack EAR (magnetofón → ULA)'],
+            ['Salida', 'Jack MIC (ULA → magnetofón)'],
+            ['Codificación', 'Pulsos cortos (0) y largos (1)']
+          ]
+        }
+      };
+
+      // ===================================================================
+      // 2. DEFINICIÓN DE MODOS Y SECUENCIA DE PASOS ANIMADOS
+      // ===================================================================
+      const MODES = {
+        slow: {
+          badge: 'MODO: SLOW',
+          crtStatus: 'SYNC: 50 Hz PAL (ESTABLE)',
+          cpuLoad: 'CPU: ~25% · VÍDEO: ~75%',
+          steps: [
+            {
+              phase: '1. ULA envía /NMI (cada 64 µs)',
+              activeNode: 'ula',
+              pulses: [{ path: 'path-nmi', color: '#FF2A2A', dir: 1, size: 5 }]
+            },
+            {
+              phase: '2. Z80A salta al D-FILE en RAM',
+              activeNode: 'cpu',
+              pulses: [
+                { path: 'path-cpu-addr', color: '#1E78FF', dir: 1 },
+                { path: 'path-addr-bus', color: '#1E78FF', dir: 1 },
+                { path: 'path-ram-addr', color: '#1E78FF', dir: -1 }
+              ]
+            },
+            {
+              phase: '3. Ejecutando D-FILE (Truco NOP en ULA)',
+              activeNode: 'ula',
+              pulses: [
+                { path: 'path-ram-data', color: '#FFD93D', dir: 1 },
+                { path: 'path-data-bus', color: '#FFD93D', dir: -1 },
+                { path: 'path-ula-data', color: '#FFD93D', dir: 1 },
+                { path: 'path-cpu-data', color: '#FFD93D', dir: -1 }
+              ]
+            },
+            {
+              phase: '4. ULA lee patrón de carácter en ROM ($1E00)',
+              activeNode: 'rom',
+              pulses: [
+                { path: 'path-ula-addr', color: '#1E78FF', dir: -1 },
+                { path: 'path-rom-addr', color: '#1E78FF', dir: -1 },
+                { path: 'path-rom-data', color: '#FFD93D', dir: 1 },
+                { path: 'path-ula-data', color: '#FFD93D', dir: 1 }
+              ]
+            },
+            {
+              phase: '5. Generando señal Vídeo + Sync hacia TV',
+              activeNode: 'video',
+              pulses: [
+                { path: 'path-xtal-ula', color: '#C084FC', dir: 1 },
+                { path: 'path-ula-video', color: '#00FF88', dir: 1, size: 5.5 }
+              ]
+            }
+          ]
+        },
+        fast: {
+          badge: 'MODO: FAST',
+          crtStatus: 'SIN SEÑAL / PANTALLA NEGRA',
+          cpuLoad: 'CPU: 100% (MÁX. VELOCIDAD)',
+          steps: [
+            {
+              phase: '1. /NMI desactivado — Sin vídeo',
+              activeNode: 'cpu',
+              pulses: [
+                { path: 'path-xtal-ula', color: '#C084FC', dir: 1 },
+                { path: 'path-ula-clk-cpu', color: '#C084FC', dir: 1 }
+              ]
+            },
+            {
+              phase: '2. Fetch Opcode desde ROM (BASIC)',
+              activeNode: 'rom',
+              pulses: [
+                { path: 'path-cpu-addr', color: '#1E78FF', dir: 1 },
+                { path: 'path-rom-addr', color: '#1E78FF', dir: -1 },
+                { path: 'path-rom-ctrl', color: '#FF2A2A', dir: -1 }
+              ]
+            },
+            {
+              phase: '3. Datos de ROM → Z80A sin interrupciones',
+              activeNode: 'cpu',
+              pulses: [
+                { path: 'path-rom-data', color: '#FFD93D', dir: 1 },
+                { path: 'path-cpu-data', color: '#FFD93D', dir: -1 }
+              ]
+            },
+            {
+              phase: '4. Lectura/Escritura de variables en RAM',
+              activeNode: 'ram',
+              pulses: [
+                { path: 'path-cpu-addr', color: '#1E78FF', dir: 1 },
+                { path: 'path-ram-addr', color: '#1E78FF', dir: -1 },
+                { path: 'path-cpu-data', color: '#FFD93D', dir: 1 },
+                { path: 'path-ram-data', color: '#FFD93D', dir: -1 },
+                { path: 'path-ram-ctrl', color: '#FF2A2A', dir: -1 }
+              ]
+            }
+          ]
+        },
+        keyboard: {
+          badge: 'MODO: TECLADO ($FE)',
+          crtStatus: 'SYNC: ESCANEANDO TECLAS',
+          cpuLoad: 'I/O: IN A, ($FE)',
+          steps: [
+            {
+              phase: '1. Z80A emite dirección fila en A8–A15',
+              activeNode: 'cpu',
+              pulses: [
+                { path: 'path-cpu-addr', color: '#1E78FF', dir: 1 },
+                { path: 'path-cpu-ctrl', color: '#FF2A2A', dir: 1 }
+              ]
+            },
+            {
+              phase: '2. Pulso viaja a matriz de membrana 8×5',
+              activeNode: 'keyboard',
+              pulses: [
+                { path: 'path-addr-kbd', color: '#1E78FF', dir: 1, size: 5 }
+              ]
+            },
+            {
+              phase: '3. Tecla pulsada retorna 5 bits (KD0–KD4)',
+              activeNode: 'ula',
+              pulses: [
+                { path: 'path-kbd-ula', color: '#FFD93D', dir: 1, size: 5 }
+              ]
+            },
+            {
+              phase: '4. ULA entrega el byte al Z80A por D0–D4',
+              activeNode: 'cpu',
+              pulses: [
+                { path: 'path-ula-data', color: '#FFD93D', dir: -1 },
+                { path: 'path-data-bus', color: '#FFD93D', dir: -1 },
+                { path: 'path-cpu-data', color: '#FFD93D', dir: -1 }
+              ]
+            }
+          ]
+        },
+        tape: {
+          badge: 'MODO: LOAD ""',
+          crtStatus: 'BARRAS DE CARGA (EAR)',
+          cpuLoad: 'CARGANDO BYTES A RAM',
+          steps: [
+            {
+              phase: '1. Pulsos de audio entran por jack EAR',
+              activeNode: 'tape',
+              pulses: [
+                { path: 'path-tape-ula', color: '#00FF88', dir: 1, size: 5.5 }
+              ]
+            },
+            {
+              phase: '2. ULA digitaliza pulsos y genera franjas TV',
+              activeNode: 'ula',
+              pulses: [
+                { path: 'path-ula-video', color: '#00FF88', dir: 1, size: 5 }
+              ]
+            },
+            {
+              phase: '3. Z80A lee bit EAR por puerto $FE',
+              activeNode: 'cpu',
+              pulses: [
+                { path: 'path-ula-data', color: '#FFD93D', dir: -1 },
+                { path: 'path-cpu-data', color: '#FFD93D', dir: -1 },
+                { path: 'path-ula-ctrl', color: '#FF2A2A', dir: -1 }
+              ]
+            },
+            {
+              phase: '4. Byte reconstruido se guarda en RAM',
+              activeNode: 'ram',
+              pulses: [
+                { path: 'path-cpu-data', color: '#FFD93D', dir: 1 },
+                { path: 'path-data-bus', color: '#FFD93D', dir: 1 },
+                { path: 'path-ram-data', color: '#FFD93D', dir: -1 },
+                { path: 'path-ram-ctrl', color: '#FF2A2A', dir: -1 }
+              ]
+            }
+          ]
+        }
+      };
+
+      // ===================================================================
+      // 3. REFERENCIAS DOM Y ESTADO GLOBAL
+      // ===================================================================
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const pulseLayer = document.getElementById('pulse-layer');
+      const phaseText = document.getElementById('phase-text');
+      const logList = document.getElementById('log-list');
+      const activeModeBadge = document.getElementById('active-mode-badge');
+      const crtStatus = document.getElementById('crt-status');
+      const crtCpuLoad = document.getElementById('crt-cpu-load');
+      const inspectorContent = document.getElementById('inspector-content');
+      const playPauseBtn = document.getElementById('play-pause-btn');
+      const speedSlider = document.getElementById('speed-slider');
+      const speedValue = document.getElementById('speed-value');
+      const crtCanvas = document.getElementById('crt-canvas');
+      const crtCtx = crtCanvas.getContext('2d');
+
+      let currentMode = 'slow';
+      let isPlaying = true;
+      let speedMultiplier = 1.0;
+      let stepIndex = 0;
+      let stepTimer = 0;
+      let activePulses = [];
+      let logHistory = [];
+      let lastFrameTime = performance.now();
+      let crtTime = 0;
+
+      // ===================================================================
+      // 4. INSPECTOR DE HARDWARE
+      // ===================================================================
+      function renderInspector(chipId) {
+        const info = CHIP_INFO[chipId];
+        if (!info) return;
+
+        document.querySelectorAll('.chip-node').forEach(node => {
+          node.classList.toggle('selected', node.dataset.chip === chipId);
+        });
+
+        const rows = info.specs
+          .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
+          .join('');
+
+        inspectorContent.innerHTML = `
+          <div class="inspector-name">${info.name}</div>
+          <div class="inspector-tag">${info.tag}</div>
+          <p class="inspector-desc">${info.desc}</p>
+          <table class="inspector-specs">${rows}</table>
+        `;
+      }
+
+      document.querySelectorAll('.chip-node').forEach(node => {
+        const id = node.dataset.chip;
+        node.addEventListener('click', () => renderInspector(id));
+        node.addEventListener('mouseenter', () => renderInspector(id));
+      });
+
+      // ===================================================================
+      // 5. GESTIÓN DE MODOS Y CONTROLES
+      // ===================================================================
+      function setMode(modeKey) {
+        if (!MODES[modeKey]) return;
+        currentMode = modeKey;
+        stepIndex = 0;
+        stepTimer = 0;
+        activePulses = [];
+        while (pulseLayer.firstChild) {
+          pulseLayer.removeChild(pulseLayer.firstChild);
+        }
+
+        const mode = MODES[modeKey];
+        activeModeBadge.textContent = mode.badge;
+        crtStatus.textContent = mode.crtStatus;
+        crtCpuLoad.textContent = mode.cpuLoad;
+
+        document.querySelectorAll('#mode-buttons .ctrl-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === modeKey);
+        });
+
+        pushLog(`>> Cambio a ${mode.badge}`);
+        triggerStep(mode.steps[0]);
+      }
+
+      document.querySelectorAll('#mode-buttons .ctrl-btn').forEach(btn => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playPauseBtn.textContent = isPlaying ? '⏸ Pausa' : '▶ Play';
+        playPauseBtn.classList.toggle('paused', !isPlaying);
+      });
+
+      speedSlider.addEventListener('input', () => {
+        speedMultiplier = parseFloat(speedSlider.value);
+        speedValue.textContent = speedMultiplier.toFixed(1) + 'x';
+      });
+
+      function pushLog(msg) {
+        phaseText.textContent = msg;
+        logHistory.unshift(msg);
+        if (logHistory.length > 4) logHistory.pop();
+        logList.innerHTML = logHistory
+          .map((line, i) => `<div class="log-line ${i === 0 ? 'latest' : ''}">${line}</div>`)
+          .join('');
+      }
+
+      // ===================================================================
+      // 6. MOTOR DE PULSOS SVG
+      // ===================================================================
+      function spawnPulse(cfg) {
+        const pathEl = document.getElementById(cfg.path);
+        if (!pathEl) return;
+        const length = pathEl.getTotalLength();
+        const circle = document.createElementNS(svgNS, 'circle');
+        const radius = cfg.size || 4.2;
+        circle.setAttribute('r', radius);
+        circle.setAttribute('fill', cfg.color);
+        circle.setAttribute('style', `filter: drop-shadow(0 0 5px ${cfg.color});`);
+        pulseLayer.appendChild(circle);
+
+        activePulses.push({
+          el: circle,
+          path: pathEl,
+          length,
+          dir: cfg.dir || 1,
+          progress: 0,
+          duration: 0.72
+        });
+      }
+
+      function triggerStep(step) {
+        pushLog(step.phase);
+
+        document.querySelectorAll('.chip-node').forEach(n => n.classList.remove('active-pulse'));
+        const activeEl = document.getElementById('node-' + step.activeNode);
+        if (activeEl) activeEl.classList.add('active-pulse');
+
+        step.pulses.forEach(spawnPulse);
+      }
+
+      function updatePulses(dt) {
+        for (let i = activePulses.length - 1; i >= 0; i--) {
+          const p = activePulses[i];
+          p.progress += (dt * speedMultiplier) / p.duration;
+          if (p.progress >= 1) {
+            p.el.remove();
+            activePulses.splice(i, 1);
+            continue;
+          }
+          const t = p.dir === 1 ? p.progress : 1 - p.progress;
+          const pt = p.path.getPointAtLength(t * p.length);
+          p.el.setAttribute('cx', pt.x);
+          p.el.setAttribute('cy', pt.y);
+        }
+      }
+
+      // ===================================================================
+      // 7. SIMULACIÓN DE PANTALLA TV CRT (CANVAS)
+      // ===================================================================
+      function drawCRT(dt) {
+        if (isPlaying) crtTime += dt * speedMultiplier;
+        const w = crtCanvas.width;
+        const h = crtCanvas.height;
+
+        crtCtx.fillStyle = '#080808';
+        crtCtx.fillRect(0, 0, w, h);
+
+        if (currentMode === 'slow' || currentMode === 'keyboard') {
+          // Fondo blanco estilo pantalla ZX81
+          crtCtx.fillStyle = '#DCDCDC';
+          crtCtx.fillRect(10, 10, w - 20, h - 20);
+
+          crtCtx.fillStyle = '#111111';
+          crtCtx.font = 'bold 12px "Courier New", monospace';
+          crtCtx.fillText('10 PRINT "ZX81 OK"', 20, 34);
+          crtCtx.fillText('20 GOTO 10', 20, 52);
+
+          if (currentMode === 'keyboard') {
+            crtCtx.fillText('KEY: [LOAD ""]', 20, 84);
+          }
+
+          // Cursor inverso [K] parpadeante
+          const blink = Math.floor(crtTime * 2) % 2 === 0;
+          if (blink) {
+            crtCtx.fillStyle = '#000000';
+            crtCtx.fillRect(20, 118, 12, 14);
+            crtCtx.fillStyle = '#FFFFFF';
+            crtCtx.fillText('K', 22, 129);
+          }
+
+          // Barra sutil de barrido horizontal
+          const scanY = 10 + ((crtTime * 90) % (h - 20));
+          crtCtx.fillStyle = 'rgba(0,0,0,0.08)';
+          crtCtx.fillRect(10, scanY, w - 20, 6);
+        } else if (currentMode === 'fast') {
+          // Pantalla apagada / sin señal con parpadeo leve
+          const flicker = Math.sin(crtTime * 40) > 0.65 ? '#181818' : '#050505';
+          crtCtx.fillStyle = flicker;
+          crtCtx.fillRect(0, 0, w, h);
+
+          crtCtx.fillStyle = '#EE0000';
+          crtCtx.font = 'bold 11px "Courier New", monospace';
+          crtCtx.textAlign = 'center';
+          crtCtx.fillText('SIN SEÑAL DE VÍDEO', w / 2, h / 2 - 4);
+          crtCtx.fillStyle = '#888888';
+          crtCtx.font = '10px "Courier New", monospace';
+          crtCtx.fillText('CPU AL 100% (FAST)', w / 2, h / 2 + 14);
+          crtCtx.textAlign = 'left';
+        } else if (currentMode === 'tape') {
+          // Barras horizontales características de carga ZX81
+          for (let y = 0; y < h; y += 6) {
+            const stripe = Math.sin((y * 0.25) + crtTime * 18) > 0;
+            crtCtx.fillStyle = stripe ? '#E5E5E5' : '#1A1A1A';
+            crtCtx.fillRect(0, y, w, 4);
+          }
+          crtCtx.fillStyle = 'rgba(0,0,0,0.65)';
+          crtCtx.fillRect(48, h / 2 - 14, w - 96, 28);
+          crtCtx.fillStyle = '#00FF88';
+          crtCtx.font = 'bold 12px "Courier New", monospace';
+          crtCtx.textAlign = 'center';
+          crtCtx.fillText('LOAD "" EAR...', w / 2, h / 2 + 4);
+          crtCtx.textAlign = 'left';
+        }
+
+        // Scanlines CRT suaves
+        crtCtx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+        for (let y = 0; y < h; y += 3) {
+          crtCtx.fillRect(0, y, w, 1);
+        }
+      }
+
+      // ===================================================================
+      // 8. BUCLE PRINCIPAL DE ANIMACIÓN
+      // ===================================================================
+      function loop(now) {
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+        lastFrameTime = now;
+
+        if (isPlaying) {
+          const mode = MODES[currentMode];
+          stepTimer += dt * speedMultiplier;
+          if (stepTimer >= 0.9) {
+            stepTimer = 0;
+            stepIndex = (stepIndex + 1) % mode.steps.length;
+            triggerStep(mode.steps[stepIndex]);
+          }
+          updatePulses(dt);
+        }
+
+        drawCRT(dt);
+        requestAnimationFrame(loop);
+      }
+
+      // Inicialización
+      window.addEventListener('load', () => {
+        renderInspector('cpu');
+        setMode('slow');
+        requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+</body>
+</html>

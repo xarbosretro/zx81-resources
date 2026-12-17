@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulaciones Interactivas - ZX81 Resources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <style type="text/css">
+    /* =====================================================================
+       ESTILO SINCLAIR ZX81 RESOURCE CENTRE (SIMPLIFICADO / FUENTE ZX81)
+       ===================================================================== */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #000000;
+      color: #E8E8E8;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      image-rendering: pixelated;
+    }
+
+    /* CONTENEDOR PRINCIPAL FIJO AL VIEWPORT PARA SCROLL INTERNO */
+    .marco-principal {
+      display: flex;
+      flex-direction: column;
+      width: 980px;
+      max-width: 100%;
+      height: 100vh;
+      margin: 0 auto;
+      padding: 12px 12px 0 12px;
+      box-sizing: border-box;
+      background-color: #000000;
+    }
+
+    .cabecera-zx81,
+    .barra-menu {
+      flex-shrink: 0;
+    }
+
+    .zona-contenido {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .col-izquierda {
+      width: 210px;
+      flex-shrink: 0;
+      padding: 10px;
+      border-right: 1px solid #2A2A2A;
+      background-color: #000000;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+    .col-izquierda.inicio {
+      width: 220px;
+    }
+
+    .col-derecha {
+      width: 230px;
+      flex-shrink: 0;
+      padding: 10px;
+      border-left: 1px solid #2A2A2A;
+      background-color: #000000;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .col-central {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      background-color: #000000;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+      scrollbar-width: auto;
+      scrollbar-color: #888888 #141414;
+    }
+    .col-central.inicio {
+      padding: 10px;
+    }
+
+    /* BARRA DE DESPLAZAMIENTO SIEMPRE VISIBLE Y ARRASTRABLE EN EL BORDE DERECHO DE LA COLUMNA CENTRAL */
+    .col-central::-webkit-scrollbar {
+      width: 12px;
+      display: block;
+    }
+    .col-central::-webkit-scrollbar-track {
+      background: #141414;
+      border-left: 1px solid #333333;
+      border-right: 1px solid #333333;
+    }
+    .col-central::-webkit-scrollbar-thumb {
+      background: #777777;
+      border: 2px solid #141414;
+      min-height: 40px;
+    }
+    .col-central::-webkit-scrollbar-thumb:hover {
+      background: #EE0000;
+    }
+    .col-central::-webkit-scrollbar-thumb:active {
+      background: #FF2222;
+    }
+    .col-central::-webkit-scrollbar-button {
+      display: block;
+      height: 12px;
+      background-color: #222222;
+      border: 1px solid #333333;
+    }
+
+    .col-izquierda::-webkit-scrollbar,
+    .col-derecha::-webkit-scrollbar {
+      width: 6px;
+    }
+    .col-izquierda::-webkit-scrollbar-track,
+    .col-derecha::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    .col-izquierda::-webkit-scrollbar-thumb,
+    .col-derecha::-webkit-scrollbar-thumb {
+      background: #333333;
+    }
+    .col-izquierda::-webkit-scrollbar-thumb:hover,
+    .col-derecha::-webkit-scrollbar-thumb:hover {
+      background: #EE0000;
+    }
+
+    a:link {
+      color: #4DA6FF;
+      text-decoration: underline;
+    }
+    a:visited {
+      color: #3385FF;
+      text-decoration: underline;
+    }
+    a:hover {
+      color: #FFFFFF;
+      background-color: #CC0000;
+      text-decoration: none;
+    }
+
+    /* CABECERA CON LOGOTIPO OFICIAL SINCLAIR ZX81 */
+    .cabecera-zx81 {
+      background-color: #000000;
+      color: #FFFFFF;
+      padding: 14px 12px 12px 12px;
+      border-bottom: 2px solid #EE0000;
+    }
+    .logo-img-cabecera {
+      display: block;
+      height: 64px;
+      width: auto;
+      image-rendering: pixelated;
+    }
+    .subtitulo-cabecera {
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 12px;
+      color: #1E78FF;
+      letter-spacing: 0.5px;
+      margin-top: 6px;
+    }
+    .franja-rainbow {
+      display: none;
+    }
+
+    /* MENÚ SUPERIOR LIMPIO */
+    .barra-menu {
+      background-color: #000000;
+      border-bottom: 1px solid #444444;
+      padding: 9px 6px;
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 11px;
+      text-align: center;
+      color: #444444;
+    }
+    .barra-menu a {
+      color: #E8E8E8;
+      text-decoration: none;
+      padding: 3px 6px;
+    }
+    .barra-menu a:hover {
+      background-color: transparent;
+      color: #1E78FF;
+    }
+    .barra-menu a.activo {
+      background-color: transparent;
+      color: #FF0000;
+      font-weight: bold;
+      border-bottom: 2px solid #EE0000;
+    }
+
+    /* SECCIONES SIMPLIFICADAS (SIN CAJAS NI MARCOS REDUNDANTES) */
+    .caja-seccion {
+      margin-bottom: 20px;
+      background-color: transparent;
+    }
+
+    /* TÍTULOS DE SECCIÓN CON TIPOGRAFÍA ESTILO ZX81 ORIGINAL (8x8 PIXELES) */
+    .titulo-seccion,
+    .titulo-seccion-rojo,
+    .ficha-programa h3 {
+      font-family: 'Silkscreen', 'VT323', "Courier New", monospace;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      padding: 4px 0 5px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #EE0000;
+      margin: 0 0 8px 0;
+      background-color: transparent;
+    }
+    .titulo-seccion {
+      color: #1E78FF;
+    }
+    .titulo-seccion-rojo {
+      color: #FF0000;
+    }
+    .titulo-seccion a, .titulo-seccion-rojo a {
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      color: #CCCCCC !important;
+      float: right;
+      text-decoration: none;
+    }
+    .titulo-seccion a:hover, .titulo-seccion-rojo a:hover {
+      color: #FF0000 !important;
+      background-color: transparent !important;
+    }
+
+    .contenido-caja {
+      padding: 2px 0;
+      line-height: 1.55;
+      color: #E0E0E0;
+    }
+
+    ul.lista-links {
+      margin: 4px 0 4px 16px;
+      padding: 0;
+    }
+    ul.lista-links li {
+      margin-bottom: 9px;
+      color: #CCCCCC;
+    }
+    ul.lista-links li strong {
+      color: #1E78FF;
+    }
+    ul.lista-links li a strong {
+      color: #4DA6FF;
+    }
+    ul.lista-links li a:hover strong {
+      color: #FFFFFF;
+    }
+
+    .pie-pagina {
+      flex-shrink: 0;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0;
+      background-color: #000000;
+      color: #AAAAAA;
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      text-align: center;
+      padding: 10px 10px;
+      border-top: 2px solid #EE0000;
+    }
+    .pie-pagina strong {
+      color: #FF0000;
+    }
+    .pie-pagina a {
+      color: #1E78FF;
+    }
+  
+    /* =====================================================================
+       SOLO MÓVIL (<= 768px) — NO ALTERA EN NADA LA VISTA EN PC
+       ===================================================================== */
+    @media (max-width: 768px) {
+      html, body {
+        height: auto !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .marco-principal {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        padding: 8px !important;
+        overflow: visible !important;
+      }
+
+      .cabecera-zx81 {
+        padding: 10px 6px !important;
+        text-align: center !important;
+      }
+      .logo-img-cabecera {
+        height: auto !important;
+        max-height: 52px !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+      }
+      .subtitulo-cabecera {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+      }
+
+      .barra-menu {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 6px 4px !important;
+        padding: 8px 4px !important;
+        font-size: 11px !important;
+      }
+      .barra-menu a {
+        display: inline-block !important;
+        padding: 5px 7px !important;
+        border: 1px solid #2A2A2A;
+        background-color: #0B0B0B;
+      }
+
+      .zona-contenido {
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: visible !important;
+        flex: none !important;
+        min-height: 0 !important;
+      }
+
+      .col-central {
+        order: 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+        padding: 10px 4px !important;
+      }
+
+      .col-izquierda,
+      .col-izquierda.inicio {
+        order: 2 !important;
+        width: 100% !important;
+        border-right: none !important;
+        border-top: 1px solid #2A2A2A !important;
+        overflow: visible !important;
+        padding: 10px 4px !important;
+      }
+
+      .col-derecha {
+        order: 3 !important;
+        width: 100% !important;
+        border-left: none !important;
+        border-top: 1px solid #2A2A2A !important;
+        overflow: visible !important;
+        padding: 10px 4px !important;
+      }
+
+      img, video, iframe {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+
+      table {
+        max-width: 100% !important;
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="marco-principal">
+  <!-- CABECERA OFICIAL CON LOGO SINCLAIR ZX81 -->
+  <header class="cabecera-zx81">
+    <table width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td valign="middle">
+          <a href="index.html" style="text-decoration:none; background:transparent;">
+            <img src="img/logo-sinclair-zx81.png" alt="Sinclair ZX81" class="logo-img-cabecera">
+          </a>
+          <div class="subtitulo-cabecera">LA WEB DE LOS USUARIOS DEL ZX81 · ARQUEOLOGÍA INFORMÁTICA SINCLAIR</div>
+        </td>
+        <td align="right" valign="bottom" style="font-family:'Courier New', monospace; font-size:11px; color:#CCCCCC;">
+          © 1981 SINCLAIR RESEARCH LTD.<br>
+          WEBMASTER: XAVIER ARBÓS (DESDE 2005)
+        </td>
+      </tr>
+    </table>
+  </header>
+
+  <!-- BARRA DE MENU PRINCIPAL -->
+  <nav class="barra-menu">
+    <a href="index.html">Inicio</a> | <a href="novedades.html">Novedades</a> | <a href="fotogaleria.html">Fotogalería</a> | <a href="magazines.html">Magazines / Revistas</a> | <a href="load.html">LOAD ""</a> | <a href="software.html">Software recuperado</a> | <a href="documentacion.html">Documentación</a> | <a href="tiendas.html">Tiendas</a> | <a href="libros.html">Libros</a> | <a href="articulos.html">Artículos</a> | <a href="simulaciones.html" class="activo">Simulaciones</a> | <a href="forums.html">Forums</a> | <a href="emuladores.html">Emuladores</a> | <a href="contactar.html">Contactar</a>
+  </nav>
+
+  <!-- CONTENIDO DE LA PAGINA -->
+  <div class="zona-contenido">
+    <!-- COLUMNA IZQUIERDA -->
+    <aside class="col-izquierda">
+      <div class="caja-seccion" style="text-align:center;">
+        <div class="titulo-seccion">La Mascota ZX81</div>
+        <div class="contenido-caja">
+          <img src="img/genzx.gif" alt="Mascota Sinclair ZX81" width="150" style="border:1px solid #444444; background:#000000; padding:3px;"><br>
+          <span style="font-size:9px; color:#AAAAAA;">Sinclair ZX81 (1981) · 1K RAM</span>
+        </div>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion">Secciones de la Web</div>
+        <div class="contenido-caja" style="padding:6px 8px;">
+          <ul class="lista-links" style="margin-left:14px;">
+            <li><a href="index.html"><strong>Portada / Índice General</strong></a></li>
+            <li><a href="novedades.html">Novedades y Archivo</a></li>
+            <li><a href="fotogaleria.html">Fotogalería &amp; Prototipos</a></li>
+            <li><a href="magazines.html">Magazines / Revistas</a></li>
+            <li><a href="load.html">LOAD "" (Descargas)</a></li>
+            <li><a href="software.html">Software Recuperado (.P)</a></li>
+            <li><a href="documentacion.html">Documentación</a></li>
+            <li><a href="tiendas.html">Tiendas &amp; Hardware</a></li>
+            <li><a href="libros.html">Libros y Manuales</a></li>
+            <li><a href="manual-zx81.html"><strong>Manual ZX81 BASIC (Online)</strong></a></li>
+            <li><a href="articulos.html">Artículos Técnicos</a></li>
+            <li><a href="forums.html">Forums y Comunidad</a></li>
+            <li><a href="emuladores.html">Emuladores ZX81</a></li>
+            <li><a href="contactar.html">Contactar</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ZONA PRINCIPAL CON SCROLL -->
+    <main class="col-central">
+      <div style="margin-bottom:8px; font-size:10px; color:#AAAAAA;">
+        Estás en: <a href="index.html">Inicio</a> » <strong>Simulaciones</strong>
+      </div>
+
+      <div class="caja-seccion">
+        <div class="titulo-seccion-rojo">Simulaciones Interactivas del Sinclair ZX81</div>
+        <div class="contenido-caja">
+          <p style="margin-top:0;">Bienvenido a la sección de <strong>Simulaciones</strong>, un espacio dedicado a <strong>representaciones gráficas dinámicas e ilustrativas</strong> diseñadas para mostrar de forma visual e interactiva el funcionamiento interno del Sinclair ZX81 directamente en tu navegador, sin necesidad de instalar programas externos.</p>
+
+          <div class="ficha-programa" id="sim-circuito-zx81">
+            <h3><span class="estrella-destacado" title="Destacado">&#9733;</span> <span class="etiqueta-estado">TOP 10</span> CIRCUITO INTERNO DEL ZX81 (CPU Z80A + ULA 2C210E)</h3>
+            <p style="margin-top:0;">Diagrama esquemático en SVG animado en tiempo real que ilustra la arquitectura completa del ordenador de 1981: CPU <strong>Z80A</strong>, chip <strong>ULA Ferranti 2C210E</strong>, ROM de 8 KB, RAM de 1/16 KB, cristal de 6,5 MHz, teclado matricial 8×5, modulador RF/TV e interfaz de cassette.</p>
+            <ul class="lista-links">
+              <li><strong>4 modos de simulación reales:</strong> <code>SLOW</code> (generación de vídeo por CPU), <code>FAST</code> (cálculo a máxima velocidad), lectura de teclado (puerto <code>$FE</code>) y carga de cinta <code>LOAD ""</code>.</li>
+              <li><strong>Inspección técnica interactiva:</strong> Haz clic o pasa el ratón sobre cualquier chip o bloque para ver sus pines clave y su mapa de memoria.</li>
+              <li><strong>Mini pantalla CRT simulada:</strong> Visualización en tiempo real sincronizada con los pulsos de datos, direcciones, control, vídeo y reloj.</li>
+            </ul>
+            <div style="margin:10px 0;">
+              <a href="zx81-circuito.html" target="_blank" rel="noopener" style="display:inline-block; padding:6px 12px; background-color:#EE0000; color:#FFFFFF; text-decoration:none; font-family:'Silkscreen', 'VT323', monospace; font-size:11px; border:1px solid #FF4444;">
+                &#9654; ABRIR SIMULACIÓN A PANTALLA COMPLETA
+              </a>
+            </div>
+            <div style="margin-top:10px; border:1px solid #444444; background-color:#080808;">
+              <iframe src="zx81-circuito.html" title="Simulación del circuito interno del Sinclair ZX81" style="width:100%; height:560px; border:0; display:block;" loading="lazy"></iframe>
+            </div>
+            <div style="font-size:9px; color:#888888; margin-top:4px; text-align:right;">
+              Si deseas interactuar más cómodamente, utiliza el botón superior para abrirla a pantalla completa.
+            </div>
+          </div>
+
+          <div class="ficha-programa" id="proximas-simulaciones">
+            <h3>PRÓXIMAS SIMULACIONES</h3>
+            <p style="margin-bottom:0; color:#CCCCCC;">Esta sección irá creciendo con nuevas animaciones educativas e interactivas sobre el funcionamiento del ZX81, su mapa de memoria, el formato de pantalla <em>DFILE</em> y el proceso de carga desde cinta.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- PIE DE PAGINA -->
+  <footer class="pie-pagina">
+    <strong>ZX81 Resources</strong> | Desde 2005 · Restaurado en 2026 para GitHub Pages<br>
+    Webmaster: <strong>Xavier Arbós</strong> | Contacto: <a href="mailto:xarbosa@hotmail.com">xarbosa@hotmail.com</a><br>
+    <img src="img/sprite2.gif" alt="ZX81" width="16" height="16" style="vertical-align:middle;"> Arqueología Informática Sinclair · Sin publicidad ni rastreadores
+  </footer>
+</div>
+
+</body>
+</html>
