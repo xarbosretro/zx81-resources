@@ -146,8 +146,6 @@
       text-decoration: none;
     }
 
-    
-
     /* CABECERA CON LOGOTIPO OFICIAL SINCLAIR ZX81 */
     .cabecera-zx81 {
       background-color: #000000;
@@ -328,7 +326,7 @@
       padding: 0;
     }
     ul.lista-links li {
-      margin-bottom: 7px;
+      margin-bottom: 9px;
       color: #CCCCCC;
     }
     ul.lista-links li strong {
@@ -353,6 +351,21 @@
       padding: 1px 5px;
       background-color: #EE0000;
       color: #FFFFFF;
+      vertical-align: middle;
+      margin-left: 4px;
+      letter-spacing: 0.5px;
+    }
+    .etiqueta-top10 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      padding: 2px 6px;
+      background-color: #EE0000;
+      color: #FFFFFF;
+      border: 1px solid #FF5555;
+      vertical-align: middle;
+      margin-left: 6px;
+      letter-spacing: 0.5px;
+      display: inline-block;
     }
     .etiqueta-caido {
       font-family: 'Silkscreen', monospace;
@@ -580,20 +593,34 @@
 <div class="caja-seccion">
   <div class="titulo-seccion-rojo">Emuladores y Herramientas ZX81</div>
   <div class="contenido-caja">
-    <p>Selección completa de emuladores para PC, navegador web y móvil, junto con utilidades de edición y carga rápida de programas <code>.P</code> y <code>.TZX</code>.</p>
+    <p>Selección completa de emuladores para PC, Android, iOS y navegador web, junto con utilidades de edición y carga rápida de programas <code>.P</code> y <code>.TZX</code>.</p>
 
-    <div class="titulo-seccion">Emuladores para Ordenador y Web</div>
+    <div class="titulo-seccion">PC (Windows, Linux, macOS, Raspberry Pi y Web)</div>
     <ul class="lista-links" style="margin-top:8px; margin-bottom:14px;">
       <li>
-        <a href="https://sourceforge.net/projects/eightyone-sinclair-emulator/" target="_blank" rel="noopener noreferrer"><strong>EightyOne Sinclair Emulator (Mike Wynne) — Windows</strong></a><br>
-        Emulador de referencia con soporte completo para ZX80, ZX81, Timex TS1000, alta resolución WRX, sonido AY, interfaz Chroma 81 y carga instantánea de ficheros <code>.P</code>.
+        <a href="https://github.com/chernandezba/zesarux" target="_blank" rel="noopener noreferrer"><strong>ZEsarUX (César Hernández Baño) — Multiplataforma</strong></a>
+        <span class="etiqueta-top10">TOP 10</span><br>
+        Uno de los emuladores más completos y activos para la familia Sinclair y otros sistemas de 8 bits (ZX80, ZX81, ZX Spectrum 16k a Next, Sinclair QL, Z88, Timex Sinclair, clones TK/CZ, Sam Coupé, Jupiter Ace, Amstrad CPC, MSX1 y más). Soporta modos gráficos de alta resolución (UDG, CHR$128, WRX, HRG), modo de color Chroma81 e incluye menús parcialmente traducidos al español y catalán.<br>
+        <a href="https://github.com/chernandezba/zesarux/releases" target="_blank" rel="noopener noreferrer">[Descargas y últimas versiones — GitHub Releases]</a>
       </li>
       <li>
-        <a href="https://hammingweight.github.io/" target="_blank" rel="noopener noreferrer"><strong>The JtyOne ZX81 Emulator</strong></a><br>
+        <a href="https://sourceforge.net/projects/eightyone-sinclair-emulator/" target="_blank" rel="noopener noreferrer"><strong>EightyOne Sinclair Emulator (Mike Wynne) — Windows</strong></a><br>
+        Emulador de referencia para toda la gama de ordenadores Sinclair ZX de los años 80 (ZX80, ZX81, ZX Spectrum, clones y Timex TS1000). Incluye soporte completo para alta resolución WRX, sonido AY, interfaz Chroma 81 y carga instantánea de ficheros <code>.P</code>.
+      </li>
+      <li>
+        <a href="https://github.com/SegHaxx/sz81/blob/main/README-2.3" target="_blank" rel="noopener noreferrer"><strong>sz81 — Multiplataforma vía SDL</strong></a><br>
+        Emulador de código abierto dedicado a Sinclair ZX80, ZX81 y Timex Sinclair 1000 basado en <code>z81</code>.
+      </li>
+      <li>
+        <a href="https://github.com/shaeon/ZXMetalCircle" target="_blank" rel="noopener noreferrer"><strong>ZXMetalCircle — Raspberry Pi / baremetal</strong></a><br>
+        Emulador que cubre tanto ZX Spectrum (16K a +3e) como ZX80 y ZX81 con soporte de alta resolución, color Chroma 81 y tarjetas de sonido ZON X-81 / Quicksilva.
+      </li>
+      <li>
+        <a href="https://hammingweight.github.io/" target="_blank" rel="noopener noreferrer"><strong>The JtyOne ZX81 Emulator — Web</strong></a><br>
         Emulador de ZX81 escrito en JavaScript/HTML5 para ejecutar programas directamente desde cualquier navegador moderno sin instalación.
       </li>
       <li>
-        <a href="https://weggetjes.nl/jszeddy/jszeddy.html" target="_blank" rel="noopener noreferrer"><strong>JSZeddy (Emulador Web)</strong></a><br>
+        <a href="https://weggetjes.nl/jszeddy/jszeddy.html" target="_blank" rel="noopener noreferrer"><strong>JSZeddy — Web</strong></a><br>
         Emulador en línea ligero y rápido para Sinclair ZX81 compatible con carga directa de archivos <code>.P</code>.
       </li>
       <li>
@@ -606,19 +633,29 @@
       </li>
     </ul>
 
-    <div class="titulo-seccion">Emuladores para Android</div>
+    <div class="titulo-seccion">Android</div>
     <ul class="lista-links" style="margin-top:8px; margin-bottom:14px;">
       <li>
-        <a href="https://play.google.com/store/apps/details?id=com.luiscunha.zx81plus&amp;hl=es" target="_blank" rel="noopener noreferrer"><strong>ZX81 Plus (Luís Cunha) — Google Play</strong></a><br>
-        Emulador de Sinclair ZX81 para Android con teclado original interactivo, carga de programas en formato <code>.P</code> y soporte para expansiones de memoria y modos de pantalla.
+        <a href="https://play.google.com/store/apps/details?id=com.luiscunha.zx81plus&amp;hl=es_419" target="_blank" rel="noopener noreferrer"><strong>ZX81e (antes ZX81 Plus, Luís Cunha) — Google Play</strong></a><br>
+        Emulador de código abierto para Sinclair ZX81, Timex Sinclair 1000 y Timex Sinclair 1500 con teclado original interactivo, carga de programas en formato <code>.P</code> y soporte para expansiones de memoria y modos de pantalla.
       </li>
       <li>
-        <a href="https://appvn.com/android/zed-ex-beta-/detail?id=org.helllabs.android.zx81" target="_blank" rel="noopener noreferrer"><strong>Zed Ex (Beta) APK — Claudio Matsuoka</strong></a><br>
-        Emulador de Sinclair ZX81 para teléfonos y tabletas Android con teclado virtual adaptado.
+        <a href="https://appvn.com/android/zed-ex-beta-/detail?id=org.helllabs.android.zx81" target="_blank" rel="noopener noreferrer"><strong>Zed Ex (Claudio Matsuoka) — Android</strong></a> ·
+        <a href="https://github.com/mobluse/zx81-mob" target="_blank" rel="noopener noreferrer">[Referencia en GitHub]</a><br>
+        Emulador clásico de Android basado en <code>z81</code> que permite cargar archivos de programa <code>.P</code> estándar con teclado virtual adaptado.
       </li>
       <li>
         <a href="http://zx81.reids4fun.com/23/zx81-emulator-on-android" target="_blank" rel="noopener noreferrer"><strong>ZX81 Emulator on Android (Steven's ZX81 Computer)</strong></a><br>
         Guía práctica sobre configuración y uso de emuladores ZX81 en dispositivos móviles Android.
+      </li>
+    </ul>
+
+    <div class="titulo-seccion">iOS (iPhone, iPad, Apple TV y Apple Watch)</div>
+    <ul class="lista-links" style="margin-top:8px; margin-bottom:14px;">
+      <li>
+        <a href="https://apps.apple.com/es/app/zx81/id1180117434" target="_blank" rel="noopener noreferrer"><strong>ZX81 (por Kevin Palser) — App Store</strong></a>
+        <span class="etiqueta-top10">TOP 10</span><br>
+        Aplicación muy bien valorada en la App Store que ofrece emulación fiel del Sinclair ZX81, soporte para gráficos de alta resolución, extensiones de sonido, mandos y software de ejemplo incluido.
       </li>
     </ul>
 
